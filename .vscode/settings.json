@@ -1,0 +1,28 @@
+{
+  "editor.codeActionsOnSave": {
+    "source.fixAll.oxc": "explicit"
+  },
+  "editor.defaultFormatter": "oxc.oxc-vscode",
+  "editor.formatOnSave": true,
+  "files.exclude": {
+    "repos/**": true
+  },
+  "files.readonlyInclude": {
+    ".agents/skills/**": true,
+    ".claude/skills/**": true
+  },
+  "files.watcherExclude": {
+    "repos/**": true,
+    ".agents/skills/**": true,
+    ".claude/skills/**": true
+  },
+  "search.exclude": {
+    "repos/**": true,
+    ".agents/skills/**": true,
+    ".claude/skills/**": true
+  },
+  "js/ts.experimental.useTsgo": true,
+  "js/ts.preferences.importModuleSpecifierEnding": "js",
+  "js/ts.tsdk.promptToUseWorkspaceVersion": true,
+  "vitest.configSearchPatternExclude": "{**/node_modules/**,**/vendor/**,**/.*/**,**/*.d.ts,repos/**}"
+}

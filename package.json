@@ -1,0 +1,54 @@
+{
+  "name": "woolywonders",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -b",
+    "lint": "oxlint --ignore-pattern 'repos/**'",
+    "lint:fix": "oxlint --fix --ignore-pattern 'repos/**'",
+    "fmt": "oxfmt --no-error-on-unmatched-pattern",
+    "fmt:check": "oxfmt --check --no-error-on-unmatched-pattern",
+    "test": "vitest",
+    "dev": "pnpm --recursive --parallel run dev",
+    "build": "pnpm --recursive --parallel run build",
+    "prepare": "husky && effect-tsgo patch --oxlint"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.2.3",
+    "@commitlint/config-conventional": "^21.2.3",
+    "@effect/tsgo": "^0.51.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.0",
+    "oxfmt": "^0.72.0",
+    "oxlint": "^1.87.0",
+    "oxlint-tsgolint": "^7.0.2003",
+    "typescript": "^7.0.2",
+    "vitest": "catalog:"
+  },
+  "lint-staged": {
+    "!(*.{js,jsx,ts,tsx,mjs,cjs})": "pnpm run fmt",
+    "*.{js,jsx,ts,tsx,mjs,cjs}": [
+      "pnpm run lint:fix",
+      "pnpm run fmt"
+    ]
+  },
+  "commitlint": {
+    "extends": [
+      "@commitlint/config-conventional"
+    ]
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.9.1",
+      "onFail": "download"
+    },
+    "runtime": {
+      "name": "node",
+      "version": "^24.21.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.9.1"
+}

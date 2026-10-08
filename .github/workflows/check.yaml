@@ -1,0 +1,43 @@
+name: Check
+
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions: {}
+
+jobs:
+  check:
+    name: ${{ matrix.task.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        task:
+          - { name: Lint, run: pnpm run lint }
+          - { name: Format, run: pnpm run fmt:check }
+          - { name: Typecheck, run: pnpm run typecheck }
+          - name: Test
+            setup: pnpm --filter ./apps/web exec playwright install --with-deps chromium
+            run: pnpm run test
+          - { name: Build, run: pnpm run build }
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/setup@v3
+        with:
+          cache: true
+          require-lockfile: true
+      - if: matrix.task.setup
+        run: ${{ matrix.task.setup }}
+      - run: ${{ matrix.task.run }}
