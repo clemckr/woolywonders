@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "typecheck": "tsc -b",
-    "lint": "oxlint --ignore-pattern 'repos/**'",
-    "lint:fix": "oxlint --fix --ignore-pattern 'repos/**'",
+    "lint": "oxlint --no-error-on-unmatched-pattern --ignore-pattern 'repos/**'",
+    "lint:fix": "oxlint --no-error-on-unmatched-pattern --fix --ignore-pattern 'repos/**'",
     "fmt": "oxfmt --no-error-on-unmatched-pattern",
     "fmt:check": "oxfmt --check --no-error-on-unmatched-pattern",
     "test": "vitest",
