@@ -1,7 +1,13 @@
 import { defineConfig } from "oxfmt";
 
 export default defineConfig({
-  ignorePatterns: ["repos/**", ".agents/skills/**", ".claude/skills/**", "skills-lock.json"],
+  ignorePatterns: [
+    "repos/**",
+    ".agents/skills/**",
+    ".claude/skills/**",
+    "skills-lock.json",
+    "**/routeTree.gen.ts",
+  ],
   sortImports: {
     groups: [
       "type-import",

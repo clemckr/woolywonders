@@ -11,6 +11,5 @@ export default defineConfig({
     "react/react-in-jsx-scope": "off",
     "react/jsx-no-constructed-context-values": "off",
     "react/no-object-type-as-default-prop": "off",
-    "react/only-export-components": ["warn", { allowConstantExport: true }],
   },
 });

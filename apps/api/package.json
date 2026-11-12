@@ -7,16 +7,28 @@
     "#/*": "./src/*"
   },
   "scripts": {
-    "start": "node src/index.ts",
-    "dev": "node --watch src/index.ts"
+    "start": "NODE_ENV=production node --env-file-if-exists=.env src/index.ts",
+    "dev": "node --env-file-if-exists=.env --watch src/index.ts",
+    "auth:migration": "node --env-file-if-exists=.env scripts/generate-auth-migration.ts",
+    "catalog:scrape:phildar": "node scripts/scrape-phildar-catalog.ts Phildar",
+    "catalog:scrape:pingouin": "node scripts/scrape-phildar-catalog.ts Pingouin",
+    "catalog:seed": "node --env-file-if-exists=.env scripts/seed-catalogs.ts"
   },
   "dependencies": {
-    "@effect/platform-node": "^4.0.1",
+    "@effect/platform-node": "^4.0.2",
+    "@effect/sql-pg": "^4.0.2",
     "@woolywonders/core": "workspace:*",
-    "effect": "catalog:"
+    "aws4fetch": "^1.0.20",
+    "better-auth": "^1.7.7",
+    "effect": "catalog:",
+    "pg": "^8.23.1",
+    "sharp": "^0.35.5"
   },
   "devDependencies": {
+    "@effect/vitest": "^4.0.2",
+    "@testcontainers/postgresql": "^12.2.0",
     "@types/node": "catalog:",
+    "@types/pg": "^8.23.1",
     "vitest": "catalog:"
   }
 }
