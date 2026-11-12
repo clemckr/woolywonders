@@ -3,9 +3,9 @@ name: Deploy
 # Checks, builds both images into GHCR, then pulls them on the VPS over SSH.
 #
 # GitHub environment `production` needs:
-#   vars:    SSH_HOST, SSH_USER
+#   vars:    SSH_HOST, SSH_USER, SSH_PORT (optional, defaults to 22)
 #   secrets: SSH_PRIVATE_KEY  (deploy key, its public half in the VPS user's authorized_keys)
-#            SSH_KNOWN_HOSTS  (output of `ssh-keyscan <host>`, checked against the VPS)
+#            SSH_KNOWN_HOSTS  (output of `ssh-keyscan -p <port> <host>`, checked against the VPS)
 #
 # The VPS user must be in the `docker` group and own ~/woolywonders containing
 # `.env` (DOMAIN, POSTGRES_PASSWORD) and apps/api/.env.production.local.
@@ -72,8 +72,6 @@ jobs:
     permissions:
       contents: read
       packages: read
-    env:
-      TARGET: ${{ vars.SSH_USER }}@${{ vars.SSH_HOST }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -83,20 +81,25 @@ jobs:
       - run: echo "IMAGE_PREFIX=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
       - name: Configure SSH
         env:
+          SSH_HOST: ${{ vars.SSH_HOST }}
+          SSH_USER: ${{ vars.SSH_USER }}
+          SSH_PORT: ${{ vars.SSH_PORT || 22 }}
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
           SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
         run: |
           install -m 700 -d ~/.ssh
           (umask 077 && printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519)
           printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          # One alias, so ssh and scp share host, user and port.
+          printf 'Host vps\n  HostName %s\n  User %s\n  Port %s\n' "$SSH_HOST" "$SSH_USER" "$SSH_PORT" > ~/.ssh/config
       - name: Deploy
         env:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          scp compose.prod.yaml "$TARGET:woolywonders/compose.prod.yaml"
+          scp compose.prod.yaml vps:woolywonders/compose.prod.yaml
           # The job token expires with the job, the remote logs out anyway.
-          ssh "$TARGET" docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin <<< "$GHCR_TOKEN"
-          ssh "$TARGET" bash -s -- "$IMAGE_PREFIX" "$GITHUB_SHA" <<'EOF'
+          ssh vps docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin <<< "$GHCR_TOKEN"
+          ssh vps bash -s -- "$IMAGE_PREFIX" "$GITHUB_SHA" <<'EOF'
           set -euo pipefail
           cd woolywonders
           trap 'docker logout ghcr.io' EXIT
