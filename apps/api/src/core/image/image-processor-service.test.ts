@@ -68,20 +68,10 @@ layer(ImageProcessor.layer, { excludeTestServices: true })("ImageProcessor", (it
   // decoding, and the next upload runs on top of it.
   it.effect("holds its permit until sharp finishes when interrupted", () =>
     Effect.gen(function* () {
-      const noisy = yield* Effect.promise(() =>
-        sharp({
-          create: {
-            width: 6000,
-            height: 4000,
-            channels: 3,
-            background: "#000",
-            noise: { type: "gaussian", mean: 128, sigma: 30 },
-          },
-        })
-          .png()
-          .toBuffer(),
-      );
-      const fiber = yield* Effect.forkChild((yield* ImageProcessor).process(noisy));
+      // Solid colour compresses to almost nothing, so building it is fast, but
+      // decoding 24MP still takes long enough to interrupt mid-flight.
+      const large = yield* Effect.promise(() => blank(6000, 4000).png().toBuffer());
+      const fiber = yield* Effect.forkChild((yield* ImageProcessor).process(large));
       while (sharp.counters().process === 0) yield* Effect.sleep("1 millis");
       yield* Fiber.interrupt(fiber);
       assert.strictEqual(sharp.counters().process, 0);
