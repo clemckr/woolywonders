@@ -8,7 +8,7 @@ name: Deploy
 #            SSH_KNOWN_HOSTS  (output of `ssh-keyscan -p <port> <host>`, checked against the VPS)
 #
 # The VPS user must be in the `docker` group and own ~/woolywonders containing
-# `.env` (DOMAIN, POSTGRES_PASSWORD) and apps/api/.env.production.local.
+# `.env` (DOMAIN, POSTGRES_PASSWORD and the API secrets).
 # Roll back: set IMAGE_TAG in ~/woolywonders/.env to an older commit SHA, then
 # `docker compose -f compose.prod.yaml up -d`.
 
