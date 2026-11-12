@@ -1,0 +1,617 @@
+{
+  "common": {
+    "ok": "OK",
+    "undo": "Undo",
+    "dismiss": "Dismiss"
+  },
+  "nav": {
+    "yarn": "Yarn",
+    "signOut": "Sign out",
+    "label": "Navigation",
+    "sections": "Sections",
+    "yarnTitle": "My yarn",
+    "yarnLede": "The yarn you know, the yarn you have, the yarn you want.",
+    "yarnViews": "My yarn views"
+  },
+  "directory": {
+    "title": "Directory",
+    "subtitle": "Your brands, their yarns and their colorways.",
+    "search": "Search a yarn, a brand…",
+    "brands_one": "{{count}} Brand",
+    "brands_other": "{{count}} Brands",
+    "yarns_one": "{{count}} Yarn",
+    "yarns_other": "{{count}} Yarns",
+    "colorways_one": "{{count}} Colorway",
+    "colorways_other": "{{count}} Colorways",
+    "yarnCount_one": "{{count}} yarn",
+    "yarnCount_other": "{{count}} yarns",
+    "colorwayCount_one": "{{count}} colorway",
+    "colorwayCount_other": "{{count}} colorways",
+    "empty": "No yarns yet.",
+    "noResults": "No yarn matches your search.",
+    "composition": "Composition",
+    "weight": "Weight",
+    "length": "Length",
+    "hookSize": "Recommended hook",
+    "colorwaysTitle": "Colorways · {{count}}",
+    "colorwayFilter": {
+      "all": "All",
+      "owned": "Owned"
+    },
+    "colorFamilyTitle": "{{family}} · {{count}}",
+    "colorFamilies": {
+      "white": "White",
+      "yellow": "Yellow",
+      "orange": "Orange",
+      "red": "Red",
+      "pink": "Pink",
+      "purple": "Purple",
+      "blue": "Blue",
+      "green": "Green",
+      "brown": "Brown",
+      "gray": "Gray",
+      "black": "Black",
+      "multicolor": "Multicolor"
+    },
+    "fibers": {
+      "wool": "wool",
+      "merino": "merino",
+      "alpaca": "alpaca",
+      "mohair": "mohair",
+      "cashmere": "cashmere",
+      "angora": "angora",
+      "yak": "yak",
+      "camel": "camel",
+      "silk": "silk",
+      "cotton": "cotton",
+      "linen": "linen",
+      "hemp": "hemp",
+      "bamboo": "bamboo",
+      "viscose": "viscose",
+      "acrylic": "acrylic",
+      "nylon": "nylon",
+      "polyester": "polyester",
+      "metallic": "metallic",
+      "other": "other"
+    },
+    "form": {
+      "close": "Close",
+      "cancel": "Cancel",
+      "save": "Save",
+      "brand": {
+        "newTitle": "New brand",
+        "editTitle": "Edit brand",
+        "create": "Create brand",
+        "name": "Name",
+        "namePlaceholder": "E.g. Phildar",
+        "nameDescription": "The name printed on the label.",
+        "usage": "{{yarns}} and {{colorways}} attached to this brand.",
+        "delete": "Delete brand",
+        "deleteTitle": "Delete this brand?",
+        "deleteDescription": "This cannot be undone. A brand that still has yarns cannot be deleted."
+      },
+      "yarn": {
+        "newTitle": "New yarn",
+        "editTitle": "Edit yarn",
+        "create": "Create yarn",
+        "brand": "Brand",
+        "brandPlaceholder": "Choose a brand",
+        "name": "Yarn name",
+        "namePlaceholder": "E.g. Phil Coton 3",
+        "composition": "Composition",
+        "compositionPlaceholder": "E.g. 100 % cotton",
+        "compositionInvalid": "Fibers with their percentage, adding up to 100 %, e.g. 70 % mohair, 30 % silk.",
+        "weight": "Weight (g)",
+        "weightPlaceholder": "E.g. 50",
+        "length": "Length (m)",
+        "lengthPlaceholder": "E.g. 121",
+        "hookSize": "Recommended hook (mm)",
+        "hookSizePlaceholder": "E.g. 3",
+        "usage": "{{colorways}} attached to this yarn.",
+        "delete": "Delete this yarn",
+        "deleteTitle": "Delete this yarn?",
+        "deleteDescription": "Its colorways and their photos will be deleted too. This cannot be undone."
+      },
+      "colorway": {
+        "newTitle": "New colorway",
+        "editTitle": "Edit colorway",
+        "create": "Add colorway",
+        "yarn": "Yarn",
+        "name": "Colorway name",
+        "namePlaceholder": "E.g. Ecru",
+        "exactColor": "Exact color (hex)",
+        "exactColorPlaceholder": "E.g. #EFE7D6",
+        "exactColorDescription": "Pick it with the chip or type its hex code.",
+        "exactColorPick": "Pick a color",
+        "exactColorInvalid": "6 characters 0–9 or A–F after the #, e.g. #6B7FA6.",
+        "photo": "Photo (optional)",
+        "photoAdd": "Add a photo",
+        "photoChange": "Change the photo",
+        "photoDescription": "Helps recognize the colorway in store. JPG or PNG.",
+        "photoTooLarge": "The photo must be 10 MB or smaller.",
+        "delete": "Delete this colorway",
+        "deleteTitle": "Delete this colorway?",
+        "deleteDescription": "Its photos will be deleted too. This cannot be undone."
+      }
+    },
+    "lede": "All your brands, their yarns and their colorways, whether you own them or not.",
+    "searchLabel": "Search a yarn, a brand or a colorway",
+    "searchPlaceholder": "Yarn, brand, colorway or color",
+    "clearSearch": "Clear search",
+    "stockLabel": "Filter by your stash",
+    "stock": {
+      "all": "All",
+      "owned": "In stash",
+      "none": "Not in stash"
+    },
+    "filters": "Filters",
+    "filtersCount": "Filters · {{count}}",
+    "clearAll": "Clear all",
+    "filterBrand": "Brand",
+    "filterWeight": "Yarn weight",
+    "filterColor": "Color",
+    "filterFiber": "Fiber",
+    "removeFilter": "Remove filter {{label}}",
+    "chipColor": "Color · {{family}}",
+    "results": "Directory yarns",
+    "saved": "“{{name}}” saved",
+    "deleted": "“{{name}}” deleted",
+    "photoFailed": "“{{name}}” saved, but a photo wasn’t uploaded: {{reason}}",
+    "add": "Add a yarn",
+    "more": "Show more yarns",
+    "edit": "Edit",
+    "editLabel": "Edit {{name}}",
+    "inStock": "{{count}} in stash",
+    "photoOf": "Photo of {{name}}",
+    "photo": "Photo",
+    "notesPrefix": "Notes: ",
+    "hook": "Hook",
+    "colorways": "Colorways",
+    "showColorways_one": "Show the colorway",
+    "showColorways_other": "Show the {{count}} colorways",
+    "collapse": "Collapse",
+    "swatchCard": "Shade card · {{count}} colorways",
+    "swatchHint": "Grouped by color family, light to dark. Tap a colorway to see its photos, exact color and your notes.",
+    "skeinsShort": "{{count}} sk.",
+    "photoCount_one": "{{count}} photo",
+    "photoCount_other": "{{count}} photos",
+    "withNotes": "with notes",
+    "weightTitle": "Weight {{number}} · {{name}}",
+    "weights": {
+      "lace": "Lace",
+      "superFine": "Super fine",
+      "fine": "Fine",
+      "light": "Light",
+      "medium": "Medium",
+      "bulky": "Bulky",
+      "superBulky": "Super bulky",
+      "jumbo": "Jumbo"
+    },
+    "detail": {
+      "region": "Colorway {{name}}",
+      "close": "Close {{name}}",
+      "views": "Colorway views",
+      "exactColor": "Exact color",
+      "mainPhoto": "Main photo",
+      "photo": "Photo {{number}}",
+      "viewAlt": "{{view}} of colorway {{name}}",
+      "pillExact": "Exact color · {{hex}}",
+      "pillFamily": "No exact color · {{family}}",
+      "pillNoPhoto": "No photo yet · exact color",
+      "exactColorLabel": "Exact color",
+      "noExactColor": "Not set",
+      "stock": "Stash",
+      "notInStock": "Not in stash",
+      "photos": "Photos",
+      "noPhotos": "None",
+      "photosOf": "{{count}} / 4",
+      "notes": "Notes"
+    },
+    "loadError": {
+      "title": "The directory didn’t load",
+      "text": "Check your connection, then try again.",
+      "retry": "Try again",
+      "mascot": "Pelote oops"
+    },
+    "moreError": "More yarns couldn’t load. Try again.",
+    "noMatch": {
+      "title": "No yarn matches",
+      "text": "Try another word or remove a filter. The search also looks at colorway names.",
+      "clear": "Clear search and filters",
+      "mascot": "Pelote searching"
+    },
+    "emptyText": "Add the yarns you know, owned or not, so you know in store what you already have.",
+    "emptyMascot": "Pelote sleeping",
+    "editor": {
+      "editTitle": "Edit “{{name}}”",
+      "photoGroup": "Yarn photo",
+      "photoAdd": "Add a photo",
+      "photoAddSub": "Skein or label",
+      "replace": "Replace",
+      "photoRemove": "Remove the yarn photo",
+      "brandHint": "Pick one or type a new name",
+      "compositionHint": "E.g. 80 % merino, 20 % silk",
+      "weightClass": "Yarn weight",
+      "lengthPerSkein": "Length per skein",
+      "skeinWeight": "Skein weight",
+      "hook": "Recommended hook",
+      "notes": "Personal notes",
+      "notesHint": "Washing, drape, projects you used it in…",
+      "nameRequired": "Give the yarn a name.",
+      "brandRequired": "Enter the brand, or type a new one.",
+      "lengthInvalid": "Enter a length above 0, or leave it empty.",
+      "gramsInvalid": "Enter a weight above 0, or leave it empty.",
+      "hookInvalid": "Enter a hook size between 0.5 and 40 mm, e.g. 3.5.",
+      "colorwaysHint": "Name, family and color on the row. Open “Details” for the exact hex code, photos and notes.",
+      "colorwayIncomplete": "At least one colorway is missing a name, a color family or a valid hex code.",
+      "colorwayRequired": "A yarn has at least one colorway.",
+      "addColorway": "Add a colorway",
+      "tint": "Color of {{name}}",
+      "colorwayName": "Colorway name",
+      "family": "Color family of {{name}}",
+      "familyPlaceholder": "Family…",
+      "thisColorway": "this colorway",
+      "details": "Details",
+      "detailsWith": "Details · {{extras}}",
+      "notesShort": "notes",
+      "hide": "Hide",
+      "removeColorway": "Remove {{name}}",
+      "exactColorHint": "E.g. #5B2A4E. The swatch on the left opens the picker.",
+      "photos": "Colorway photos",
+      "photosHint": "The color in daylight, the yarn up close, a swatch or a finished piece.",
+      "main": "Main",
+      "mainAdd": "Add the main photo",
+      "mainAddSub": "It replaces the flat color",
+      "mainRemove": "Remove the main photo",
+      "photoAlt": "Photo {{number}}",
+      "photoRemoveN": "Remove photo {{number}}",
+      "photoMore": "Add",
+      "slotsLeft_one": "{{count}} slot left",
+      "slotsLeft_other": "{{count}} slots left",
+      "full": "Maximum reached",
+      "fullSub": "Remove a photo to add another",
+      "ignored_one": "{{count}} image ignored: 4 photos at most, including the main one.",
+      "ignored_other": "{{count}} images ignored: 4 photos at most, including the main one.",
+      "colorwayNotes": "Notes on this colorway",
+      "colorwayNotesHint": "Difference from the maker’s photo, dye lots, pairings that work…",
+      "delete": "Delete the yarn",
+      "deleteConfirm": "Confirm deletion",
+      "deleteWarning_one": "The yarn and its colorway will leave the directory, with their skeins.",
+      "deleteWarning_other": "The yarn and its {{count}} colorways will leave the directory, with their skeins."
+    },
+    "loading": "Loading…"
+  },
+  "stash": {
+    "title": "Stash",
+    "subtitle": "All your skeins, by colorway then by dye lot.",
+    "search": "Search a colorway, a yarn…",
+    "brand": "Brand",
+    "brandCount": "Brand · {{count}}",
+    "skeins_one": "{{count}} skein",
+    "skeins_other": "{{count}} skeins",
+    "dyeLots_one": "{{count}} dye lot",
+    "dyeLots_other": "{{count}} dye lots",
+    "total": "{{skeins}} + {{percent}}",
+    "dyeLot": "Dye lot {{name}}",
+    "noDyeLot": "No dye lot",
+    "noResults": "No skein matches your search.",
+    "addShort": "Add",
+    "addToLot": "Add skeins to this dye lot",
+    "add": {
+      "title": "Add skeins",
+      "step": "Step {{step}} of 2 · {{label}}",
+      "chooseColorway": "Choose the colorway",
+      "colorway": "Colorway",
+      "change": "Change",
+      "dyeLot": "Dye lot",
+      "dyeLotPlaceholder": "E.g. 4710",
+      "count": "Number of skeins",
+      "countInvalid": "Between 1 and 99 skeins.",
+      "remaining": "Remaining",
+      "submit_one": "Add {{count}} skein",
+      "submit_other": "Add {{count}} skeins",
+      "notInStash": "Not in stash",
+      "noColorways": "Add a colorway in your Directory first.",
+      "newLot": "New dye lot for {{colorway}}.",
+      "noLot": "Leave empty for skeins without a dye lot.",
+      "existingLot_one": "{{count}} skein already in this dye lot.",
+      "existingLot_other": "{{count}} skeins already in this dye lot.",
+      "added_one": "{{count}} {{colorway}} skein added to Stash.",
+      "added_other": "{{count}} {{colorway}} skeins added to Stash."
+    },
+    "detail": {
+      "hint": "Tap a notch to set how much remains. At 10 %, you can mark the skein as used up.",
+      "skein": "Skein {{number}}",
+      "usedUp": "Used up: remove from Stash",
+      "deleteTitle": "Delete the skein?",
+      "deleteDescription": "This {{colorway}} skein ({{dyeLot}}) is used up. It will be removed from the Stash; this cannot be undone.",
+      "delete": "Delete",
+      "keep": "Keep",
+      "removed": "Used-up skein removed from Stash."
+    },
+    "empty": {
+      "title": "Your Stash is empty",
+      "description": "Add the skeins you own to know in store what you already have."
+    },
+    "loading": "Loading your Stash…",
+    "loadError": {
+      "title": "The Stash didn’t load"
+    },
+    "legend": "Six notches, one per step:",
+    "legendHint": "tap a skein to update it.",
+    "filterLabel": "Filter the yarns",
+    "tabs": {
+      "all": "All",
+      "open": "Started",
+      "low": "Low stock"
+    },
+    "status": {
+      "ok": "In stock",
+      "low": "Low stock"
+    },
+    "newLot": "New dye lot",
+    "lotNumber": "Dye lot number",
+    "lotRequired": "Enter the dye lot number.",
+    "lotExists": "This dye lot exists: add the skein to its shelf.",
+    "lotHint": "The number is on the label, next to the colorway. The dye lot starts with one full skein.",
+    "newLotTitle": "New dye lot of {{name}}",
+    "addLot": "Add the dye lot",
+    "close": "Close",
+    "unit": "sk.",
+    "skeinLabel": "Skein {{number}}, {{percent}} remaining. Update",
+    "addToLotLabel": "Add a skein to dye lot {{name}}",
+    "newLotLabel": "New dye lot of {{name}}",
+    "editorTitle": "How much is left on skein {{number}}?",
+    "editorNote": "{{lot}} · at 0 %, the skein leaves your Stash.",
+    "remove": "Remove the skein",
+    "levels": "What is left on the skein"
+  },
+  "wishlist": {
+    "quantityLabel": "Skeins wished, {{name}}",
+    "search": "Search a wish…",
+    "noResults": "No wish matches your search.",
+    "loading": "Loading your wishlist…",
+    "loadError": {
+      "title": "The wishlist didn’t load"
+    },
+    "title": "Wishlist",
+    "subtitle": "Colorways to buy. Once bought, they join your Stash.",
+    "count_one": "{{count}} wish",
+    "count_other": "{{count}} wishes",
+    "toBuy_one": "{{count}} skein to buy",
+    "toBuy_other": "{{count}} skeins to buy",
+    "wished": "Wished",
+    "remove": "Remove from wishlist",
+    "removed": "{{colorway}} removed from wishlist.",
+    "added": "{{colorway}} added to wishlist.",
+    "add": {
+      "title": "Add a wish",
+      "quantityInvalid": "Between 1 and 999 skeins.",
+      "submit_one": "Wish for {{count}} skein",
+      "submit_other": "Wish for {{count}} skeins"
+    },
+    "buy": {
+      "title": "I bought it",
+      "dyeLotRequired": "Enter the dye lot: it helps spot shade differences.",
+      "noDyeLot": "Nothing is created until the dye lot is set.",
+      "description_one": "Creates {{count}} skein at 100 % in your Stash, from dye lot {{dyeLot}}. The wish then disappears.",
+      "description_other": "Creates {{count}} skeins at 100 % in your Stash, all from dye lot {{dyeLot}}. The wish then disappears.",
+      "submit_one": "Add {{count}} skein to Stash",
+      "submit_other": "Add {{count}} skeins to Stash"
+    },
+    "empty": {
+      "title": "No wishes",
+      "description": "Note the colorways to buy here. Once bought, they join your Stash in one tap."
+    }
+  },
+  "catalog": {
+    "importButton": "Import from a catalog",
+    "title": "Import from a catalog",
+    "titleShort": "Import",
+    "catalogTitle": "{{catalog}} catalog",
+    "step": "Step {{step}} of 3 · {{label}}",
+    "chooseCatalog": "Choose a catalog",
+    "chooseYarn": "Choose a yarn",
+    "chooseColorways": "Check the colorways to import",
+    "catalogColumn": "1 · Catalog",
+    "yarnColumn": "2 · Yarn",
+    "colorwayColumn": "3 · Colorways",
+    "searchCatalogs": "Search the catalogs",
+    "searchYarns": "Search a {{catalog}} yarn",
+    "noResults": "Nothing matches your search.",
+    "pickCatalog": "Choose a catalog to see its yarns.",
+    "pickYarn": "Choose a yarn to check its colorways.",
+    "importHint": "An import is a copy: you can edit it without changing the catalog.",
+    "importYarnHint": "It’s a copy: {{yarn}} and the checked colorways join your Directory. You can edit them; the catalog won’t change them.",
+    "alreadyImported": "Already in your Directory",
+    "colorwayImported": "already imported",
+    "hookSize": "{{size}} hook",
+    "selection": "{{count}} of {{total}} colorways",
+    "summary": "{{selection}} · {{yarn}} will join {{brand}} in your Directory.",
+    "submit_one": "Import {{count}} colorway",
+    "submit_other": "Import {{count}} colorways",
+    "back": "Back",
+    "imported_one": "{{yarn}} imported with {{count}} colorway.",
+    "imported_other": "{{yarn}} imported with {{count}} colorways.",
+    "view": "View"
+  },
+  "errors": {
+    "BrandNameTaken": "You already have a brand with this name.",
+    "BrandInUse": "This brand still has yarns. Delete or move them first.",
+    "BrandLimitReached": "You have reached the maximum number of brands.",
+    "YarnLimitReached": "You have reached the maximum number of yarns.",
+    "ColorwayLimitReached": "This yarn has reached the maximum number of colorways.",
+    "BrandNotFound": "This brand no longer exists.",
+    "YarnNotFound": "This yarn no longer exists.",
+    "ColorwayNotFound": "This colorway no longer exists.",
+    "StorageQuotaExceeded": "You have reached your photo limit.",
+    "InvalidImage": "This file could not be read as a photo.",
+    "TooManyRequests": "Too many uploads. Try again in a moment.",
+    "unknown": "Something went wrong. Please try again.",
+    "SkeinLimitReached": "You have reached the maximum number of skeins.",
+    "SkeinNotFound": "This skein no longer exists.",
+    "CatalogYarnNotFound": "This yarn is no longer in the catalog.",
+    "WishNotFound": "This wish no longer exists.",
+    "WishAlreadyExists": "This colorway is already on your wishlist."
+  },
+  "auth": {
+    "brand": "WoolyWonders",
+    "tagline": "The yarn you have and the yarn you want, kept like a pattern booklet.",
+    "mascot": "Pelote, the WoolyWonders yarn ball, floating gently",
+    "mascotOups": "Pelote shakes its head",
+    "mascotWaiting": "Pelote waits patiently",
+    "back": "Back",
+    "email": "Email address",
+    "emailPlaceholder": "name@example.com",
+    "password": "Password",
+    "passwordHint": "At least 8 characters.",
+    "passwordLength": "Length",
+    "passwordShort": "{{count}} of {{min}} characters",
+    "passwordOk": "{{count}} characters, good to go",
+    "google": "Continue with Google",
+    "orEmail": "or with your email",
+    "login": {
+      "title": "Pick up the thread",
+      "subtitle": "Your stash and wishlist are right where you left them.",
+      "forgotPassword": "Forgot your password?",
+      "rememberMe": "Keep me signed in on this device",
+      "submit": "Sign in",
+      "noAccount": "No account yet? <signup>Create one</signup>",
+      "passwordReset": "<strong>Password saved.</strong> Sign in with your new one."
+    },
+    "signup": {
+      "title": "Open your booklet",
+      "subtitle": "Keep track of your yarn and the yarn you want.",
+      "submit": "Create my account",
+      "hasAccount": "Already have an account? <login>Sign in</login>"
+    },
+    "forgotPassword": {
+      "title": "Forgot password",
+      "subtitle": "Enter your account’s email address and we’ll send you a link to choose a new password.",
+      "submit": "Send the link",
+      "remembered": "Remembered it? <login>Sign in</login>"
+    },
+    "checkEmail": {
+      "title": "Check your email",
+      "verify": "A link is on its way to <email>{{email}}</email>. Open it to confirm your address.",
+      "reset": "If an account exists for <email>{{email}}</email>, a link is on its way. Open it to choose a new password.",
+      "spam": "Nothing yet? Check your spam folder.",
+      "resend": "Resend the link",
+      "wait": "Available in <clock>{{clock}}</clock>",
+      "wrongAddress": "Wrong address? <fix>Fix it</fix>"
+    },
+    "resetPassword": {
+      "title": "Choose a new password",
+      "newPassword": "New password",
+      "confirm": "Confirm password",
+      "mismatch": "The two passwords don’t match.",
+      "submit": "Save password",
+      "newLink": "Link expired? <forgot>Get a new one</forgot>"
+    },
+    "errors": {
+      "INVALID_EMAIL_OR_PASSWORD": "<strong>Wrong email or password.</strong> Check both, or <forgot>choose a new password</forgot>.",
+      "EMAIL_NOT_VERIFIED": "<strong>Email not confirmed yet.</strong> We just sent you a new link.",
+      "PASSWORD_TOO_SHORT": "<strong>Password too short.</strong> Use at least 8 characters.",
+      "INVALID_TOKEN": "<strong>This link no longer works.</strong> It expired or was already used.",
+      "TOKEN_EXPIRED": "<strong>This link no longer works.</strong> It expired or was already used.",
+      "unknown": "<strong>That didn’t work.</strong> Try again in a moment."
+    }
+  },
+  "legal": {
+    "lastUpdated": "Last updated: October 13, 2026",
+    "backHome": "Back to Woolywonders",
+    "terms": {
+      "title": "Terms of Service",
+      "intro": "These Terms of Service govern your use of Woolywonders. By creating an account or using the service, you agree to them. If you do not agree, please do not use Woolywonders.",
+      "sections": [
+        {
+          "heading": "1. Your account",
+          "body": "You must be at least 16 years old to create an account. You agree to provide accurate information, keep your password confidential, and are responsible for all activity that happens under your account. Tell us promptly if you suspect unauthorized access."
+        },
+        {
+          "heading": "2. Acceptable use",
+          "body": "Do not use Woolywonders to break the law, harass others, share content you do not have the right to share (including other designers' paid patterns), distribute malware, or interfere with the service or other users' accounts."
+        },
+        {
+          "heading": "3. Your content",
+          "body": "You keep ownership of the patterns, photos and other content you add. You grant us a non-exclusive, worldwide, royalty-free licence to host, store and display that content only as needed to operate and improve the service. You can delete your content at any time."
+        },
+        {
+          "heading": "4. Our service",
+          "body": "We work hard to keep Woolywonders available and useful, but we may change, suspend or discontinue features at any time. The service is provided \"as is\", without warranties of any kind, to the extent permitted by law."
+        },
+        {
+          "heading": "5. Liability",
+          "body": "To the extent permitted by law, Woolywonders is not liable for indirect or consequential damages, or for loss of data, arising from your use of the service. Nothing in these terms limits liability that cannot be limited under applicable law."
+        },
+        {
+          "heading": "6. Termination",
+          "body": "You may close your account at any time. We may suspend or close accounts that violate these terms. Sections that by their nature should survive termination will continue to apply."
+        },
+        {
+          "heading": "7. Changes to these terms",
+          "body": "We may update these terms. If changes are significant, we will notify you by email or in the app before they take effect. Continuing to use Woolywonders after that means you accept the updated terms."
+        },
+        {
+          "heading": "8. Contact",
+          "body": "Questions about these terms? Contact us at [contact email]."
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "intro": "This Privacy Policy explains what personal data Woolywonders collects, why, and the choices you have. We collect only what we need to run the service, and we never sell your data.",
+      "sections": [
+        {
+          "heading": "1. Data we collect",
+          "body": "Account data (your email address and a securely hashed password, or the identifier provided by Apple, Google or Meta if you sign in with them); content you create on Woolywonders; and technical data such as your IP address, browser type and session information."
+        },
+        {
+          "heading": "2. How we use it",
+          "body": "To create and secure your account, sign you in, send transactional emails such as address verification and password resets, provide and improve the service, and prevent abuse."
+        },
+        {
+          "heading": "3. Legal bases",
+          "body": "We process your data to perform our contract with you (providing your account), for our legitimate interests (security and service improvement), to comply with legal obligations, and, where required, with your consent."
+        },
+        {
+          "heading": "4. Sharing",
+          "body": "We share data only with service providers that help us run Woolywonders (such as hosting and email delivery), under contracts that protect your data, or when required by law. We do not sell your personal data."
+        },
+        {
+          "heading": "5. Cookies",
+          "body": "We use only essential cookies needed to keep you signed in and protect your session. We do not use advertising or third-party tracking cookies."
+        },
+        {
+          "heading": "6. Retention",
+          "body": "We keep your data for as long as your account is active. When you delete your account, we delete or anonymize your personal data within 30 days, except where we must keep it to meet legal obligations."
+        },
+        {
+          "heading": "7. Your rights",
+          "body": "You can access, correct, delete or export your data, and object to or restrict its processing. You can also lodge a complaint with your data protection authority (in France, the CNIL)."
+        },
+        {
+          "heading": "8. Security",
+          "body": "Passwords are hashed, connections are encrypted, and access to personal data is restricted. No system is perfectly secure, but we take reasonable measures to protect your information."
+        },
+        {
+          "heading": "9. Changes to this policy",
+          "body": "We may update this policy. If changes are significant, we will notify you by email or in the app before they take effect."
+        },
+        {
+          "heading": "10. Contact",
+          "body": "To exercise your rights or ask questions about your privacy, contact us at [contact email]."
+        }
+      ]
+    }
+  },
+  "ui": {
+    "counter": {
+      "decrement": "Remove {{step}}",
+      "increment": "Add {{step}}"
+    },
+    "field": {
+      "showPassword": "Show password"
+    }
+  }
+}

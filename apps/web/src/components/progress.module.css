@@ -1,0 +1,77 @@
+.progress {
+  --hue: var(--patterns);
+
+  display: grid;
+  gap: var(--space-2);
+
+  &[data-hue="laines"] {
+    --hue: var(--laines);
+  }
+
+  &[data-hue="projets"] {
+    --hue: var(--projets);
+  }
+}
+
+.legend {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font: var(--type-small);
+  color: var(--ink-muted);
+}
+
+.value {
+  font-family: var(--font-narrow);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.fil {
+  display: block;
+  min-width: 0;
+
+  & svg {
+    display: block;
+    overflow: visible;
+  }
+
+  & path {
+    fill: none;
+    stroke-linecap: round;
+  }
+}
+
+.rest {
+  stroke: var(--line-strong);
+}
+
+.done {
+  stroke: var(--hue);
+  transition: stroke-dasharray var(--duration-fill) var(--ease-out);
+}
+
+.decor {
+  stroke: currentColor;
+}
+
+/* ---------- On night (Focus mode) ---------- */
+.progress[data-night] {
+  & .legend {
+    color: var(--on-night-muted);
+  }
+
+  & .value {
+    color: var(--on-night);
+  }
+
+  & .rest {
+    stroke: var(--on-night-muted);
+    stroke-opacity: 0.4;
+  }
+
+  & .done {
+    stroke: var(--night-accent);
+  }
+}

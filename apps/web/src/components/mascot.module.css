@@ -1,0 +1,231 @@
+.pelote {
+  display: inline-block;
+  flex: none;
+  overflow: visible;
+}
+
+.body {
+  fill: var(--mascot-body);
+}
+
+.tail,
+.strand,
+.shine,
+.line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tail {
+  stroke: var(--mascot-body);
+  stroke-width: 4.5;
+}
+
+.strand {
+  stroke: var(--mascot-strand);
+  stroke-width: 2.6;
+}
+
+.shine {
+  stroke: var(--mascot-shine);
+  stroke-width: 5;
+}
+
+.cheek {
+  fill: var(--mascot-cheek);
+}
+
+.fill {
+  fill: var(--mascot-ink);
+}
+
+.line {
+  stroke: var(--mascot-ink);
+  stroke-width: 3.2;
+}
+
+.glint {
+  fill: #fff;
+}
+
+.shadow {
+  fill: var(--mascot-shadow);
+}
+
+/* Thought dots and z's sit beside the body, on the page: they follow `ink` to stay visible le Soir. */
+.dots circle {
+  fill: var(--ink);
+}
+
+.zz .line {
+  stroke: var(--ink);
+  stroke-width: 2.4;
+}
+
+/* ---------- Animation ---------- */
+.pelote[data-animated] {
+  & .figure {
+    transform-box: view-box;
+    transform-origin: 60px 110px;
+    animation: bob 3.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+
+  & .eyes {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: blink 5.2s infinite;
+  }
+
+  & .tail {
+    transform-box: view-box;
+    transform-origin: 87px 91px;
+    animation: tail 2.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+
+  &[data-mood="joie"] .figure {
+    animation:
+      hop 0.7s var(--ease-out) 2,
+      bob 3.2s cubic-bezier(0.45, 0, 0.55, 1) 1.4s infinite;
+  }
+
+  &[data-mood="reflexion"] .strands {
+    transform-box: view-box;
+    transform-origin: 60px 62px;
+    animation: roll 2.4s linear infinite;
+  }
+
+  &[data-mood="reflexion"] .dots circle {
+    animation: dot 1.2s ease-in-out infinite;
+
+    &:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    &:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+  }
+
+  &[data-mood="oups"] .figure {
+    animation: shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) 2;
+  }
+
+  &[data-mood="dodo"] .figure {
+    animation: breathe 4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+
+  &[data-mood="dodo"] .zz {
+    animation: zz 3s ease-in-out infinite;
+  }
+
+  &:is([data-mood="dodo"], [data-mood="joie"]) .eyes {
+    animation: none;
+  }
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes blink {
+  0%,
+  93%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes tail {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  50% {
+    transform: rotate(9deg);
+  }
+}
+
+@keyframes hop {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  25% {
+    transform: translateY(0) scale(1.08, 0.9);
+  }
+  55% {
+    transform: translateY(-14px) scale(0.95, 1.06);
+  }
+  85% {
+    transform: translateY(0) scale(1.05, 0.95);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes roll {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dot {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-4px) rotate(-3deg);
+  }
+  40% {
+    transform: translateX(4px) rotate(3deg);
+  }
+  60% {
+    transform: translateX(-3px) rotate(-2deg);
+  }
+  80% {
+    transform: translateX(2px);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.025, 0.975);
+  }
+}
+
+@keyframes zz {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}

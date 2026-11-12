@@ -1,0 +1,175 @@
+/* WoolyWonders tokens. Themes: Jour (light, default) / Soir (dark), via color-scheme.
+   Force one with <html data-theme="light|dark">; otherwise the OS preference wins. */
+
+:root {
+  color-scheme: light dark;
+
+  /* ---------- Surfaces & ink ---------- */
+  --surface: light-dark(#faf7fc, #16101c);
+  --surface-raised: light-dark(#ffffff, #201828);
+  --surface-sunken: light-dark(#f2ecf7, #0f0b14);
+  --line: light-dark(#e2d8ea, #352a40);
+  --line-strong: light-dark(#8f7ca1, #7a6a8a);
+  --ink: light-dark(#22162d, #f2ecf6);
+  --ink-muted: light-dark(#5d4f6a, #bbaec7);
+  --ink-faint: light-dark(#6f617b, #9c8ea9);
+
+  /* ---------- Brand ---------- */
+  --primary: light-dark(#5e2b8c, #b48ae6);
+  --primary-strong: light-dark(#4a1f70, #c9a6f0);
+  --primary-soft: light-dark(#eee3f8, #34224a);
+  --primary-ink: light-dark(#5e2b8c, #cdb0f2);
+  --on-primary: light-dark(#ffffff, #1e0d2e);
+
+  /* ---------- Section hues ---------- */
+  --laines: #f2b135;
+  --laines-soft: light-dark(#fcebc4, #3a2c0e);
+  --laines-ink: light-dark(#7a4d00, #f5c566);
+  --on-laines: #2a1a00;
+  --patterns: var(--primary);
+  --patterns-soft: var(--primary-soft);
+  --projets: light-dark(#2f5da8, #6f9be6);
+  --projets-soft: light-dark(#dde7f7, #1d2a44);
+  --projets-ink: light-dark(#2f5da8, #9dbdf2);
+  --on-projets: light-dark(#ffffff, #0d1a33);
+  --rose: light-dark(#b0386b, #f08db5);
+  --rose-soft: light-dark(#fbe1eb, #45202f);
+
+  /* ---------- States ---------- */
+  --success: light-dark(#17695e, #4fbfa9);
+  --success-soft: light-dark(#d8efea, #133a33);
+  --warning: light-dark(#9a4a00, #f0a35a);
+  --warning-soft: light-dark(#fde6cf, #3d2610);
+  --danger: light-dark(#b42318, #ff8a7a);
+  --danger-soft: light-dark(#fce3e0, #461a16);
+  --on-danger: light-dark(#ffffff, #2a0b07);
+
+  /* ---------- Night (Focus mode, both themes) ---------- */
+  --night: light-dark(#2a1342, #0e0716);
+  --night-raised: light-dark(#3a1f57, #1e1230);
+  --on-night: #f7f0fc;
+  --on-night-muted: #c9b6dc;
+  --night-accent: #f2b135;
+
+  --focus-ring: light-dark(#5e2b8c, #cdb0f2);
+
+  /* ---------- Pelote ---------- */
+  --mascot-body: #9a68cc;
+  --mascot-strand: #7b4bae;
+  --mascot-shine: #c4a2e6;
+  --mascot-ink: #22162d;
+  --mascot-cheek: #f08db5;
+  --mascot-shadow: light-dark(rgb(34 22 45 / 0.12), rgb(0 0 0 / 0.5));
+
+  /* ---------- Type ---------- */
+  --font-display: "Archivo Black", "Arial Black", system-ui, sans-serif;
+  --font-narrow: "Archivo Narrow", "Arial Narrow", system-ui, sans-serif;
+  --font-sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* `font: var(--type-*)`; pair display/narrow styles with their letter-spacing. */
+  --type-display-xl: 400 56px/56px var(--font-display); /* letter-spacing -0.02em */
+  --type-display-l: 400 36px/40px var(--font-display); /* letter-spacing -0.01em */
+  --type-title: 400 22px/28px var(--font-display);
+  --type-focus-count: 700 120px/104px var(--font-narrow); /* letter-spacing -0.03em */
+  --type-model-number: 700 56px/52px var(--font-narrow); /* letter-spacing -0.02em */
+  --type-stat: 700 32px/36px var(--font-narrow);
+  --type-label: 600 13px/16px var(--font-narrow); /* letter-spacing 0.04em, uppercase */
+  --type-heading: 650 18px/24px var(--font-sans);
+  --type-control: 600 15px/20px var(--font-sans);
+  --type-body: 400 16px/24px var(--font-sans);
+  --type-body-strong: 600 16px/24px var(--font-sans);
+  --type-small: 400 14px/20px var(--font-sans);
+  --type-caption: 500 12px/16px var(--font-sans); /* letter-spacing 0.01em */
+  --type-instruction: 400 18px/30px var(--font-sans);
+  --type-focus-instruction: 500 30px/40px var(--font-sans);
+
+  /* ---------- Spacing: 1 maille = 4px ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* ---------- Strand: stroke width of each yarn weight, 0 (lace) to 7 (jumbo) ---------- */
+  --strand-0: 1.5px;
+  --strand-1: 2px;
+  --strand-2: 3px;
+  --strand-3: 4px;
+  --strand-4: 5.5px;
+  --strand-5: 7px;
+  --strand-6: 9px;
+  --strand-7: 11px;
+
+  /* ---------- Shape & depth ---------- */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --shadow-1:
+    0 1px 2px light-dark(rgb(34 22 45 / 0.08), rgb(0 0 0 / 0.4)),
+    0 2px 8px light-dark(rgb(34 22 45 / 0.06), rgb(0 0 0 / 0.3));
+  --shadow-2:
+    0 4px 12px light-dark(rgb(34 22 45 / 0.1), rgb(0 0 0 / 0.45)),
+    0 12px 32px light-dark(rgb(34 22 45 / 0.1), rgb(0 0 0 / 0.4));
+
+  /* ---------- Motion ---------- */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.3, 1);
+  --duration-control: 160ms;
+  --duration-nav: 240ms;
+  --duration-fill: 320ms;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+body {
+  margin: 0;
+  font: var(--type-body);
+  background: var(--surface);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--primary-soft);
+  color: var(--primary-ink);
+}
+
+:where(input, select, textarea) {
+  caret-color: var(--primary);
+  accent-color: var(--primary);
+}
+
+:where(a) {
+  color: var(--primary-ink);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+}
+
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+* {
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

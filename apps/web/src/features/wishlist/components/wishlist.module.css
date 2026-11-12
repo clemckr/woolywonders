@@ -1,0 +1,72 @@
+/* Laines › Wishlist: a card per wish. Dialogs, search and toast share the Stock's styles. */
+.row {
+  display: grid;
+  grid-template-columns: 80px minmax(200px, 1fr) auto auto;
+  grid-template-areas: "img id qty act";
+  gap: var(--space-4) var(--space-5);
+  align-items: center;
+  padding: var(--space-4) var(--space-5);
+  background: var(--surface-raised);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+}
+
+.img {
+  grid-area: img;
+  align-self: start;
+  width: 80px;
+  height: 80px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.id {
+  grid-area: id;
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+  min-width: 0;
+}
+
+.qty {
+  justify-self: end;
+  grid-area: qty;
+  font: var(--type-stat);
+  font-variant-numeric: tabular-nums;
+
+  small {
+    margin-left: var(--space-1);
+    font: 600 15px/20px var(--font-narrow);
+    color: var(--ink-muted);
+  }
+}
+
+.act {
+  grid-area: act;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+@media (max-width: 47.99rem) {
+  .row {
+    grid-template-columns: 64px minmax(0, 1fr);
+    grid-template-areas: "img id" "qty qty" "act act";
+    padding: var(--space-4);
+  }
+
+  .img {
+    width: 64px;
+    height: 64px;
+  }
+
+  .qty {
+    padding: var(--space-3) 0;
+    border-block: 1px solid var(--line);
+  }
+
+  .act {
+    justify-content: space-between;
+  }
+}

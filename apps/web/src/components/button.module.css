@@ -1,0 +1,107 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  height: 44px;
+  padding: 0 var(--space-4);
+  font: var(--type-control);
+  text-decoration: none;
+  white-space: nowrap;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-control) var(--ease-out),
+    border-color var(--duration-control) var(--ease-out),
+    transform var(--duration-control) var(--ease-out);
+
+  &:active:not([data-disabled]) {
+    transform: scale(0.97);
+  }
+
+  &[data-disabled] {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  /* ---------- Sizes ---------- */
+  &[data-size="sm"] {
+    height: 32px;
+    padding: 0 var(--space-3);
+    font-size: 14px;
+    border-radius: var(--radius-sm);
+  }
+
+  &[data-size="lg"] {
+    height: 64px;
+    padding: 0 var(--space-6);
+    font-size: 18px;
+    border-radius: var(--radius-lg);
+  }
+
+  &[data-icon-only] {
+    width: 44px;
+    padding: 0;
+
+    &[data-size="sm"] {
+      width: 32px;
+    }
+
+    &[data-size="lg"] {
+      width: 64px;
+    }
+  }
+
+  /* ---------- Variants ---------- */
+  &[data-variant="primary"] {
+    background: var(--primary);
+    color: var(--on-primary);
+
+    &:hover:not([data-disabled]) {
+      background: var(--primary-strong);
+    }
+  }
+
+  &[data-variant="secondary"] {
+    background: var(--primary-soft);
+    color: var(--primary-ink);
+
+    &:hover:not([data-disabled]) {
+      border-color: var(--primary-ink);
+    }
+  }
+
+  &[data-variant="quiet"] {
+    background: transparent;
+    color: var(--ink);
+
+    &:hover:not([data-disabled]) {
+      background: var(--surface-sunken);
+    }
+  }
+
+  &[data-variant="danger"] {
+    background: var(--danger);
+    color: var(--on-danger);
+  }
+
+  &[data-variant="night"] {
+    background: var(--night-raised);
+    color: var(--on-night);
+
+    &:hover:not([data-disabled]) {
+      border-color: var(--on-night-muted);
+    }
+  }
+
+  &[data-variant="accent"] {
+    background: var(--night-accent);
+    color: var(--on-laines);
+  }
+
+  &:is([data-variant="night"], [data-variant="accent"]):focus-visible {
+    outline-color: var(--night-accent);
+  }
+}
