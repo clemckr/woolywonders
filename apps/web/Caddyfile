@@ -1,0 +1,14 @@
+{$DOMAIN} {
+	encode
+
+	handle /api/* {
+		reverse_proxy api:3000
+	}
+
+	# SPA: unknown paths fall back to index.html for the client-side router.
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}

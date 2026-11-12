@@ -1,0 +1,59 @@
+# Production stack, deployed by .github/workflows/deploy.yaml. Needs DOMAIN and
+# POSTGRES_PASSWORD (URL-safe: openssl rand -hex 32) in the environment, and the
+# remaining API secrets in apps/api/.env.production.local. Storage is Cloudflare R2 and
+# telemetry Grafana Cloud, so the dev-only garage and otel-lgtm services are left out.
+# The deploy pulls prebuilt images from GHCR (IMAGE_PREFIX, IMAGE_TAG); locally,
+# `docker compose -f compose.prod.yaml build` builds the same images from source.
+name: woolywonders
+
+services:
+  web:
+    image: ${IMAGE_PREFIX:-woolywonders}-web:${IMAGE_TAG:-latest}
+    build: { context: ., dockerfile: apps/web/Dockerfile }
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:?}
+    ports: ["80:80", "443:443", "443:443/udp"]
+    volumes: [caddy-data:/data, caddy-config:/config]
+    depends_on: [api]
+
+  api:
+    image: ${IMAGE_PREFIX:-woolywonders}-api:${IMAGE_TAG:-latest}
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    restart: unless-stopped
+    env_file: [apps/api/.env.production.local]
+    environment:
+      DATABASE_URL: postgres://woolywonders:${POSTGRES_PASSWORD:?}@postgres:5432/woolywonders
+      BETTER_AUTH_URL: https://${DOMAIN:?}
+      TRUSTED_ORIGINS: https://${DOMAIN:?}
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://localhost:3000/api/health/check').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"
+      interval: 15m
+      start_period: 30s
+      start_interval: 2s
+      retries: 3
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: woolywonders
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      POSTGRES_DB: woolywonders
+    volumes: [postgres:/var/lib/postgresql]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "woolywonders"]
+      interval: 15m
+      start_period: 60s
+      start_interval: 2s
+
+volumes:
+  postgres:
+  caddy-data:
+  caddy-config:

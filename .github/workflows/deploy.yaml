@@ -1,0 +1,113 @@
+name: Deploy
+
+# Checks, builds both images into GHCR, then pulls them on the VPS over SSH.
+#
+# GitHub environment `production` needs:
+#   vars:    SSH_HOST, SSH_USER, SSH_PORT (optional, defaults to 22)
+#   secrets: SSH_PRIVATE_KEY  (deploy key, its public half in the VPS user's authorized_keys)
+#            SSH_KNOWN_HOSTS  (output of `ssh-keyscan -p <port> <host>`, checked against the VPS)
+#
+# The VPS user must be in the `docker` group and own ~/woolywonders containing
+# `.env` (DOMAIN, POSTGRES_PASSWORD) and apps/api/.env.production.local.
+# Roll back: set IMAGE_TAG in ~/woolywonders/.env to an older commit SHA, then
+# `docker compose -f compose.prod.yaml up -d`.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+# Never cancel a deploy halfway, queue the next one instead.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  check:
+    uses: ./.github/workflows/check.yaml
+    permissions:
+      contents: read
+
+  build:
+    name: Build ${{ matrix.app }}
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      matrix:
+        app: [api, web]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # GHCR image names must be lowercase.
+      - run: echo "IMAGE_PREFIX=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: apps/${{ matrix.app }}/Dockerfile
+          # ponytail: amd64 only, add linux/arm64 for an ARM VPS.
+          platforms: linux/amd64
+          push: true
+          tags: ${{ env.IMAGE_PREFIX }}-${{ matrix.app }}:${{ github.sha }}
+          cache-from: type=gha,scope=${{ matrix.app }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.app }}
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: compose.prod.yaml
+          sparse-checkout-cone-mode: false
+      - run: echo "IMAGE_PREFIX=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
+      - name: Configure SSH
+        env:
+          SSH_HOST: ${{ vars.SSH_HOST }}
+          SSH_USER: ${{ vars.SSH_USER }}
+          SSH_PORT: ${{ vars.SSH_PORT || 22 }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          (umask 077 && printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519)
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          # One alias, so ssh and scp share host, user and port.
+          printf 'Host vps\n  HostName %s\n  User %s\n  Port %s\n' "$SSH_HOST" "$SSH_USER" "$SSH_PORT" > ~/.ssh/config
+      - name: Deploy
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          scp compose.prod.yaml vps:woolywonders/compose.prod.yaml
+          # The job token expires with the job, the remote logs out anyway.
+          ssh vps docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin <<< "$GHCR_TOKEN"
+          ssh vps bash -s -- "$IMAGE_PREFIX" "$GITHUB_SHA" <<'EOF'
+          set -euo pipefail
+          cd woolywonders
+          trap 'docker logout ghcr.io' EXIT
+          # Stored in .env so manual `docker compose` commands use the same images.
+          sed -i '/^IMAGE_\(PREFIX\|TAG\)=/d' .env
+          printf 'IMAGE_PREFIX=%s\nIMAGE_TAG=%s\n' "$1" "$2" >> .env
+          docker compose -f compose.prod.yaml pull api web
+          # Fails the deploy if the api healthcheck does not pass (it also runs migrations).
+          docker compose -f compose.prod.yaml up -d --no-build --wait --wait-timeout 180
+          docker image prune -af --filter until=168h
+          EOF

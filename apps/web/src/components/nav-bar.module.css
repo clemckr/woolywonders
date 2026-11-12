@@ -1,0 +1,88 @@
+.list {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-2);
+  list-style: none;
+  background: var(--surface-raised);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-2);
+}
+
+.cell {
+  flex: 1 1 0;
+  display: flex;
+  transition: flex-grow var(--duration-fill) var(--ease-out);
+
+  &:has([aria-current="page"]) {
+    flex-grow: 1.6;
+  }
+}
+
+.item {
+  position: relative;
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: 52px;
+  padding: 0 var(--space-4);
+  font: var(--type-control);
+  text-decoration: none;
+  color: var(--ink-muted);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-nav) var(--ease-out),
+    color var(--duration-nav) var(--ease-out);
+
+  &:hover {
+    color: var(--ink);
+    background: var(--surface-sunken);
+  }
+
+  &[aria-current="page"] {
+    .cell[data-hue="laines"] & {
+      background: var(--laines);
+      color: var(--on-laines);
+    }
+
+    .cell[data-hue="patterns"] & {
+      background: var(--patterns);
+      color: var(--on-primary);
+    }
+
+    .cell[data-hue="projets"] & {
+      background: var(--projets);
+      color: var(--on-projets);
+    }
+  }
+}
+
+.badge {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  box-sizing: border-box;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  font: 400 12px/18px var(--font-narrow);
+  border-radius: var(--radius-pill);
+  background: var(--danger);
+  color: var(--on-danger);
+}
+
+/* Below sm, inactive items show their icon only; the label stays for screen readers. */
+@media (width < 40rem) {
+  .nav[data-placement="bottom"] .item:not([aria-current="page"]) .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}

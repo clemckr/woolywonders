@@ -18,6 +18,7 @@
     "@commitlint/cli": "^21.2.3",
     "@commitlint/config-conventional": "^21.2.3",
     "@effect/tsgo": "^0.51.0",
+    "@tanstack/intent": "^0.5.5",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.0",
     "oxfmt": "^0.72.0",
@@ -46,9 +47,14 @@
     },
     "runtime": {
       "name": "node",
-      "version": "^24.21.0",
+      "version": "^26.13.0",
       "onFail": "download"
     }
   },
-  "packageManager": "pnpm@12.9.1"
+  "packageManager": "pnpm@12.9.1",
+  "intent": {
+    "skills": [
+      "@tanstack/*"
+    ]
+  }
 }

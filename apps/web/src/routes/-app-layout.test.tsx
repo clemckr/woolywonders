@@ -1,0 +1,60 @@
+import {
+  createMemoryHistory,
+  createRootRoute,
+  createRoute,
+  createRouter,
+  RouterProvider,
+} from "@tanstack/react-router";
+import { render } from "vitest-browser-react";
+import { page } from "vitest/browser";
+
+import i18n from "#/lib/i18n.ts";
+import "#/styles/tokens.css";
+
+import { Route } from "./_authenticated.tsx";
+
+const renderAt = async (path: string) => {
+  const rootRoute = createRootRoute({ component: Route.options.component! });
+  const routeTree = rootRoute.addChildren(
+    ["/directory", "/stash", "/wishlist"].map((p) =>
+      createRoute({ getParentRoute: () => rootRoute, path: p }),
+    ),
+  );
+  const router = createRouter({
+    routeTree,
+    history: createMemoryHistory({ initialEntries: [path] }),
+  });
+  await i18n.changeLanguage("fr");
+  return render(<RouterProvider router={router} />);
+};
+
+test("desktop: sidebar marks the section and the current view", async () => {
+  await page.viewport(1440, 900);
+  const screen = await renderAt("/stash");
+  const views = screen.getByRole("navigation", { name: "Vues de mes laines" });
+  await expect
+    .element(views.getByRole("link", { name: "Stock" }))
+    .toHaveAttribute("aria-current", "page");
+  await expect
+    .element(views.getByRole("link", { name: "Répertoire" }))
+    .not.toHaveAttribute("aria-current");
+  // Section link points at /directory but stays current on /stash.
+  await expect
+    .element(
+      screen.getByRole("navigation", { name: "Sections" }).getByRole("link", { name: "Laines" }),
+    )
+    .toHaveAttribute("aria-current", "page");
+  expect(screen.container.querySelector('[role="tablist"]')).not.toBeVisible();
+});
+
+test("mobile: views become tabs that navigate", async () => {
+  await page.viewport(390, 844);
+  const screen = await renderAt("/directory");
+  await expect
+    .element(screen.getByRole("tab", { name: "Répertoire" }))
+    .toHaveAttribute("aria-selected", "true");
+  await screen.getByRole("tab", { name: "Souhaits" }).click();
+  await expect
+    .element(screen.getByRole("tab", { name: "Souhaits" }))
+    .toHaveAttribute("aria-selected", "true");
+});

@@ -1,0 +1,677 @@
+/* Laines › Stock: a card per colorway, a shelf per dye lot. */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.num {
+  font-family: var(--font-narrow);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.sub {
+  margin: 0;
+  font: var(--type-small);
+  color: var(--ink-muted);
+}
+
+.none {
+  margin-top: var(--space-6);
+}
+
+.search {
+  position: relative;
+  flex: 1 1 340px;
+  max-width: 480px;
+}
+
+.searchIcon {
+  position: absolute;
+  left: var(--space-4);
+  top: 15px;
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+.searchInput {
+  box-sizing: border-box;
+  width: 100%;
+  height: 52px;
+  padding: 0 var(--space-4) 0 48px;
+  font: var(--type-body);
+  color: var(--ink);
+  background: var(--surface-raised);
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-1);
+
+  &::placeholder {
+    color: var(--ink-faint);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+    border-color: var(--primary);
+  }
+}
+
+/* ---------- Page ---------- */
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.sum {
+  margin: 0;
+  font: var(--type-small);
+  color: var(--ink-muted);
+
+  b {
+    font: 700 16px/20px var(--font-narrow);
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin: 0;
+  font: var(--type-caption);
+  color: var(--ink-muted);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.none {
+  margin: var(--space-6) 0;
+  color: var(--ink-muted);
+}
+
+/* ---------- Fil: one card per colorway ---------- */
+.fil {
+  display: grid;
+  grid-template-columns: 80px minmax(180px, 240px) minmax(0, 1fr) auto;
+  grid-template-areas: "img id shelf total" ". ed ed ed";
+  gap: var(--space-4) var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  background: var(--surface-raised);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+}
+
+.img {
+  grid-area: img;
+  align-self: start;
+  width: 80px;
+  height: 80px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.photo,
+.drawn,
+.drawn svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.photo {
+  object-fit: cover;
+}
+
+.tail {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.strands {
+  fill: none;
+  stroke: rgb(34 22 45 / 0.22);
+  stroke-width: 1.6;
+}
+
+.edge {
+  fill: none;
+  stroke: rgb(34 22 45 / 0.18);
+  stroke-width: 1;
+}
+
+.idCol {
+  grid-area: id;
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+  min-width: 0;
+}
+
+.name {
+  margin: 0;
+  font: var(--type-heading);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-2);
+  font: var(--type-small);
+  color: var(--ink-muted);
+}
+
+.yield {
+  font: 600 15px/20px var(--font-narrow);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.total {
+  grid-area: total;
+  display: grid;
+  justify-items: end;
+  align-content: start;
+  gap: var(--space-1);
+  text-align: right;
+}
+
+.eq {
+  font: var(--type-stat);
+  font-variant-numeric: tabular-nums;
+
+  small {
+    margin-left: var(--space-1);
+    font: 600 15px/20px var(--font-narrow);
+    color: var(--ink-muted);
+  }
+}
+
+/* ---------- Shelves: a row of skeins per dye lot ---------- */
+.shelves {
+  grid-area: shelf;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3) var(--space-5);
+  min-width: 0;
+}
+
+.shelf {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.bain {
+  padding-left: var(--space-1);
+  font: var(--type-caption);
+  color: var(--ink-muted);
+}
+
+.shelfRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+
+.shelfNew {
+  align-self: flex-end;
+  margin-bottom: 20px;
+}
+
+.ball {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  width: 60px;
+  padding: 0 0 var(--space-1);
+  font: inherit;
+  color: var(--ink-muted);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background-color 0.16s var(--ease-out);
+
+  &:hover {
+    background: var(--surface-sunken);
+  }
+
+  &[data-selected] {
+    background: var(--primary-soft);
+    color: var(--primary-ink);
+
+    .ballBox {
+      border-bottom-color: var(--primary);
+    }
+
+    .notch[data-on] {
+      background: var(--primary);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+.ballBox {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 64px;
+  padding-bottom: var(--space-1);
+  border-bottom: 1.5px solid var(--line);
+}
+
+.pct {
+  font-size: 14px;
+  line-height: 16px;
+}
+
+.ballAdd .ballBox {
+  align-items: center;
+}
+
+.plus {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--ink-muted);
+  border: 1.5px dashed var(--line-strong);
+  border-radius: var(--radius-pill);
+}
+
+.ballAdd:hover .plus {
+  color: var(--primary-ink);
+  border-color: var(--primary);
+}
+
+.cran {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.pastille {
+  display: block;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  box-shadow: inset 0 0 0 1px rgb(34 22 45 / 0.18);
+}
+
+/* ---------- Editing a skein or adding a dye lot ---------- */
+.editor {
+  grid-area: ed;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface-sunken);
+  border-radius: var(--radius-md);
+}
+
+.editorQ {
+  flex: 1 1 220px;
+  display: grid;
+  gap: var(--space-1);
+}
+
+.editorTitle {
+  margin: 0;
+  font: var(--type-body-strong);
+}
+
+.editorNote {
+  margin: 0;
+  font: var(--type-caption);
+  color: var(--ink-muted);
+}
+
+.editorActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.lotField {
+  flex: 0 1 220px;
+}
+
+.editor .levels {
+  grid-template-columns: repeat(6, minmax(44px, 64px));
+  width: auto;
+}
+
+.editor .level {
+  background: transparent;
+  box-shadow: none;
+  min-height: 72px;
+
+  &[aria-pressed="true"] {
+    background: var(--surface-raised);
+    box-shadow: var(--shadow-1);
+  }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 47.99rem) {
+  .fil {
+    grid-template-columns: 64px minmax(0, 1fr);
+    grid-template-areas: "img id" "total total" "shelf shelf" "ed ed";
+    gap: var(--space-4);
+    padding: var(--space-4);
+  }
+
+  .img {
+    width: 64px;
+    height: 64px;
+  }
+
+  .total {
+    grid-auto-flow: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-3) 0;
+    text-align: left;
+    border-block: 1px solid var(--line);
+  }
+
+  .shelves {
+    row-gap: var(--space-4);
+  }
+
+  .ball {
+    width: 52px;
+  }
+
+  .editor .levels,
+  .levels {
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .editor .level {
+    background: var(--surface-raised);
+    box-shadow: inset 0 0 0 1px var(--line);
+
+    &[aria-pressed="true"] {
+      background: var(--primary-soft);
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+  }
+
+  .editorActions {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ball {
+    transition: none;
+  }
+}
+
+/* ---------- Notches: six, one per remaining value ---------- */
+.notches {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.notch {
+  display: block;
+  width: 6px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--line);
+
+  &[data-on] {
+    background: var(--ink);
+  }
+}
+
+.levels {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(44px, 1fr));
+  gap: var(--space-1);
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.legend {
+  grid-column: 1 / -1;
+  padding: 0;
+  margin-bottom: var(--space-1);
+  font: var(--type-label);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.level {
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: var(--space-1);
+  min-height: 64px;
+  padding: 0 0 var(--space-2);
+  font: inherit;
+  color: var(--ink-muted);
+  background: var(--surface-raised);
+  border: 0;
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 0 0 1px var(--line);
+  cursor: pointer;
+
+  &[aria-pressed="true"] {
+    color: var(--primary-ink);
+    background: var(--primary-soft);
+    box-shadow: inset 0 0 0 2px var(--primary);
+
+    .notch[data-on] {
+      background: var(--primary);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* ---------- Dialogs ---------- */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: rgb(34 22 45 / 0.5);
+}
+
+.dialog {
+  position: fixed;
+  z-index: 21;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  gap: var(--space-4);
+  box-sizing: border-box;
+  width: min(520px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: var(--space-5);
+  overflow-y: auto;
+  transform: translate(-50%, -50%);
+  color: var(--ink);
+  background: var(--surface-raised);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-2);
+}
+
+.dialogTitle {
+  margin: 0;
+  font: var(--type-title);
+}
+
+.dialogStep {
+  margin: calc(var(--space-2) * -1) 0 0;
+  font: var(--type-small);
+  color: var(--ink-muted);
+}
+
+.dialogClose {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+}
+
+.dialogActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.addForm {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.choices {
+  display: grid;
+  gap: var(--space-1);
+  max-height: 320px;
+  padding: 0;
+  margin: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.choice,
+.chosen {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 56px;
+  padding: var(--space-2) var(--space-3);
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-md);
+
+  b {
+    display: block;
+  }
+}
+
+.choice {
+  cursor: pointer;
+
+  &:hover {
+    background: var(--surface-sunken);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+.swatch {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  object-fit: cover;
+  border-radius: var(--radius-pill);
+  box-shadow: inset 0 0 0 1px rgb(34 22 45 / 0.18);
+}
+
+.chosen {
+  background: var(--surface-sunken);
+}
+
+.error {
+  margin: 0;
+  color: var(--danger);
+}
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  z-index: 10;
+  left: 50%;
+  bottom: calc(var(--space-5) + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  font: var(--type-small);
+  background: var(--surface-raised);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-2);
+  transform: translateX(-50%);
+}
+
+@media (max-width: 47.99rem) {
+  /* Above the bottom navigation bar. */
+  .toast {
+    bottom: calc(104px + env(safe-area-inset-bottom));
+  }
+}
+
+/* ---------- Loading ---------- */
+.bone {
+  min-height: 96px;
+  background: var(--surface-sunken);
+  box-shadow: none;
+}

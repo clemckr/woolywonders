@@ -1,0 +1,617 @@
+{
+  "common": {
+    "ok": "OK",
+    "undo": "Annuler",
+    "dismiss": "Fermer"
+  },
+  "nav": {
+    "yarn": "Laines",
+    "signOut": "Se déconnecter",
+    "label": "Navigation",
+    "sections": "Sections",
+    "yarnTitle": "Mes laines",
+    "yarnLede": "Les laines que tu connais, celles que tu as, celles qui te font envie.",
+    "yarnViews": "Vues de mes laines"
+  },
+  "directory": {
+    "title": "Répertoire",
+    "subtitle": "Tes Marques, leurs Fils et leurs Coloris.",
+    "search": "Rechercher un fil, une marque…",
+    "brands_one": "{{count}} Marque",
+    "brands_other": "{{count}} Marques",
+    "yarns_one": "{{count}} Fil",
+    "yarns_other": "{{count}} Fils",
+    "colorways_one": "{{count}} Coloris",
+    "colorways_other": "{{count}} Coloris",
+    "yarnCount_one": "{{count}} fil",
+    "yarnCount_other": "{{count}} fils",
+    "colorwayCount_one": "{{count}} coloris",
+    "colorwayCount_other": "{{count}} coloris",
+    "empty": "Aucun fil pour l’instant.",
+    "noResults": "Aucun fil ne correspond à ta recherche.",
+    "composition": "Composition",
+    "weight": "Poids",
+    "length": "Métrage",
+    "hookSize": "Crochet recommandé",
+    "colorwaysTitle": "Coloris · {{count}}",
+    "colorwayFilter": {
+      "all": "Tous",
+      "owned": "En stock"
+    },
+    "colorFamilyTitle": "{{family}} · {{count}}",
+    "colorFamilies": {
+      "white": "Blanc",
+      "yellow": "Jaune",
+      "orange": "Orange",
+      "red": "Rouge",
+      "pink": "Rose",
+      "purple": "Violet",
+      "blue": "Bleu",
+      "green": "Vert",
+      "brown": "Marron",
+      "gray": "Gris",
+      "black": "Noir",
+      "multicolor": "Multicolore"
+    },
+    "fibers": {
+      "wool": "laine",
+      "merino": "mérinos",
+      "alpaca": "alpaga",
+      "mohair": "mohair",
+      "cashmere": "cachemire",
+      "angora": "angora",
+      "yak": "yak",
+      "camel": "chameau",
+      "silk": "soie",
+      "cotton": "coton",
+      "linen": "lin",
+      "hemp": "chanvre",
+      "bamboo": "bambou",
+      "viscose": "viscose",
+      "acrylic": "acrylique",
+      "nylon": "nylon",
+      "polyester": "polyester",
+      "metallic": "métallisé",
+      "other": "autre"
+    },
+    "form": {
+      "close": "Fermer",
+      "cancel": "Annuler",
+      "save": "Enregistrer",
+      "brand": {
+        "newTitle": "Nouvelle marque",
+        "editTitle": "Modifier la marque",
+        "create": "Créer la marque",
+        "name": "Nom",
+        "namePlaceholder": "Ex. Phildar",
+        "nameDescription": "Le nom imprimé sur l’étiquette.",
+        "usage": "{{yarns}} et {{colorways}} rattachés à cette marque.",
+        "delete": "Supprimer la marque",
+        "deleteTitle": "Supprimer cette marque ?",
+        "deleteDescription": "C’est définitif. Une marque qui a encore des fils ne peut pas être supprimée."
+      },
+      "yarn": {
+        "newTitle": "Nouveau fil",
+        "editTitle": "Modifier le fil",
+        "create": "Créer le fil",
+        "brand": "Marque",
+        "brandPlaceholder": "Choisir une marque",
+        "name": "Nom du fil",
+        "namePlaceholder": "Ex. Phil Coton 3",
+        "composition": "Composition",
+        "compositionPlaceholder": "Ex. 100 % coton",
+        "compositionInvalid": "Des fibres avec leur pourcentage, 100 % au total, par ex. 70 % mohair, 30 % soie.",
+        "weight": "Poids (g)",
+        "weightPlaceholder": "Ex. 50",
+        "length": "Métrage (m)",
+        "lengthPlaceholder": "Ex. 121",
+        "hookSize": "Crochet recommandé (mm)",
+        "hookSizePlaceholder": "Ex. 3",
+        "usage": "{{colorways}} rattachés à ce fil.",
+        "delete": "Supprimer ce fil",
+        "deleteTitle": "Supprimer ce fil ?",
+        "deleteDescription": "Ses coloris et leurs photos seront supprimés aussi. C’est définitif."
+      },
+      "colorway": {
+        "newTitle": "Nouveau coloris",
+        "editTitle": "Modifier le coloris",
+        "create": "Ajouter le coloris",
+        "yarn": "Fil",
+        "name": "Nom du coloris",
+        "namePlaceholder": "Ex. Ecru",
+        "exactColor": "Couleur exacte (hex)",
+        "exactColorPlaceholder": "Ex. #EFE7D6",
+        "exactColorDescription": "Choisissez-la avec la pastille ou saisissez son code hex.",
+        "exactColorPick": "Choisir une couleur",
+        "exactColorInvalid": "6 caractères 0–9 ou A–F après le #, par ex. #6B7FA6.",
+        "photo": "Photo (optionnelle)",
+        "photoAdd": "Ajouter une photo",
+        "photoChange": "Changer la photo",
+        "photoDescription": "Aide à reconnaître le coloris en magasin. JPG ou PNG.",
+        "photoTooLarge": "La photo doit faire 10 Mo au plus.",
+        "delete": "Supprimer ce coloris",
+        "deleteTitle": "Supprimer ce coloris ?",
+        "deleteDescription": "Ses photos seront supprimées aussi. C’est définitif."
+      }
+    },
+    "lede": "Toutes tes marques, leurs fils et leurs coloris, que tu les aies en stock ou non.",
+    "searchLabel": "Rechercher un fil, une marque ou un coloris",
+    "searchPlaceholder": "Fil, marque, coloris ou couleur",
+    "clearSearch": "Effacer la recherche",
+    "stockLabel": "Filtrer selon ton stock",
+    "stock": {
+      "all": "Tous",
+      "owned": "En stock",
+      "none": "Pas en stock"
+    },
+    "filters": "Filtres",
+    "filtersCount": "Filtres · {{count}}",
+    "clearAll": "Tout effacer",
+    "filterBrand": "Marque",
+    "filterWeight": "Poids du fil",
+    "filterColor": "Couleur",
+    "filterFiber": "Fibre",
+    "removeFilter": "Retirer le filtre {{label}}",
+    "chipColor": "Couleur · {{family}}",
+    "results": "Fils du répertoire",
+    "saved": "« {{name}} » enregistré",
+    "deleted": "« {{name}} » supprimé",
+    "photoFailed": "« {{name}} » enregistré, mais une photo n’a pas été envoyée : {{reason}}",
+    "add": "Ajouter un fil",
+    "more": "Voir plus de fils",
+    "edit": "Modifier",
+    "editLabel": "Modifier {{name}}",
+    "inStock": "{{count}} pel. en stock",
+    "photoOf": "Photo de {{name}}",
+    "photo": "Photo",
+    "notesPrefix": "Notes : ",
+    "hook": "Crochet",
+    "colorways": "Coloris",
+    "showColorways_one": "Voir le coloris",
+    "showColorways_other": "Voir les {{count}} coloris",
+    "collapse": "Replier",
+    "swatchCard": "Nuancier · {{count}} coloris",
+    "swatchHint": "Classés par famille, du clair au foncé. Touche un coloris pour voir ses photos, sa teinte exacte et tes notes.",
+    "skeinsShort": "{{count}} pel.",
+    "photoCount_one": "{{count}} photo",
+    "photoCount_other": "{{count}} photos",
+    "withNotes": "avec notes",
+    "weightTitle": "Poids {{number}} · {{name}}",
+    "weights": {
+      "lace": "Dentelle",
+      "superFine": "Super fin",
+      "fine": "Fin",
+      "light": "Léger",
+      "medium": "Moyen",
+      "bulky": "Épais",
+      "superBulky": "Très épais",
+      "jumbo": "Jumbo"
+    },
+    "detail": {
+      "region": "Coloris {{name}}",
+      "close": "Fermer la fiche de {{name}}",
+      "views": "Vues du coloris",
+      "exactColor": "Teinte exacte",
+      "mainPhoto": "Photo principale",
+      "photo": "Photo {{number}}",
+      "viewAlt": "{{view}} du coloris {{name}}",
+      "pillExact": "Teinte exacte · {{hex}}",
+      "pillFamily": "Pas de teinte exacte · {{family}}",
+      "pillNoPhoto": "Pas encore de photo · teinte exacte",
+      "exactColorLabel": "Couleur exacte",
+      "noExactColor": "Non renseignée",
+      "stock": "Stock",
+      "notInStock": "Pas en stock",
+      "photos": "Photos",
+      "noPhotos": "Aucune",
+      "photosOf": "{{count}} / 4",
+      "notes": "Notes"
+    },
+    "loadError": {
+      "title": "Le Répertoire n’a pas pu se charger",
+      "text": "Vérifie ta connexion, puis réessaie.",
+      "retry": "Réessayer",
+      "mascot": "Pelote oups"
+    },
+    "moreError": "La suite n’a pas pu se charger. Réessaie.",
+    "noMatch": {
+      "title": "Aucun fil ne correspond",
+      "text": "Essaie un autre mot ou retire un filtre. La recherche regarde aussi les noms de coloris.",
+      "clear": "Effacer la recherche et les filtres",
+      "mascot": "Pelote cherche"
+    },
+    "emptyText": "Ajoute les fils que tu connais, que tu en aies ou non : tu sauras en magasin ce que tu as déjà.",
+    "emptyMascot": "Pelote dort",
+    "editor": {
+      "editTitle": "Modifier « {{name}} »",
+      "photoGroup": "Photo du fil",
+      "photoAdd": "Ajouter une photo",
+      "photoAddSub": "Pelote ou étiquette",
+      "replace": "Remplacer",
+      "photoRemove": "Retirer la photo du fil",
+      "brandHint": "Choisis-en une ou tape un nouveau nom",
+      "compositionHint": "Ex. 80 % mérinos, 20 % soie",
+      "weightClass": "Poids du fil",
+      "lengthPerSkein": "Métrage par pelote",
+      "skeinWeight": "Poids de la pelote",
+      "hook": "Crochet conseillé",
+      "notes": "Notes personnelles",
+      "notesHint": "Tenue au lavage, rendu, projets où tu l’as utilisé…",
+      "nameRequired": "Donne un nom au fil.",
+      "brandRequired": "Indique la marque, ou tapes-en une nouvelle.",
+      "lengthInvalid": "Indique un métrage supérieur à 0, ou laisse vide.",
+      "gramsInvalid": "Indique un poids supérieur à 0, ou laisse vide.",
+      "hookInvalid": "Indique une taille de crochet entre 0,5 et 40 mm, ex. 3,5.",
+      "colorwaysHint": "Nom, famille et teinte sur la ligne. Ouvre « Détails » pour le code hex exact, les photos et tes notes.",
+      "colorwayIncomplete": "Il manque un nom, une famille de couleur ou un code hex valide à au moins un coloris.",
+      "colorwayRequired": "Un fil a au moins un coloris.",
+      "addColorway": "Ajouter un coloris",
+      "tint": "Teinte de {{name}}",
+      "colorwayName": "Nom du coloris",
+      "family": "Famille de couleur de {{name}}",
+      "familyPlaceholder": "Famille…",
+      "thisColorway": "ce coloris",
+      "details": "Détails",
+      "detailsWith": "Détails · {{extras}}",
+      "notesShort": "notes",
+      "hide": "Masquer",
+      "removeColorway": "Retirer {{name}}",
+      "exactColorHint": "Ex. #5B2A4E. La pastille à gauche ouvre le sélecteur.",
+      "photos": "Photos du coloris",
+      "photosHint": "La teinte en lumière du jour, le fil de près, un échantillon ou un ouvrage.",
+      "main": "Principale",
+      "mainAdd": "Ajouter la photo principale",
+      "mainAddSub": "Elle remplace l’aplat de couleur",
+      "mainRemove": "Retirer la photo principale",
+      "photoAlt": "Photo {{number}}",
+      "photoRemoveN": "Retirer la photo {{number}}",
+      "photoMore": "Ajouter",
+      "slotsLeft_one": "{{count}} place libre",
+      "slotsLeft_other": "{{count}} places libres",
+      "full": "Maximum atteint",
+      "fullSub": "Retire une photo pour en ajouter",
+      "ignored_one": "{{count}} image ignorée : 4 photos au maximum, dont la principale.",
+      "ignored_other": "{{count}} images ignorées : 4 photos au maximum, dont la principale.",
+      "colorwayNotes": "Notes sur ce coloris",
+      "colorwayNotesHint": "Écart avec la photo du fabricant, bains différents, associations qui marchent…",
+      "delete": "Supprimer le fil",
+      "deleteConfirm": "Confirmer la suppression",
+      "deleteWarning_one": "Le fil et son coloris disparaîtront du répertoire, avec leurs pelotes.",
+      "deleteWarning_other": "Le fil et ses {{count}} coloris disparaîtront du répertoire, avec leurs pelotes."
+    },
+    "loading": "Chargement…"
+  },
+  "stash": {
+    "title": "Stock",
+    "subtitle": "Toutes tes Pelotes, par Coloris puis par Bain.",
+    "search": "Rechercher un coloris, un fil…",
+    "brand": "Marque",
+    "brandCount": "Marque · {{count}}",
+    "skeins_one": "{{count}} pelote",
+    "skeins_other": "{{count}} pelotes",
+    "dyeLots_one": "{{count}} bain",
+    "dyeLots_other": "{{count}} bains",
+    "total": "{{skeins}} + {{percent}}",
+    "dyeLot": "Bain {{name}}",
+    "noDyeLot": "Sans bain",
+    "noResults": "Aucune pelote ne correspond à ta recherche.",
+    "addShort": "Ajouter",
+    "addToLot": "Ajouter des pelotes à ce bain",
+    "add": {
+      "title": "Ajouter des pelotes",
+      "step": "Étape {{step}} sur 2 · {{label}}",
+      "chooseColorway": "Choisis le Coloris",
+      "colorway": "Coloris",
+      "change": "Changer",
+      "dyeLot": "Bain",
+      "dyeLotPlaceholder": "Ex. 4710",
+      "count": "Nombre de pelotes",
+      "countInvalid": "Entre 1 et 99 pelotes.",
+      "remaining": "Restant",
+      "submit_one": "Ajouter {{count}} pelote",
+      "submit_other": "Ajouter {{count}} pelotes",
+      "notInStash": "Pas en stock",
+      "noColorways": "Ajoute d’abord un coloris dans ton Répertoire.",
+      "newLot": "Nouveau bain pour {{colorway}}.",
+      "noLot": "Laisse vide pour des pelotes sans numéro de bain.",
+      "existingLot_one": "{{count}} pelote déjà dans ce bain.",
+      "existingLot_other": "{{count}} pelotes déjà dans ce bain.",
+      "added_one": "{{count}} pelote {{colorway}} ajoutée au Stock.",
+      "added_other": "{{count}} pelotes {{colorway}} ajoutées au Stock."
+    },
+    "detail": {
+      "hint": "Touche un cran pour régler ce qui reste. Au cran 10 %, tu peux déclarer la Pelote épuisée.",
+      "skein": "Pelote {{number}}",
+      "usedUp": "Épuisée : retirer du Stock",
+      "deleteTitle": "Supprimer la pelote ?",
+      "deleteDescription": "Cette Pelote {{colorway}} ({{dyeLot}}) est épuisée. Elle sera retirée du Stock ; cette action est définitive.",
+      "delete": "Supprimer",
+      "keep": "Garder",
+      "removed": "Pelote épuisée retirée du Stock."
+    },
+    "empty": {
+      "title": "Ton Stock est vide",
+      "description": "Ajoute les Pelotes que tu possèdes pour savoir en magasin ce que tu as déjà."
+    },
+    "loading": "Chargement de ton Stock…",
+    "loadError": {
+      "title": "Le Stock n’a pas pu se charger"
+    },
+    "legend": "Six crans, un par palier :",
+    "legendHint": "touche une pelote pour la mettre à jour.",
+    "filterLabel": "Filtrer les fils",
+    "tabs": {
+      "all": "Tous",
+      "open": "Entamés",
+      "low": "Stock bas"
+    },
+    "status": {
+      "ok": "En stock",
+      "low": "Stock bas"
+    },
+    "newLot": "Nouveau bain",
+    "lotNumber": "Numéro de bain",
+    "lotRequired": "Indique le numéro de bain.",
+    "lotExists": "Ce bain existe déjà : ajoute la pelote sur son étagère.",
+    "lotHint": "Le numéro de bain est sur l’étiquette, à côté du coloris. Le bain commence avec une pelote pleine.",
+    "newLotTitle": "Nouveau bain de {{name}}",
+    "addLot": "Ajouter le bain",
+    "close": "Fermer",
+    "unit": "pel.",
+    "skeinLabel": "Pelote {{number}}, il reste {{percent}}. Mettre à jour",
+    "addToLotLabel": "Ajouter une pelote au bain {{name}}",
+    "newLotLabel": "Nouveau bain de {{name}}",
+    "editorTitle": "Il reste combien sur la pelote {{number}} ?",
+    "editorNote": "{{lot}} · à 0 %, la pelote quitte ton stock.",
+    "remove": "Retirer la pelote",
+    "levels": "Ce qui reste sur la pelote"
+  },
+  "wishlist": {
+    "quantityLabel": "Pelotes souhaitées, {{name}}",
+    "search": "Rechercher un souhait…",
+    "noResults": "Aucun Souhait ne correspond à ta recherche.",
+    "loading": "Chargement de tes Souhaits…",
+    "loadError": {
+      "title": "Les Souhaits ne se sont pas chargés"
+    },
+    "title": "Souhaits",
+    "subtitle": "Les Coloris à acheter. Une fois achetés, ils rejoignent ton Stock.",
+    "count_one": "{{count}} Souhait",
+    "count_other": "{{count}} Souhaits",
+    "toBuy_one": "{{count}} pelote à acheter",
+    "toBuy_other": "{{count}} pelotes à acheter",
+    "wished": "Souhaité",
+    "remove": "Retirer des Souhaits",
+    "removed": "{{colorway}} retiré des Souhaits.",
+    "added": "{{colorway}} ajouté aux Souhaits.",
+    "add": {
+      "title": "Ajouter un souhait",
+      "quantityInvalid": "Entre 1 et 999 pelotes.",
+      "submit_one": "Souhaiter {{count}} pelote",
+      "submit_other": "Souhaiter {{count}} pelotes"
+    },
+    "buy": {
+      "title": "Je l’ai acheté",
+      "dyeLotRequired": "Indique le Bain : il sert à repérer les écarts de teinte.",
+      "noDyeLot": "Rien n’est créé tant que le Bain manque.",
+      "description_one": "Crée {{count}} Pelote à 100 % dans ton Stock, du Bain {{dyeLot}}. Le Souhait disparaît ensuite.",
+      "description_other": "Crée {{count}} Pelotes à 100 % dans ton Stock, toutes du Bain {{dyeLot}}. Le Souhait disparaît ensuite.",
+      "submit_one": "Ajouter {{count}} pelote au Stock",
+      "submit_other": "Ajouter {{count}} pelotes au Stock"
+    },
+    "empty": {
+      "title": "Aucun Souhait",
+      "description": "Note ici les Coloris à acheter. Quand c’est fait, ils rejoindront ton Stock en un geste."
+    }
+  },
+  "catalog": {
+    "importButton": "Importer depuis un Catalogue",
+    "title": "Importer depuis un Catalogue",
+    "titleShort": "Importer",
+    "catalogTitle": "Catalogue {{catalog}}",
+    "step": "Étape {{step}} sur 3 · {{label}}",
+    "chooseCatalog": "Choisis un Catalogue",
+    "chooseYarn": "Choisis un Fil",
+    "chooseColorways": "Coche les Coloris à importer",
+    "catalogColumn": "1 · Catalogue",
+    "yarnColumn": "2 · Fil",
+    "colorwayColumn": "3 · Coloris",
+    "searchCatalogs": "Rechercher dans les Catalogues",
+    "searchYarns": "Rechercher un fil {{catalog}}",
+    "noResults": "Aucun résultat ne correspond à ta recherche.",
+    "pickCatalog": "Choisis un Catalogue pour voir ses fils.",
+    "pickYarn": "Choisis un fil pour cocher ses coloris.",
+    "importHint": "L’import est une copie : tu peux la modifier sans toucher au Catalogue.",
+    "importYarnHint": "C’est une copie : {{yarn}} et les Coloris cochés rejoignent ton Répertoire. Tu pourras les modifier, le Catalogue ne les changera pas.",
+    "alreadyImported": "Déjà dans ton Répertoire",
+    "colorwayImported": "déjà importé",
+    "hookSize": "crochet {{size}}",
+    "selection": "{{count}} coloris sur {{total}}",
+    "summary": "{{selection}} · {{yarn}} rejoindra {{brand}} dans ton Répertoire.",
+    "submit_one": "Importer {{count}} coloris",
+    "submit_other": "Importer {{count}} coloris",
+    "back": "Retour",
+    "imported_one": "{{yarn}} importé avec {{count}} coloris.",
+    "imported_other": "{{yarn}} importé avec {{count}} coloris.",
+    "view": "Voir"
+  },
+  "errors": {
+    "BrandNameTaken": "Tu as déjà une marque avec ce nom.",
+    "BrandInUse": "Cette marque a encore des fils. Supprime-les ou change leur marque d’abord.",
+    "BrandLimitReached": "Tu as atteint le nombre maximum de marques.",
+    "YarnLimitReached": "Tu as atteint le nombre maximum de fils.",
+    "ColorwayLimitReached": "Ce fil a atteint le nombre maximum de coloris.",
+    "BrandNotFound": "Cette marque n’existe plus.",
+    "YarnNotFound": "Ce fil n’existe plus.",
+    "ColorwayNotFound": "Ce coloris n’existe plus.",
+    "StorageQuotaExceeded": "Tu as atteint ta limite de photos.",
+    "InvalidImage": "Ce fichier n’a pas pu être lu comme une photo.",
+    "TooManyRequests": "Trop d’envois. Réessaie dans un instant.",
+    "unknown": "Une erreur est survenue. Réessaie.",
+    "SkeinLimitReached": "Tu as atteint le nombre maximum de pelotes.",
+    "SkeinNotFound": "Cette pelote n’existe plus.",
+    "CatalogYarnNotFound": "Ce fil n’est plus dans le Catalogue.",
+    "WishNotFound": "Ce souhait n’existe plus.",
+    "WishAlreadyExists": "Ce coloris est déjà dans tes Souhaits."
+  },
+  "auth": {
+    "brand": "WoolyWonders",
+    "tagline": "Les laines que tu as, celles qui te font envie, rangées comme un livret de modèles.",
+    "mascot": "Pelote, la pelote de WoolyWonders, flotte doucement",
+    "mascotOups": "Pelote secoue la tête",
+    "mascotWaiting": "Pelote attend tranquillement",
+    "back": "Retour",
+    "email": "Adresse e-mail",
+    "emailPlaceholder": "prenom@exemple.fr",
+    "password": "Mot de passe",
+    "passwordHint": "8 caractères minimum.",
+    "passwordLength": "Longueur",
+    "passwordShort": "{{count}} sur {{min}} caractères",
+    "passwordOk": "{{count}} caractères, c’est bon",
+    "google": "Continuer avec Google",
+    "orEmail": "ou avec ton e-mail",
+    "login": {
+      "title": "Reprends le fil",
+      "subtitle": "Ton stock et tes souhaits t’attendent là où tu les as laissés.",
+      "forgotPassword": "Mot de passe oublié ?",
+      "rememberMe": "Garder la session ouverte sur cet appareil",
+      "submit": "Se connecter",
+      "noAccount": "Pas encore de compte ? <signup>Créer un compte</signup>",
+      "passwordReset": "<strong>Mot de passe enregistré.</strong> Connecte-toi avec le nouveau."
+    },
+    "signup": {
+      "title": "Ouvre ton livret",
+      "subtitle": "Range tes laines, note celles qui te font envie.",
+      "submit": "Créer mon compte",
+      "hasAccount": "Déjà un compte ? <login>Se connecter</login>"
+    },
+    "forgotPassword": {
+      "title": "Mot de passe oublié",
+      "subtitle": "Donne l’adresse e-mail de ton compte : on t’envoie un lien pour choisir un nouveau mot de passe.",
+      "submit": "Envoyer le lien",
+      "remembered": "Ça te revient ? <login>Se connecter</login>"
+    },
+    "checkEmail": {
+      "title": "Regarde tes e-mails",
+      "verify": "Un lien vient de partir vers <email>{{email}}</email>. Ouvre-le pour confirmer ton adresse.",
+      "reset": "Si un compte existe pour <email>{{email}}</email>, un lien vient de partir. Ouvre-le pour choisir un nouveau mot de passe.",
+      "spam": "Rien reçu ? Regarde dans les courriers indésirables.",
+      "resend": "Renvoyer le lien",
+      "wait": "Disponible dans <clock>{{clock}}</clock>",
+      "wrongAddress": "Mauvaise adresse ? <fix>La corriger</fix>"
+    },
+    "resetPassword": {
+      "title": "Choisis un nouveau mot de passe",
+      "newPassword": "Nouveau mot de passe",
+      "confirm": "Confirme le mot de passe",
+      "mismatch": "Les deux mots de passe ne sont pas identiques.",
+      "submit": "Enregistrer le mot de passe",
+      "newLink": "Lien expiré ? <forgot>En demander un nouveau</forgot>"
+    },
+    "errors": {
+      "INVALID_EMAIL_OR_PASSWORD": "<strong>E-mail ou mot de passe incorrect.</strong> Vérifie les deux, ou <forgot>choisis un nouveau mot de passe</forgot>.",
+      "EMAIL_NOT_VERIFIED": "<strong>Adresse pas encore confirmée.</strong> On vient de te renvoyer un lien par e-mail.",
+      "PASSWORD_TOO_SHORT": "<strong>Mot de passe trop court.</strong> Il faut 8 caractères minimum.",
+      "INVALID_TOKEN": "<strong>Ce lien n’est plus valable.</strong> Il a expiré ou a déjà servi.",
+      "TOKEN_EXPIRED": "<strong>Ce lien n’est plus valable.</strong> Il a expiré ou a déjà servi.",
+      "unknown": "<strong>Ça n’a pas marché.</strong> Réessaie dans un instant."
+    }
+  },
+  "legal": {
+    "lastUpdated": "Dernière mise à jour : 13 octobre 2026",
+    "backHome": "Retour à Woolywonders",
+    "terms": {
+      "title": "Conditions d'utilisation",
+      "intro": "Les présentes Conditions d'utilisation régissent votre utilisation de Woolywonders. En créant un compte ou en utilisant le service, vous les acceptez. Si vous ne les acceptez pas, merci de ne pas utiliser Woolywonders.",
+      "sections": [
+        {
+          "heading": "1. Votre compte",
+          "body": "Vous devez avoir au moins 16 ans pour créer un compte. Vous vous engagez à fournir des informations exactes, à garder votre mot de passe confidentiel, et vous êtes responsable de toute activité effectuée depuis votre compte. Prévenez-nous rapidement si vous soupçonnez un accès non autorisé."
+        },
+        {
+          "heading": "2. Utilisation acceptable",
+          "body": "N'utilisez pas Woolywonders pour enfreindre la loi, harceler autrui, partager des contenus que vous n'avez pas le droit de diffuser (y compris les patrons payants d'autres créateurs), diffuser des logiciels malveillants ou perturber le service ou les comptes d'autres utilisateurs."
+        },
+        {
+          "heading": "3. Vos contenus",
+          "body": "Vous restez propriétaire des patrons, photos et autres contenus que vous ajoutez. Vous nous accordez une licence non exclusive, mondiale et gratuite pour héberger, stocker et afficher ces contenus, uniquement dans la mesure nécessaire au fonctionnement et à l'amélioration du service. Vous pouvez supprimer vos contenus à tout moment."
+        },
+        {
+          "heading": "4. Notre service",
+          "body": "Nous faisons de notre mieux pour que Woolywonders reste disponible et utile, mais nous pouvons modifier, suspendre ou arrêter des fonctionnalités à tout moment. Le service est fourni « en l'état », sans garantie d'aucune sorte, dans les limites permises par la loi."
+        },
+        {
+          "heading": "5. Responsabilité",
+          "body": "Dans les limites permises par la loi, Woolywonders ne saurait être tenu responsable des dommages indirects ni des pertes de données résultant de votre utilisation du service. Rien dans ces conditions ne limite une responsabilité qui ne peut l'être en vertu de la loi applicable."
+        },
+        {
+          "heading": "6. Résiliation",
+          "body": "Vous pouvez fermer votre compte à tout moment. Nous pouvons suspendre ou fermer les comptes qui enfreignent ces conditions. Les clauses qui, par nature, doivent survivre à la résiliation continueront de s'appliquer."
+        },
+        {
+          "heading": "7. Modifications",
+          "body": "Nous pouvons mettre à jour ces conditions. En cas de changement important, nous vous en informerons par e-mail ou dans l'application avant son entrée en vigueur. Continuer à utiliser Woolywonders vaut acceptation des conditions mises à jour."
+        },
+        {
+          "heading": "8. Contact",
+          "body": "Des questions sur ces conditions ? Contactez-nous à [adresse e-mail de contact]."
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Politique de confidentialité",
+      "intro": "Cette Politique de confidentialité explique quelles données personnelles Woolywonders collecte, pourquoi, et quels sont vos choix. Nous ne collectons que ce qui est nécessaire au fonctionnement du service et nous ne vendons jamais vos données.",
+      "sections": [
+        {
+          "heading": "1. Données collectées",
+          "body": "Données de compte (votre adresse e-mail et un mot de passe haché de manière sécurisée, ou l'identifiant fourni par Apple, Google ou Meta si vous vous connectez avec eux) ; les contenus que vous créez sur Woolywonders ; et des données techniques telles que votre adresse IP, le type de navigateur et les informations de session."
+        },
+        {
+          "heading": "2. Utilisation",
+          "body": "Pour créer et sécuriser votre compte, vous connecter, envoyer des e-mails transactionnels comme la vérification d'adresse ou la réinitialisation du mot de passe, fournir et améliorer le service, et prévenir les abus."
+        },
+        {
+          "heading": "3. Bases légales",
+          "body": "Nous traitons vos données pour exécuter notre contrat avec vous (fourniture de votre compte), pour nos intérêts légitimes (sécurité et amélioration du service), pour respecter nos obligations légales et, lorsque c'est requis, avec votre consentement."
+        },
+        {
+          "heading": "4. Partage",
+          "body": "Nous partageons vos données uniquement avec des prestataires qui nous aident à faire fonctionner Woolywonders (hébergement, envoi d'e-mails), dans le cadre de contrats protégeant vos données, ou lorsque la loi l'exige. Nous ne vendons pas vos données personnelles."
+        },
+        {
+          "heading": "5. Cookies",
+          "body": "Nous utilisons uniquement les cookies essentiels pour maintenir votre connexion et protéger votre session. Nous n'utilisons aucun cookie publicitaire ni de suivi tiers."
+        },
+        {
+          "heading": "6. Conservation",
+          "body": "Nous conservons vos données tant que votre compte est actif. Lorsque vous supprimez votre compte, nous supprimons ou anonymisons vos données personnelles sous 30 jours, sauf obligation légale de conservation."
+        },
+        {
+          "heading": "7. Vos droits",
+          "body": "Vous pouvez accéder à vos données, les rectifier, les supprimer ou les exporter, et vous opposer à leur traitement ou le limiter. Vous pouvez également introduire une réclamation auprès de la CNIL."
+        },
+        {
+          "heading": "8. Sécurité",
+          "body": "Les mots de passe sont hachés, les connexions chiffrées et l'accès aux données personnelles est restreint. Aucun système n'est parfaitement sûr, mais nous prenons des mesures raisonnables pour protéger vos informations."
+        },
+        {
+          "heading": "9. Modifications",
+          "body": "Nous pouvons mettre à jour cette politique. En cas de changement important, nous vous en informerons par e-mail ou dans l'application avant son entrée en vigueur."
+        },
+        {
+          "heading": "10. Contact",
+          "body": "Pour exercer vos droits ou poser une question sur vos données, contactez-nous à [adresse e-mail de contact]."
+        }
+      ]
+    }
+  },
+  "ui": {
+    "counter": {
+      "decrement": "Retirer {{step}}",
+      "increment": "Ajouter {{step}}"
+    },
+    "field": {
+      "showPassword": "Afficher le mot de passe"
+    }
+  }
+}

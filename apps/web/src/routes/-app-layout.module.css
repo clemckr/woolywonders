@@ -1,0 +1,244 @@
+/* Mobile first: header on top, NavBar fixed at the bottom, views as Tabs. */
+.shell {
+  min-height: 100dvh;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+.aside {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4) var(--space-4) 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 44px;
+  font: 400 18px/24px var(--font-display);
+  color: var(--primary-ink);
+  text-decoration: none;
+}
+
+.mark {
+  display: none;
+}
+
+.nav {
+  position: fixed;
+  z-index: 10;
+  inset-inline: var(--space-4);
+  bottom: calc(var(--space-5) + env(safe-area-inset-bottom));
+}
+
+.views {
+  display: none;
+}
+
+.main {
+  min-width: 0;
+  padding: var(--space-5) var(--space-4) calc(120px + env(safe-area-inset-bottom));
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: 1200px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.title {
+  margin: 0;
+  font: var(--type-display-l);
+  letter-spacing: -0.01em;
+}
+
+.lede {
+  display: none;
+  margin: 0;
+  color: var(--ink-muted);
+}
+
+/* Tablet: compact rail. */
+@media (width >= 48rem) {
+  .shell {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .aside {
+    position: sticky;
+    top: 0;
+    box-sizing: border-box;
+    height: 100dvh;
+    overflow-y: auto;
+    align-items: center;
+    gap: var(--space-6);
+    width: 96px;
+    padding: var(--space-5) var(--space-3);
+    background: var(--surface-raised);
+    border-right: 1px solid var(--line);
+  }
+
+  .brand {
+    align-self: center;
+  }
+
+  .mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    background: var(--primary);
+    color: var(--on-primary);
+    font: 400 24px/1 var(--font-display);
+  }
+
+  .wordmark {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .nav {
+    position: static;
+  }
+
+  .nav ul {
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+  }
+
+  .nav li {
+    flex: none;
+  }
+
+  .nav a {
+    flex-direction: column;
+    gap: var(--space-1);
+    width: 72px;
+    height: auto;
+    padding: var(--space-3) 0 10px;
+    border-radius: 16px;
+    font-size: 13px;
+    line-height: 16px;
+  }
+
+  .main {
+    padding: 40px var(--space-6) var(--space-7);
+  }
+
+  .lede {
+    display: block;
+  }
+
+  .tabs {
+    align-self: flex-start;
+    max-width: 100%;
+  }
+}
+
+/* Desktop: full sidebar, views listed under their section. */
+@media (width >= 80rem) {
+  .aside {
+    align-items: stretch;
+    gap: var(--space-5);
+    width: 272px;
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .brand {
+    align-self: flex-start;
+    padding: 0 var(--space-4);
+    font-size: 22px;
+    line-height: 28px;
+  }
+
+  .mark {
+    display: none;
+  }
+
+  .wordmark {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+
+  .nav ul {
+    gap: var(--space-1);
+  }
+
+  .nav a {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--space-3);
+    width: auto;
+    height: 52px;
+    padding: 0 var(--space-4);
+    border-radius: var(--radius-pill);
+    font: var(--type-control);
+  }
+
+  .views {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    margin-top: calc(-1 * var(--space-4));
+  }
+
+  .view {
+    display: flex;
+    align-items: center;
+    height: 44px;
+    padding: 0 var(--space-4) 0 52px;
+    border-radius: var(--radius-md);
+    font: var(--type-control);
+    font-weight: 400;
+    color: var(--ink-muted);
+    text-decoration: none;
+    transition:
+      background-color var(--duration-control) var(--ease-out),
+      color var(--duration-control) var(--ease-out);
+
+    &:hover {
+      background: var(--surface-sunken);
+      color: var(--ink);
+    }
+
+    &[aria-current="page"] {
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      font-weight: 600;
+    }
+  }
+
+  .main {
+    padding: var(--space-7) var(--space-7) var(--space-8);
+  }
+
+  .content {
+    gap: var(--space-6);
+  }
+
+  .tabs {
+    display: none;
+  }
+}
