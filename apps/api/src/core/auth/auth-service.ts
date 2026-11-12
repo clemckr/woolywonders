@@ -112,7 +112,7 @@ export class AuthService extends Context.Service<
         ),
         trustedOrigins: Config.Array(Schema.String, "TRUSTED_ORIGINS").pipe(Config.withDefault([])),
       });
-      const google = yield* requiredInProduction(
+      const google = yield* Config.option(
         Config.all({
           clientId: Config.String("GOOGLE_CLIENT_ID"),
           clientSecret: Config.Redacted("GOOGLE_CLIENT_SECRET"),
