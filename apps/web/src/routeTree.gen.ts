@@ -19,6 +19,7 @@ import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/
 import { Route as AuthenticatedDirectoryRouteImport } from './routes/_authenticated/directory'
 import { Route as AuthenticatedStashRouteImport } from './routes/_authenticated/stash'
 import { Route as AuthenticatedWishlistRouteImport } from './routes/_authenticated/wishlist'
+import { Route as AuthenticatedDirectoryImportRouteImport } from './routes/_authenticated/directory_.import'
 
 const AuthRoute = AuthRouteImport.update({
   id: '/_auth',
@@ -68,6 +69,12 @@ const AuthenticatedWishlistRoute = AuthenticatedWishlistRouteImport.update({
   path: '/wishlist',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const AuthenticatedDirectoryImportRoute =
+  AuthenticatedDirectoryImportRouteImport.update({
+    id: '/directory_/import',
+    path: '/directory/import',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AuthenticatedIndexRoute
@@ -78,6 +85,7 @@ export interface FileRoutesByFullPath {
   '/directory': typeof AuthenticatedDirectoryRoute
   '/stash': typeof AuthenticatedStashRoute
   '/wishlist': typeof AuthenticatedWishlistRoute
+  '/directory/import': typeof AuthenticatedDirectoryImportRoute
 }
 export interface FileRoutesByTo {
   '/': typeof AuthenticatedIndexRoute
@@ -88,6 +96,7 @@ export interface FileRoutesByTo {
   '/directory': typeof AuthenticatedDirectoryRoute
   '/stash': typeof AuthenticatedStashRoute
   '/wishlist': typeof AuthenticatedWishlistRoute
+  '/directory/import': typeof AuthenticatedDirectoryImportRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -101,6 +110,7 @@ export interface FileRoutesById {
   '/_authenticated/stash': typeof AuthenticatedStashRoute
   '/_authenticated/wishlist': typeof AuthenticatedWishlistRoute
   '/_authenticated/': typeof AuthenticatedIndexRoute
+  '/_authenticated/directory_/import': typeof AuthenticatedDirectoryImportRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -113,6 +123,7 @@ export interface FileRouteTypes {
     | '/directory'
     | '/stash'
     | '/wishlist'
+    | '/directory/import'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -123,6 +134,7 @@ export interface FileRouteTypes {
     | '/directory'
     | '/stash'
     | '/wishlist'
+    | '/directory/import'
   id:
     | '__root__'
     | '/_auth'
@@ -135,6 +147,7 @@ export interface FileRouteTypes {
     | '/_authenticated/stash'
     | '/_authenticated/wishlist'
     | '/_authenticated/'
+    | '/_authenticated/directory_/import'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -214,6 +227,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedWishlistRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/directory_/import': {
+      id: '/_authenticated/directory_/import'
+      path: '/directory/import'
+      fullPath: '/directory/import'
+      preLoaderRoute: typeof AuthenticatedDirectoryImportRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
   }
 }
 
@@ -238,6 +258,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedStashRoute: typeof AuthenticatedStashRoute
   AuthenticatedWishlistRoute: typeof AuthenticatedWishlistRoute
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
+  AuthenticatedDirectoryImportRoute: typeof AuthenticatedDirectoryImportRoute
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
@@ -245,6 +266,7 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedStashRoute: AuthenticatedStashRoute,
   AuthenticatedWishlistRoute: AuthenticatedWishlistRoute,
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,
+  AuthenticatedDirectoryImportRoute: AuthenticatedDirectoryImportRoute,
 }
 
 const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(

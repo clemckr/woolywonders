@@ -1214,11 +1214,7 @@
 }
 
 .none {
-  background: var(--surface-raised);
-  border-radius: var(--radius-lg);
-  box-shadow:
-    inset 0 0 0 1px var(--card-line),
-    var(--shadow-1);
+  margin-top: var(--space-6);
 }
 
 /* ---------- Compact: filters in a panel behind the Filtres button ---------- */
@@ -1455,4 +1451,12 @@
       flex: 1;
     }
   }
+}
+
+.emptyActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
 }

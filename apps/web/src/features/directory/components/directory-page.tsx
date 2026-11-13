@@ -63,7 +63,14 @@ const Check = ({ label, count, checked, onToggle }: CheckProps) => (
 );
 
 /** Laines › Répertoire: search, filters and the directory's yarns, each editable in place. */
-export const DirectoryPage = ({ focusedYarnId }: { focusedYarnId?: YarnId | undefined }) => {
+export const DirectoryPage = ({
+  focusedYarnId,
+  importAction,
+}: {
+  focusedYarnId?: YarnId | undefined;
+  /** The link to the catalog import, from the route so the page needs no router to render. */
+  importAction?: ReactNode;
+}) => {
   const { t, i18n } = useTranslation();
   const id = useId();
   const [query, setQuery] = useState("");
@@ -178,7 +185,7 @@ export const DirectoryPage = ({ focusedYarnId }: { focusedYarnId?: YarnId | unde
       : undefined;
 
   const addButton = (
-    <Button variant="primary" icon="plus" onClick={() => edit("new")}>
+    <Button icon="plus" onClick={() => edit("new")}>
       {t("directory.add")}
     </Button>
   );
@@ -189,7 +196,12 @@ export const DirectoryPage = ({ focusedYarnId }: { focusedYarnId?: YarnId | unde
         className={styles.none}
         title={t("directory.empty")}
         mascotLabel={t("directory.emptyMascot")}
-        action={addButton}
+        action={
+          <div className={styles.emptyActions}>
+            {importAction}
+            {addButton}
+          </div>
+        }
       >
         {t("directory.emptyText")}
       </EmptyState>
@@ -251,6 +263,7 @@ export const DirectoryPage = ({ focusedYarnId }: { focusedYarnId?: YarnId | unde
               ? t("directory.filtersCount", { count: pickedCount })
               : t("directory.filters")}
           </Button>
+          {importAction}
           {addButton}
         </div>
       </div>

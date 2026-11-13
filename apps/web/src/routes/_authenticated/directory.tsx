@@ -1,7 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { YarnId } from "@woolywonders/core";
 import { Schema } from "effect";
+import { useTranslation } from "react-i18next";
 
+import { Button } from "#/components/button.tsx";
 import {
   DirectoryPage,
   DirectoryPageError,
@@ -26,7 +28,17 @@ export const Route = createFileRoute("/_authenticated/directory")({
   pendingMinMs: 300,
   errorComponent: DirectoryPageError,
   component: function Directory() {
+    const { t } = useTranslation();
     const { yarn } = Route.useSearch();
-    return <DirectoryPage focusedYarnId={yarn} />;
+    return (
+      <DirectoryPage
+        focusedYarnId={yarn}
+        importAction={
+          <Button variant="primary" render={<Link to="/directory/import" />} nativeButton={false}>
+            {t("catalog.importButton")}
+          </Button>
+        }
+      />
+    );
   },
 });
