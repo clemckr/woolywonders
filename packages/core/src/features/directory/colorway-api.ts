@@ -21,11 +21,11 @@ export const ColorwayListItem = Schema.Struct({ ...Colorway.json.fields, skeinCo
 export class ColorwayApiGroup extends HttpApiGroup.make("colorways")
   .add(
     HttpApiEndpoint.get("list", "/", {
-      query: Schema.Struct({ ...PageParams.fields, yarnId: YarnId }),
+      query: Schema.Struct({ ...PageParams.fields, yarnId: Schema.optionalKey(YarnId) }),
       success: Page(ColorwayListItem),
     }).annotate(
       OpenApi.Description,
-      "Lists the colorways of a yarn. Photo URLs point to 512px thumbnails",
+      "Lists the colorways of a yarn or, without one, all the user's. Photo URLs point to 512px thumbnails",
     ),
     HttpApiEndpoint.get("getById", "/:id", {
       params: { id: ColorwayId },
