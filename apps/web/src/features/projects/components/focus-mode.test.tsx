@@ -1,0 +1,180 @@
+import type { Progress } from "@woolywonders/core";
+
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import {
+  createMemoryHistory,
+  createRootRoute,
+  createRouter,
+  RouterProvider,
+} from "@tanstack/react-router";
+import { PatternId, ProjectId, ProjectPatternId, SectionId, StepId } from "@woolywonders/core";
+import { DateTime, Option } from "effect";
+import { render } from "vitest-browser-react";
+import { userEvent } from "vitest/browser";
+
+import type { PatternJson } from "#/features/patterns/services/pattern-service.ts";
+import type { ProjectJson } from "#/features/projects/services/project-service.ts";
+
+import { patternQueryOptions } from "#/features/patterns/hooks/use-pattern.ts";
+import { projectQueryOptions, withProgress } from "#/features/projects/hooks/use-project.ts";
+import { pending } from "#/features/projects/lib/progress-outbox.ts";
+import { FRESH } from "#/features/projects/lib/progress.ts";
+import i18n from "#/lib/i18n.ts";
+import "#/styles/tokens.css";
+
+import { FocusMode } from "./focus-mode.tsx";
+
+const uuid = (n: number) => `019a1200-0000-7000-8000-00000000000${n}`;
+const now = DateTime.nowUnsafe();
+const pattern: PatternJson = {
+  id: PatternId.make(uuid(0)),
+  kind: "written",
+  name: "Bonnet",
+  authorNotes: Option.none(),
+  yarns: [],
+  aliases: [],
+  lines: [
+    { kind: "section", id: SectionId.make(uuid(1)), title: "Corps" },
+    { kind: "step", id: StepId.make(uuid(2)), text: "6 sc in MR", repeat: 1 },
+    { kind: "step", id: StepId.make(uuid(3)), text: "inc around", repeat: 2 },
+    // Not in the grammar: followed all the same.
+    { kind: "step", id: StepId.make(uuid(4)), text: "weave in the ends", repeat: 1 },
+  ],
+  resources: [],
+  owned: true,
+  shareToken: Option.none(),
+  createdAt: now,
+  updatedAt: now,
+};
+const projectId = ProjectId.make(uuid(5));
+const projectPatternId = ProjectPatternId.make(uuid(6));
+
+// Renders Focus mode on the seeded Project, whose saves all fail.
+const renderFocus = async (
+  progress: Progress = FRESH,
+  lines = pattern.lines,
+  patternKind: PatternJson["kind"] = "written",
+) => {
+  vi.stubGlobal("fetch", () => Promise.resolve(new Response(null, { status: 500 })));
+  localStorage.clear();
+  const project: ProjectJson = {
+    id: projectId,
+    name: "Layette",
+    patterns: [
+      {
+        id: projectPatternId,
+        patternId: pattern.id,
+        patternName: "Bonnet",
+        patternKind,
+        progress,
+        yarns: [],
+      },
+    ],
+    createdAt: now,
+    updatedAt: now,
+  };
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false, staleTime: Infinity } },
+  });
+  queryClient.setQueryData(projectQueryOptions(projectId).queryKey, project);
+  queryClient.setQueryData(patternQueryOptions(pattern.id).queryKey, {
+    ...pattern,
+    kind: patternKind,
+    lines,
+  });
+  const router = createRouter({
+    routeTree: createRootRoute({
+      component: () => <FocusMode projectId={projectId} projectPatternId={projectPatternId} />,
+    }),
+    history: createMemoryHistory({ initialEntries: ["/"] }),
+  });
+  await i18n.changeLanguage("fr");
+  const screen = await render(
+    <QueryClientProvider client={queryClient}>
+      <RouterProvider router={router} />
+    </QueryClientProvider>,
+  );
+  return Object.assign(screen, { queryClient });
+};
+
+test("follows the Pattern one Step, then one Repeat, at a time", async () => {
+  const screen = await renderFocus();
+  await expect.element(screen.getByText("Étape 1 sur 3")).toBeVisible();
+  await expect.element(screen.getByText("Corps")).toBeVisible();
+  await expect.element(screen.getByText("6 m.", { exact: true })).toBeVisible();
+  await expect.element(screen.getByRole("button", { name: "Précédent" })).toBeDisabled();
+
+  await screen.getByRole("button", { name: "Étape suivante" }).click();
+  await expect.element(screen.getByText("Étape 2 sur 3")).toBeVisible();
+  await expect.element(screen.getByRole("status")).toHaveTextContent("Répétition1sur 2");
+  // The Stitch count and the label are those of the Repeat being worked.
+  await expect.element(screen.getByText("12 m.", { exact: true })).toBeVisible();
+  await expect.element(screen.getByText("Tour 2", { exact: true })).toBeVisible();
+
+  await screen.getByRole("button", { name: "Répétition suivante" }).click();
+  await expect.element(screen.getByText("24 m.", { exact: true })).toBeVisible();
+  await expect.element(screen.getByText("Tour 3", { exact: true })).toBeVisible();
+
+  // The keyboard moves too, and counts the free tally.
+  await userEvent.keyboard("{ArrowLeft}");
+  await expect.element(screen.getByText("12 m.", { exact: true })).toBeVisible();
+  await userEvent.keyboard("++-");
+  await expect.element(screen.getByRole("textbox", { name: "Compteur libre" })).toHaveValue("1");
+
+  // A save that fails keeps the Progress on the device, and says so quietly.
+  await expect.element(screen.getByText(/gardée sur cet appareil/)).toBeVisible();
+});
+
+test("a Step with errors is still followed, and the last one finishes the Pattern", async () => {
+  const screen = await renderFocus({ ...FRESH, stepId: Option.some(StepId.make(uuid(4))) });
+  await expect.element(screen.getByText("weave in the ends")).toBeVisible();
+  await expect.element(screen.getByText(/Cette Étape a des erreurs/)).toBeVisible();
+
+  await screen.getByRole("button", { name: "Terminer le Modèle" }).click();
+  await expect.element(screen.getByText("Bonnet est terminé")).toBeVisible();
+  await expect
+    .element(screen.getByRole("button", { name: "Retour au Projet", exact: true }))
+    .toHaveAttribute("href", `/projects/${projectId}`);
+
+  await screen.getByRole("button", { name: "Rouvrir" }).click();
+  await expect.element(screen.getByText("Étape 3 sur 3")).toBeVisible();
+});
+
+test("a Pattern without any Step says so instead of counting", async () => {
+  const screen = await renderFocus(FRESH, []);
+  await expect.element(screen.getByText("Ce Modèle n’a pas encore d’Étape")).toBeVisible();
+  await expect.element(screen.getByRole("button", { name: "Ouvrir le Modèle" })).toBeVisible();
+});
+
+test("a PDF Pattern reached by its address is not followed: its PDF is offered instead", async () => {
+  const screen = await renderFocus(FRESH, [], "pdf");
+  await expect
+    .element(screen.getByText("Un Modèle PDF ne se suit pas en Mode Focus"))
+    .toBeVisible();
+  const open = screen.getByRole("button", {
+    name: "Ouvrir le PDF de Bonnet dans un nouvel onglet",
+  });
+  await expect.element(open).toHaveAttribute("href", `/api/patterns/${pattern.id}/file`);
+  await expect.element(open).toHaveAttribute("target", "_blank");
+  await expect
+    .element(screen.getByRole("button", { name: "Retour au Projet", exact: true }))
+    .toHaveAttribute("href", `/projects/${projectId}`);
+  await expect
+    .element(screen.getByRole("button", { name: "Étape suivante" }))
+    .not.toBeInTheDocument();
+  // Nothing was kept to send as Progress.
+  expect(pending()).toHaveLength(0);
+});
+
+test("shows a later change from another device once nothing waits here", async () => {
+  const screen = await renderFocus();
+  await expect.element(screen.getByText("Étape 1 sur 3")).toBeVisible();
+
+  // The refetch after a sync on reconnect brings the Progress another device saved later.
+  const later = { ...FRESH, stepId: Option.some(StepId.make(uuid(4))), tally: 42 };
+  screen.queryClient.setQueryData(projectQueryOptions(projectId).queryKey, (project) =>
+    withProgress(project, { projectPatternId, progress: later }),
+  );
+  await expect.element(screen.getByText("Étape 3 sur 3")).toBeVisible();
+  await expect.element(screen.getByRole("textbox", { name: "Compteur libre" })).toHaveValue("42");
+});
