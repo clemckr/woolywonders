@@ -3,8 +3,10 @@ import { Config, Context, Effect, Layer, Redacted, Schedule, Schema } from "effe
 import { FetchHttpClient, HttpClient, HttpClientRequest } from "effect/http";
 import { createHash } from "node:crypto";
 
-// Uploads are images of up to ~10MB.
-const requestTimeout = "10 seconds";
+// Per attempt, to send a request until its headers come back, and again to
+// read a body. The largest are a Pattern's files of 20 MB, which this allows
+// down to ~8 Mbit/s between the server and the bucket.
+const requestTimeout = "20 seconds";
 
 export class StorageError extends Schema.TaggedError<StorageError>()("StorageError", {
   message: Schema.String,
@@ -15,10 +17,14 @@ export class StorageError extends Schema.TaggedError<StorageError>()("StorageErr
 // and objects are immutable: replacing one means a new key, then deleting the
 // old one. Browsers and Cloudflare cache them for a year, so deleted objects
 // stay reachable from caches until they expire or the cache is purged.
+// Whoever knows a key can read its object: the keys of private files are
+// never turned into a `url` nor sent to a client, and the API serves their
+// bytes itself with `get`.
 export class Storage extends Context.Service<
   Storage,
   {
     put(key: string, body: Uint8Array, contentType: string): Effect.Effect<void, StorageError>;
+    get(key: string): Effect.Effect<Uint8Array, StorageError>;
     delete(key: string): Effect.Effect<void, StorageError>;
     deletePrefix(prefix: string): Effect.Effect<void, StorageError>;
     url(key: string): string;
@@ -84,6 +90,17 @@ export class Storage extends Context.Service<
             HttpClientRequest.setHeader("cache-control", "public, max-age=31536000, immutable"),
             HttpClientRequest.bodyUint8Array(body, contentType),
           ),
+        );
+      });
+
+      // ponytail: the whole object in memory, 20 MB at most; stream the
+      // response if files grow or many are read at once.
+      const get = Effect.fn("Storage.get")(function* (key: string) {
+        yield* Effect.annotateCurrentSpan({ key });
+        return yield* execute(HttpClientRequest.get(`/${key}`)).pipe(
+          Effect.flatMap((response) => Effect.timeout(response.arrayBuffer, requestTimeout)),
+          Effect.map((buffer) => new Uint8Array(buffer)),
+          Effect.mapError((error) => new StorageError({ message: error.message })),
         );
       });
 
@@ -153,6 +170,7 @@ export class Storage extends Context.Service<
 
       return Storage.of({
         put,
+        get,
         delete: del,
         deletePrefix,
         url: (key) => `${publicUrl}/${key}`,

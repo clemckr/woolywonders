@@ -17,6 +17,8 @@ import { CatalogHttpHandlers } from "#/features/catalog/catalog-http.ts";
 import { BrandHttpHandlers } from "#/features/directory/brand-http.ts";
 import { ColorwayHttpHandlers } from "#/features/directory/colorway-http.ts";
 import { YarnHttpHandlers } from "#/features/directory/yarn-http.ts";
+import { PatternHttpHandlers } from "#/features/patterns/pattern-http.ts";
+import { ProjectHttpHandlers } from "#/features/projects/project-http.ts";
 import { SkeinHttpHandlers } from "#/features/stash/skein-http.ts";
 import { WishHttpHandlers } from "#/features/wishlist/wish-http.ts";
 
@@ -27,6 +29,8 @@ const ApiRoutes = HttpApiBuilder.layer(Api, { openapiPath: "/api/openapi.json" }
     ColorwayHttpHandlers,
     SkeinHttpHandlers,
     WishHttpHandlers,
+    PatternHttpHandlers,
+    ProjectHttpHandlers,
     CatalogHttpHandlers,
     HealthHttpHandlers,
   ]),

@@ -22,8 +22,8 @@ const listPages: Record<string, string> = {
   "users/2/": `<ListBucketResult><IsTruncated>true</IsTruncated><Contents><Key>users/2/locked</Key></Contents><Contents><Key>users/2/e</Key></Contents><NextContinuationToken>next/page=</NextContinuationToken></ListBucketResult>`,
 };
 
-// The bucket rejects any key starting with "forbidden" and never answers for
-// keys starting with "hang". DeleteObjects reports keys containing "locked" as
+// The bucket rejects any key starting with "forbidden", never answers for
+// keys starting with "hang" and holds three bytes at keys starting with "file". DeleteObjects reports keys containing "locked" as
 // failed.
 const StubClientLayer = Layer.succeed(
   HttpClient.HttpClient,
@@ -53,7 +53,8 @@ const StubClientLayer = Layer.succeed(
         return Effect.succeed(HttpClientResponse.fromWeb(request, new Response(page)));
       }
       const status = url.pathname.startsWith("/bucket/forbidden") ? 403 : 200;
-      return Effect.succeed(HttpClientResponse.fromWeb(request, new Response(null, { status })));
+      const body = url.pathname.startsWith("/bucket/file") ? new Uint8Array([1, 2, 3]) : null;
+      return Effect.succeed(HttpClientResponse.fromWeb(request, new Response(body, { status })));
     }),
   ),
 );
@@ -90,6 +91,21 @@ layer(TestLayer)("Storage", (it) => {
         lastRequest?.request.headers["authorization"] ?? "",
         /^AWS4-HMAC-SHA256 Credential=access-key\/\d{8}\/auto\/s3\/aws4_request, SignedHeaders=cache-control;host;x-amz-content-sha256;x-amz-date, Signature=[0-9a-f]{64}$/,
       );
+    }),
+  );
+
+  it.effect("gets the bytes of an object with a signed request", () =>
+    Effect.gen(function* () {
+      const storage = yield* Storage;
+      const bytes = yield* storage.get("files/1");
+
+      assert.deepStrictEqual([...bytes], [1, 2, 3]);
+      assert.strictEqual(lastRequest?.request.method, "GET");
+      assert.strictEqual(lastRequest?.url.href, "https://account.r2.test/bucket/files/1");
+      assert.match(lastRequest?.request.headers["authorization"] ?? "", /^AWS4-HMAC-SHA256 /);
+
+      const error = yield* storage.get("forbidden").pipe(Effect.flip);
+      assert.strictEqual(error._tag, "StorageError");
     }),
   );
 
@@ -186,7 +202,8 @@ layer(TestLayer)("Storage", (it) => {
       const fiber = yield* storage
         .put("hang.webp", new Uint8Array(), "image/webp")
         .pipe(Effect.flip, Effect.forkChild);
-      yield* TestClock.adjust("1 minute");
+      // Four attempts of 20 seconds each, and the waits between them.
+      yield* TestClock.adjust("2 minutes");
       const error = yield* Fiber.join(fiber);
       assert.strictEqual(error._tag, "StorageError");
       assert.include(error.message, "timed out");
