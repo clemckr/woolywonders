@@ -11,7 +11,15 @@
     "sections": "Sections",
     "yarnTitle": "My yarn",
     "yarnLede": "The yarn you know, the yarn you have, the yarn you want.",
-    "yarnViews": "My yarn views"
+    "yarnViews": "My yarn views",
+    "patterns": "Patterns",
+    "patternsTitle": "My patterns",
+    "patternsLede": "The Patterns you write, Step by Step, with their Stitch counts worked out.",
+    "patternsViews": "My patterns views",
+    "projects": "Projects",
+    "projectsTitle": "My projects",
+    "projectsLede": "What you are making: one or more Patterns, each with its own Progress.",
+    "projectsViews": "My projects views"
   },
   "directory": {
     "title": "Directory",
@@ -460,6 +468,317 @@
     "leave": "Leave the import? Your selection will be lost.",
     "importButton": "Import from a catalog"
   },
+  "patterns": {
+    "title": "Patterns",
+    "count_one": "{{count}} Pattern",
+    "count_other": "{{count}} Patterns",
+    "new": "New Pattern",
+    "untitled": "Untitled Pattern",
+    "upload": "Upload a PDF",
+    "uploading": "Uploading…",
+    "kinds": {
+      "written": "Written Pattern",
+      "pdf": "PDF Pattern"
+    },
+    "updated": "Updated on {{date}}",
+    "delete": "Delete",
+    "deleteNamed": "Delete {{name}}",
+    "deleteConfirm": "Confirm deletion",
+    "deleteConfirmNamed": "Confirm deletion of {{name}}",
+    "deleteWarning": "Its Steps will be deleted too. This cannot be undone.",
+    "deleteWarningPdf": "Its PDF and its Resources will be deleted too. This cannot be undone.",
+    "deleted": "{{name}} deleted.",
+    "loading": "Loading your Patterns…",
+    "empty": {
+      "title": "No Pattern yet",
+      "description": "Write your first Pattern Step by Step: its Stitch counts are worked out as you type."
+    },
+    "loadError": {
+      "title": "The Patterns could not load"
+    },
+    "notFound": {
+      "title": "This Pattern cannot be found",
+      "text": "It may have been deleted, or it is no longer shared with you.",
+      "back": "Back to Patterns"
+    },
+    "labels": {
+      "round": "Round {{from}}",
+      "roundRange": "Rounds {{from}}–{{to}}",
+      "row": "Row {{from}}",
+      "rowRange": "Rows {{from}}–{{to}}"
+    },
+    "editor": {
+      "back": "Patterns",
+      "name": "Pattern name",
+      "nameRequired": "Give the Pattern a name.",
+      "authorNotes": "Author notes",
+      "authorNotesHint": "Seen by anyone the Pattern is shared with.",
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Saved",
+      "unsaved": "Unsaved changes",
+      "invalid": "Fix the fields marked in red, then save again.",
+      "leave": "Leave this Pattern? Your unsaved changes will be lost.",
+      "steps": "Steps",
+      "noSteps": "No Step yet. Add the first one.",
+      "step": "Step {{number}}",
+      "stepPlaceholder": "e.g. (sc, inc) x 6",
+      "section": "Section name",
+      "sectionRequired": "Name the Section, or delete it.",
+      "repeat": "Repeat of Step {{number}}",
+      "repeatTitle": "Repeat: how many times in a row this Step is worked",
+      "count_one": "{{count}} st",
+      "count_other": "{{count}} sts",
+      "countTitle": "Stitch count",
+      "countUnknown": "Stitch count unknown until the Steps before are fixed",
+      "errorCount_one": "{{count}} error",
+      "errorCount_other": "{{count}} errors",
+      "moveUp": "Move {{line}} up",
+      "moveDown": "Move {{line}} down",
+      "remove": "Delete {{line}}",
+      "addStep": "Step",
+      "addSection": "Section",
+      "keysHint": "Enter adds a Step below. Tab completes an abbreviation, Tab again tries the next one, Escape lets Tab move on.",
+      "limit": "A Pattern holds at most {{max}} Steps and Sections."
+    },
+    "yarns": {
+      "title": "Pattern Yarns",
+      "hint": "The yarns the Pattern calls for. The first is in use when it starts; Steps switch with “change to B”.",
+      "label": "Label of Pattern Yarn {{number}}",
+      "weight": "Weight of Pattern Yarn {{label}}",
+      "color": "Color of Pattern Yarn {{label}}",
+      "noColor": "Any color",
+      "add": "Pattern Yarn",
+      "remove": "Remove Pattern Yarn {{label}}",
+      "errors": {
+        "required": "Give the Pattern Yarn a label, such as A or MC.",
+        "comma": "A label cannot contain a comma.",
+        "taken": "Another Pattern Yarn already has this label."
+      }
+    },
+    "aliases": {
+      "title": "Aliases",
+      "hint": "Names for the Pattern’s own stitches, used in Steps like an Abbreviation.",
+      "name": "Name of Alias {{number}}",
+      "namePlaceholder": "e.g. shell",
+      "kind": "How Alias {{name}} is defined",
+      "byDefinition": "Abbreviations",
+      "byCounts": "Works / makes",
+      "definition": "Definition of Alias {{name}}",
+      "definitionPlaceholder": "e.g. 5 dc in next st",
+      "works": "Works",
+      "makes": "Makes",
+      "result": "Works {{works}}, makes {{makes}}",
+      "add": "Alias",
+      "remove": "Remove Alias {{name}}",
+      "nameErrors": {
+        "invalid": "This name cannot be used: letters, digits and hyphens only, and no Abbreviation or word of the grammar.",
+        "taken": "An earlier Alias already has this name."
+      }
+    },
+    "palette": {
+      "hint": "Hover or tap an abbreviation to see what it means",
+      "groups": {
+        "stitches": "Stitches",
+        "shaping": "Shaping",
+        "where": "Where",
+        "structure": "Structure",
+        "aliases": "Aliases",
+        "yarns": "Yarns"
+      },
+      "meanings": {
+        "inRing": "into the magic ring",
+        "around": "in every stitch of the round",
+        "across": "in every stitch of the row",
+        "inNext": "in the next 2 stitches",
+        "inSame": "in the same stitch",
+        "group": "repeat a group",
+        "turn": "turn the work (rows)",
+        "join": "join the round",
+        "fastenOff": "fasten off",
+        "changeTo": "change to Pattern Yarn {{label}}"
+      }
+    },
+    "abbreviations": {},
+    "stepErrors": {
+      "empty-step": "The Step is empty: write it or delete it.",
+      "unexpected-text": "“{{text}}” is not understood here.",
+      "invalid-count": "“{{text}}” is not a valid count: one per stitch, from 1 to 10,000.",
+      "too-large": "This is too large to work out.",
+      "unclosed-group": "This bracket is never closed.",
+      "unmatched-close": "This closing bracket has no opening one.",
+      "empty-group": "This group is empty.",
+      "placement-not-allowed": "“{{text}}” cannot go there.",
+      "counts-as-misplaced": "“counts as” only goes on the first chain of the Step.",
+      "not-allowed-in-group": "“{{text}}” cannot go inside a group.",
+      "not-allowed-in-alias": "“{{text}}” cannot be used in an Alias.",
+      "nothing-to-work-into": "“{{text}}”: there is nothing to work into yet.",
+      "repeat-works-nothing": "“{{text}}” repeats without working any stitch.",
+      "unknown-abbreviation": "“{{name}}” is neither an Abbreviation nor an Alias.",
+      "not-a-stitch": "“{{name}}” is a term, not a stitch.",
+      "broken-alias": "The Alias “{{name}}” has errors.",
+      "unknown-yarn": "“{{label}}” is not a Pattern Yarn.",
+      "too-many-stitches": "“{{text}}” needs {{needs}} stitches, but only {{left}} are left.",
+      "uneven-repeat": "“{{text}}” does not divide evenly into the {{left}} stitches left.",
+      "stitches-left": "Stitches of the previous Step left unworked: {{left}}."
+    },
+    "pdf": {
+      "title": "PDF",
+      "hint": "A PDF Pattern can be read, but not followed in Focus mode.",
+      "open": "Open the PDF in a new tab",
+      "openNamed": "Open the PDF of {{name}} in a new tab",
+      "frame": "PDF of {{name}}"
+    },
+    "resources": {
+      "title": "Resources",
+      "hint": "Files (PDF or image) and links (a website, a video) to keep at hand with this Pattern. They open in a new tab.",
+      "hintShared": "Files (PDF or image) and links (a website, a video) that come with this Pattern. They open in a new tab.",
+      "empty": "No Resource yet.",
+      "kinds": {
+        "link": "Link",
+        "pdf": "PDF",
+        "image": "Image"
+      },
+      "rename": "Rename",
+      "renameNamed": "Rename {{name}}",
+      "titleOf": "Title of {{name}}",
+      "titleHint": "Enter saves, Escape cancels. An empty title goes back to the default name.",
+      "removeWarning": "This Resource will be deleted. This cannot be undone.",
+      "url": "Link address",
+      "urlInvalid": "This address is not a web link. It must start with http:// or https://.",
+      "linkTitle": "Title (optional)",
+      "addLink": "Add the link",
+      "addFile": "Add a file",
+      "fileHint": "PDF or image (JPEG, PNG, WebP), {{max}} MB at most.",
+      "sending": "Sending the file…",
+      "limit": "A Pattern holds at most {{max}} Resources. Delete one to add another."
+    },
+    "myNotes": {
+      "label": "My notes",
+      "hint": "Only you see them. They follow the Pattern into every Project using it, and save when you leave the field.",
+      "saved": "My notes are saved.",
+      "saveError": "My notes could not be saved. Check your connection, then leave the field again.",
+      "loadError": "My notes could not load. Reload the page to try again."
+    },
+    "share": {
+      "action": "Share",
+      "shared": "Shared",
+      "title": "Share {{name}}",
+      "create": "Create the link",
+      "link": "Link to this Shared Pattern",
+      "copy": "Copy the link",
+      "copied": "Link copied",
+      "revoke": "Revoke the link",
+      "revokeConfirm": "Confirm revoking the link",
+      "revokeWarning": "Those who opened the link will lose this Pattern, and it will leave their Projects with its Progress."
+    },
+    "shared": {
+      "withYou": "Shared with you"
+    },
+    "shareLink": {
+      "notFound": {
+        "title": "This link no longer works",
+        "text": "The owner of this Shared Pattern may have revoked it."
+      }
+    }
+  },
+  "projects": {
+    "title": "Projects",
+    "count_one": "{{count}} Project",
+    "count_other": "{{count}} Projects",
+    "new": "New Project",
+    "untitled": "Untitled Project",
+    "noPatterns": "No Pattern yet",
+    "done_one": "{{count}} of {{total}} Patterns done",
+    "done_other": "{{count}} of {{total}} Patterns done",
+    "deleteWarning": "Its Progress will be deleted too. This cannot be undone.",
+    "loading": "Loading your Projects…",
+    "empty": {
+      "title": "No Project yet",
+      "description": "A Project holds the Patterns you are making and keeps your place in each one, Step by Step."
+    },
+    "loadError": {
+      "title": "The Projects could not load"
+    },
+    "notFound": {
+      "title": "This Project cannot be found",
+      "back": "Back to Projects"
+    },
+    "detail": {
+      "back": "Projects",
+      "name": "Project name",
+      "nameRequired": "Give the Project a name.",
+      "patterns": "Patterns",
+      "noPatterns": "No Pattern in this Project yet. Add one to follow it in Focus mode.",
+      "add": "Add a Pattern",
+      "addPlaceholder": "Choose one of your Patterns…",
+      "noOwnPatterns": "You have no Pattern to add yet.",
+      "limit": "A Project holds at most {{max}} Patterns.",
+      "follow": "Follow",
+      "followNamed": "Follow {{name}}",
+      "resume": "Resume",
+      "resumeNamed": "Resume {{name}}",
+      "openPdf": "Open the PDF",
+      "markDone": "Mark done",
+      "markDoneNamed": "Mark {{name}} done",
+      "reopen": "Reopen",
+      "reopenNamed": "Reopen {{name}}",
+      "done": "Done",
+      "notStarted_one": "Not started · {{count}} Step",
+      "notStarted_other": "Not started · {{count}} Steps",
+      "positionRepeat": "Step {{step}} of {{steps}} · Repeat {{repeat}} of {{repeats}}",
+      "remove": "Remove",
+      "removeNamed": "Remove {{name}} from the Project",
+      "removeConfirm": "Confirm removal",
+      "removeConfirmNamed": "Confirm removing {{name}} from the Project",
+      "removeWarning": "Its Progress in this Project will be lost. The Pattern itself stays.",
+      "more": "Yarns and My notes",
+      "yarnsHint": "Choose which of your Colorways you use for each Pattern Yarn.",
+      "noYarns": "This Pattern calls for no Pattern Yarn.",
+      "noColorways": "Your Directory has no Colorway yet. Add some there to choose them here.",
+      "colorway": "Colorway for Pattern Yarn {{label}}",
+      "noColorway": "No Colorway chosen"
+    },
+    "follow": {
+      "choose": "Resume it in a Project, or start a new one.",
+      "resumeIn": "Resume in {{name}}"
+    },
+    "focus": {
+      "back": "Back to the Project {{name}}",
+      "step": "Step {{step}} of {{steps}}",
+      "before": "Previous Steps",
+      "after": "Next Steps",
+      "emptyStep": "(empty Step)",
+      "hasErrors": "This Step has errors: its Stitch count is not worked out.",
+      "yarn": "Pattern Yarn {{label}}",
+      "repeat": "Repeat",
+      "repeatOf": "of {{repeats}}",
+      "previous": "Previous",
+      "nextRepeat": "Next Repeat",
+      "nextStep": "Next Step",
+      "finish": "Finish the Pattern",
+      "tally": "Free tally",
+      "tallyReset": "Reset the free tally",
+      "keys": "Space or → next · ← previous · + and − free tally",
+      "saveLater": "Not synced yet: your Progress is kept on this device and syncs as soon as it can.",
+      "saveGone": "This Project or its Pattern changed elsewhere, so your Progress cannot be saved.",
+      "reload": "Reload",
+      "noSteps": {
+        "title": "This Pattern has no Step yet",
+        "pdfTitle": "A PDF Pattern cannot be followed in Focus mode",
+        "pdfText": "It can be read: open its PDF, or go back to the Project.",
+        "text": "Write its Steps, then follow them here.",
+        "action": "Open the Pattern",
+        "mascot": "Pelote thinking"
+      },
+      "done": {
+        "title": "{{name}} is done",
+        "text": "Every Step is worked. Your Progress is kept if you reopen it.",
+        "back": "Back to the Project",
+        "mascot": "Pelote delighted"
+      }
+    }
+  },
   "errors": {
     "BrandNameTaken": "You already have a brand with this name.",
     "BrandInUse": "This brand still has yarns. Delete or move them first.",
@@ -477,7 +796,21 @@
     "SkeinNotFound": "This skein no longer exists.",
     "CatalogYarnNotFound": "This yarn is no longer in the catalog.",
     "WishNotFound": "This wish no longer exists.",
-    "WishAlreadyExists": "This colorway is already on your wishlist."
+    "WishAlreadyExists": "This colorway is already on your wishlist.",
+    "PatternNotFound": "This Pattern no longer exists.",
+    "PatternLimitReached": "You have reached the maximum number of Patterns.",
+    "FileTooLarge": "This file is over {{max}} MB. Compress it or choose a smaller one.",
+    "InvalidPdf": "This file is not a PDF. Choose a PDF file.",
+    "InvalidFile": "This file is neither a PDF nor an image. Choose a PDF or a JPEG, PNG or WebP image.",
+    "FileQuotaExceeded": "You have reached the limit of {{limit}} files. Delete a PDF or a Resource file to add another.",
+    "ResourceLimitReached": "This Pattern has reached the limit of {{limit}} Resources. Delete one to add another.",
+    "ResourceNotFound": "This Resource no longer exists. Reload the page to see those left.",
+    "NotAWrittenPattern": "A PDF Pattern has no Steps: it can be read and marked done, but not followed in Focus mode.",
+    "ProjectNotFound": "This Project no longer exists.",
+    "ProjectLimitReached": "You have reached the maximum number of Projects.",
+    "ProjectPatternNotFound": "This Pattern is no longer in the Project.",
+    "StepNotFound": "This Step no longer exists.",
+    "PatternYarnNotFound": "This Pattern Yarn no longer exists."
   },
   "auth": {
     "brand": "WoolyWonders",

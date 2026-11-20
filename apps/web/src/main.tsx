@@ -3,11 +3,18 @@ import { RouterProvider } from "@tanstack/react-router";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
-import { queryClient } from "@/lib/query-client.ts";
+import { syncProgress } from "@/features/projects/lib/progress-outbox.ts";
 // oxlint-disable-next-line import/no-unassigned-import
 import "@/lib/i18n.ts";
 import "@/styles/tokens.css";
+import { queryClient } from "@/lib/query-client.ts";
 import { router } from "@/lib/router.ts";
+
+// Offline mode: the service worker keeps the app and what was last seen; Progress changed
+// offline is sent once the connection is back. Not in dev, where it would cache Vite's modules.
+if (import.meta.env.PROD && "serviceWorker" in navigator)
+  void navigator.serviceWorker.register("/sw.js");
+syncProgress(queryClient);
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

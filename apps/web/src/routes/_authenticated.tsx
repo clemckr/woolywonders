@@ -4,6 +4,7 @@ import {
   Outlet,
   redirect,
   useLocation,
+  useMatches,
   useNavigate,
 } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
@@ -14,7 +15,6 @@ import { sessionQueryOptions } from "#/core/auth/use-auth.ts";
 
 import styles from "./-app-layout.module.css";
 
-// ponytail: only Laines has routes; add Patterns / Projets here when theirs exist.
 const SECTIONS = [
   {
     id: "laines",
@@ -31,6 +31,26 @@ const SECTIONS = [
       { to: "/wishlist", label: "wishlist.title" },
     ],
   },
+  {
+    id: "patterns",
+    icon: "pattern",
+    hue: "patterns",
+    label: "nav.patterns",
+    title: "nav.patternsTitle",
+    lede: "nav.patternsLede",
+    views: "nav.patternsViews",
+    tabs: [{ to: "/patterns", label: "patterns.title" }],
+  },
+  {
+    id: "projets",
+    icon: "projet",
+    hue: "projets",
+    label: "nav.projects",
+    title: "nav.projectsTitle",
+    lede: "nav.projectsLede",
+    views: "nav.projectsViews",
+    tabs: [{ to: "/projects", label: "projects.title" }],
+  },
 ] as const;
 
 /** Logged-in layout: sidebar (≥1200px), compact rail (≥721px) or bottom bar (mobile). */
@@ -38,9 +58,19 @@ const AppLayout = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const pathname = useLocation({ select: (location) => location.pathname });
-  const isCurrent = (to: string) => pathname === to || pathname.startsWith(`${to}/`);
+  // A share link belongs with the Patterns.
+  const at = pathname.startsWith("/shared/") ? "/patterns" : pathname;
+  const isCurrent = (to: string) => at === to || at.startsWith(`${to}/`);
   const section = SECTIONS.find((s) => s.tabs.some((item) => isCurrent(item.to))) ?? SECTIONS[0];
   const tab = section.tabs.find((item) => isCurrent(item.to)) ?? section.tabs[0];
+
+  // Focus mode takes the whole screen: nothing but the Step being worked.
+  // While it loads, fails or is not found, it stays in the app like any page.
+  const focusing = useMatches({
+    select: (matches) =>
+      matches.some((match) => match.routeId.includes("/focus/") && match.status === "success"),
+  });
+  if (focusing) return <Outlet />;
 
   return (
     <div className={styles.shell}>
@@ -60,16 +90,20 @@ const AppLayout = () => {
               hue={s.hue}
               label={t(s.label)}
               active={s.id === section.id}
+              submenu={
+                s.id === section.id && (
+                  <nav className={styles.views} aria-label={t(section.views)}>
+                    {section.tabs.map((item) => (
+                      <Link key={item.to} to={item.to} className={styles.view}>
+                        {t(item.label)}
+                      </Link>
+                    ))}
+                  </nav>
+                )
+              }
             />
           ))}
         </NavBar>
-        <nav className={styles.views} aria-label={t(section.views)}>
-          {section.tabs.map((item) => (
-            <Link key={item.to} to={item.to} className={styles.view}>
-              {t(item.label)}
-            </Link>
-          ))}
-        </nav>
       </aside>
       <main className={styles.main}>
         <div className={styles.content}>
@@ -92,9 +126,15 @@ const AppLayout = () => {
 };
 
 export const Route = createFileRoute("/_authenticated")({
-  beforeLoad: async ({ context }) => {
+  beforeLoad: async ({ context, location }) => {
     const user = await context.queryClient.query({ ...sessionQueryOptions, staleTime: "static" });
-    if (!user) throw redirect({ to: "/login" });
+    // Signing in comes back to the page asked for, e.g. a share link.
+    if (!user) {
+      throw redirect({
+        to: "/login",
+        search: location.href === "/" ? {} : { redirect: location.href },
+      });
+    }
     return { user };
   },
   component: AppLayout,
