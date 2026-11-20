@@ -1,0 +1,559 @@
+/* Patterns: the list, then the editor of one Written Pattern. The page frame, counts and
+   skeletons share the Stock's styles. */
+
+/* ---------- List ---------- */
+.list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  background: var(--surface-raised);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+}
+
+.id {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.link {
+  color: var(--ink);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--primary-ink);
+    text-decoration: underline;
+  }
+}
+
+.act {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  font: var(--type-small);
+  color: var(--ink-muted);
+}
+
+.alert,
+.note {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  font: 600 14px/20px var(--font-sans);
+}
+
+.alert {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.note {
+  background: var(--surface-sunken);
+  color: var(--ink);
+}
+
+/* ---------- Editor ---------- */
+.editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+  padding-bottom: var(--space-8);
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: 44px;
+  margin-right: auto;
+  padding: 0 var(--space-3) 0 var(--space-2);
+  border-radius: var(--radius-md);
+  color: var(--ink-muted);
+  font: var(--type-control);
+  text-decoration: none;
+
+  &:hover {
+    background: var(--surface-sunken);
+    color: var(--ink);
+  }
+}
+
+.status {
+  font: var(--type-small);
+  color: var(--ink-muted);
+
+  &[data-dirty] {
+    font-weight: 600;
+    color: var(--warning);
+  }
+}
+
+.heading {
+  margin: 0;
+  font: var(--type-heading);
+}
+
+.hint,
+.muted {
+  margin: 0;
+  font: var(--type-small);
+  color: var(--ink-muted);
+}
+
+/* What a viewer of a Shared Pattern reads where its owner has fields. */
+.text {
+  margin: 0;
+  padding: 0;
+  font: var(--type-body);
+  white-space: pre-wrap;
+  list-style: none;
+}
+
+.error {
+  margin: 0;
+  font: var(--type-caption);
+  font-weight: 600;
+  color: var(--danger);
+
+  &:empty {
+    display: none;
+  }
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+
+  & legend {
+    padding: 0 var(--space-2);
+    font: var(--type-heading);
+  }
+}
+
+.input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 var(--space-3);
+  font: 400 15px/20px var(--font-sans);
+  color: var(--ink);
+  background: var(--surface-raised);
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-md);
+
+  &::placeholder {
+    color: var(--ink-faint);
+  }
+
+  &:hover {
+    border-color: var(--ink-muted);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+    border-color: var(--primary);
+  }
+
+  &[aria-invalid="true"] {
+    border-color: var(--danger);
+  }
+}
+
+.yarn,
+.alias {
+  display: grid;
+  gap: var(--space-2);
+  align-items: center;
+
+  & > .error,
+  & > .feedback {
+    grid-column: 1 / -1;
+  }
+}
+
+.yarn {
+  grid-template-columns: minmax(64px, 1fr) minmax(0, 2fr) minmax(0, 2fr) auto;
+}
+
+.alias {
+  grid-template-columns: minmax(80px, 1fr) minmax(0, 1fr) minmax(0, 2fr) auto;
+}
+
+.counts {
+  display: flex;
+  gap: var(--space-2);
+
+  & label {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--space-2);
+    font: var(--type-small);
+    color: var(--ink-muted);
+  }
+}
+
+.feedback {
+  display: grid;
+  gap: var(--space-1);
+}
+
+/* ---------- Steps ---------- */
+.steps {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+
+  &:empty {
+    display: none;
+  }
+}
+
+.section,
+.step {
+  display: grid;
+  align-items: center;
+  column-gap: var(--space-2);
+  padding: 0 var(--space-3);
+  border-top: 1px solid var(--line);
+
+  &:first-child {
+    border-top: 0;
+  }
+}
+
+.section {
+  grid-template-columns: 1fr auto;
+  padding-top: var(--space-2);
+  padding-bottom: var(--space-1);
+  background: var(--surface-sunken);
+
+  & .error {
+    grid-column: 1 / -1;
+  }
+}
+
+.sectionInput {
+  min-width: 0;
+  padding: var(--space-1);
+  font: var(--type-label);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+}
+
+.step {
+  grid-template-columns: 92px minmax(0, 1fr) 64px 64px auto;
+  min-height: 44px;
+
+  &[data-active] {
+    background: var(--primary-soft);
+  }
+
+  &[data-invalid] .label {
+    color: var(--danger);
+  }
+
+  & > .error,
+  & > .palette {
+    grid-column: 2 / -1;
+  }
+
+  & > .error {
+    padding-bottom: var(--space-1);
+  }
+}
+
+.label {
+  font: var(--type-caption);
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+.stepInput {
+  min-width: 0;
+  padding: var(--space-2) var(--space-1);
+  font: var(--type-body);
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+}
+
+.sectionInput,
+.stepInput {
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: -2px;
+  }
+}
+
+.repeat {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font: var(--type-caption);
+  color: var(--ink-faint);
+
+  & input {
+    width: 48px;
+    padding: 2px var(--space-1);
+    font: var(--type-small);
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+  }
+}
+
+.chip,
+.chipError,
+.chipUnknown {
+  justify-self: start;
+  padding: 2px var(--space-2);
+  font: var(--type-caption);
+  white-space: nowrap;
+  border-radius: var(--radius-pill);
+}
+
+.chip {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.chipError {
+  font-weight: 700;
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.chipUnknown {
+  color: var(--ink-faint);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+
+  & button {
+    width: 32px;
+    height: 32px;
+    color: var(--ink-muted);
+    background: transparent;
+    border: 0;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: var(--surface-sunken);
+      color: var(--ink);
+    }
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.35;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--focus-ring);
+    }
+  }
+}
+
+/* Out of the way until the line is pointed at or focused; always there on touch. */
+@media (hover: hover) {
+  .actions {
+    opacity: 0;
+  }
+
+  .step:hover .actions,
+  .section:hover .actions,
+  .step:focus-within .actions,
+  .section:focus-within .actions {
+    opacity: 1;
+  }
+}
+
+.palette {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-2) 0 var(--space-3);
+}
+
+.paletteGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.paletteName {
+  width: 80px;
+  font: var(--type-caption);
+  color: var(--ink-faint);
+}
+
+.paletteItem {
+  position: relative;
+  min-width: 48px;
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  font: var(--type-control);
+  color: var(--primary-ink);
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--line-strong);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  &[data-match] {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+
+  &[data-dim] {
+    opacity: 0.45;
+  }
+
+  /* The one Tab would put in. */
+  &[data-next]::after {
+    content: "Tab";
+    position: absolute;
+    top: -8px;
+    right: -6px;
+    padding: 0 var(--space-1);
+    font: 500 10px/16px var(--font-sans);
+    color: var(--on-primary);
+    background: var(--primary);
+    border-radius: 4px;
+  }
+}
+
+.meaning {
+  min-height: 20px;
+  margin: 0;
+  padding-top: var(--space-1);
+  font: var(--type-small);
+  color: var(--ink);
+  border-top: 1px dashed var(--line);
+
+  & strong {
+    margin-right: var(--space-1);
+    color: var(--primary-ink);
+  }
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+@media (max-width: 47.99rem) {
+  .yarn,
+  .alias {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .yarn > .input:first-child,
+  .alias > .input:first-child {
+    grid-column: 1 / -1;
+  }
+
+  /* The label takes its own line above the Step. */
+  .step {
+    grid-template-columns: minmax(0, 1fr) 64px auto;
+    padding-top: var(--space-1);
+
+    & > .label,
+    & > .stepInput,
+    & > .error,
+    & > .palette {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .paletteName {
+    width: 100%;
+  }
+}
+
+/* ---------- PDF Pattern and Resources ---------- */
+.resources {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.linkForm {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-3);
+  align-items: end;
+}
+
+/* The browser's own viewer; where it shows nothing (most phones), the link above opens it. */
+.pdf {
+  box-sizing: border-box;
+  width: 100%;
+  height: 80vh;
+  min-height: 320px;
+  background: var(--surface-sunken);
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-md);
+}

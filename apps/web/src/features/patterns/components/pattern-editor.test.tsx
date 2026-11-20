@@ -1,0 +1,230 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import {
+  createMemoryHistory,
+  createRootRoute,
+  createRouter,
+  RouterProvider,
+} from "@tanstack/react-router";
+import { PatternId, PatternYarnId, ResourceId, SectionId, StepId } from "@woolywonders/core";
+import { DateTime, Option } from "effect";
+import { render } from "vitest-browser-react";
+import { userEvent } from "vitest/browser";
+
+import type { PatternJson } from "#/features/patterns/services/pattern-service.ts";
+
+import { patternQueryOptions } from "#/features/patterns/hooks/use-pattern.ts";
+import i18n from "#/lib/i18n.ts";
+import "#/styles/tokens.css";
+
+import { PatternEditor } from "./pattern-editor.tsx";
+
+const uuid = (n: number) => `019a1200-0000-7000-8000-00000000000${n}`;
+const id = PatternId.make(uuid(0));
+const pattern: PatternJson = {
+  id,
+  kind: "written",
+  name: "Bonnet",
+  authorNotes: Option.none(),
+  yarns: [{ id: PatternYarnId.make(uuid(4)), label: "A", weight: "medium", color: Option.none() }],
+  aliases: [],
+  lines: [
+    { kind: "section", id: SectionId.make(uuid(1)), title: "Corps" },
+    { kind: "step", id: StepId.make(uuid(2)), text: "6 sc in MR", repeat: 1 },
+    { kind: "step", id: StepId.make(uuid(3)), text: "inc around", repeat: 1 },
+  ],
+  resources: [],
+  owned: true,
+  shareToken: Option.none(),
+  createdAt: DateTime.nowUnsafe(),
+  updatedAt: DateTime.nowUnsafe(),
+};
+
+// The JSON bodies the editor saves. Shared by the tests, since the app's runtime keeps the
+// first `fetch` it is given.
+const sent: Array<{ lines: Array<{ id: string }> }> = [];
+
+// Renders the editor on the seeded Pattern, or on the one given.
+const renderEditor = async (shown = pattern) => {
+  sent.length = 0;
+  vi.stubGlobal("fetch", async (_: RequestInfo | URL, init?: RequestInit) => {
+    sent.push(await new Response(init?.body).json());
+    return new Response(null, { status: 500 });
+  });
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false, staleTime: Infinity } },
+  });
+  queryClient.setQueryData(patternQueryOptions(id).queryKey, shown);
+  const router = createRouter({
+    routeTree: createRootRoute({ component: () => <PatternEditor id={id} /> }),
+    history: createMemoryHistory({ initialEntries: ["/"] }),
+  });
+  await i18n.changeLanguage("fr");
+  const screen = await render(
+    <QueryClientProvider client={queryClient}>
+      <RouterProvider router={router} />
+    </QueryClientProvider>,
+  );
+  return screen;
+};
+
+test("shows a Pattern with its labels and Stitch counts worked out, saved", async () => {
+  const screen = await renderEditor();
+  await expect.element(screen.getByLabelText("Nom du Modèle")).toHaveValue("Bonnet");
+  await expect.element(screen.getByLabelText("Nom de la Section")).toHaveValue("Corps");
+  await expect.element(screen.getByRole("textbox", { name: "Étape 1" })).toHaveValue("6 sc in MR");
+  await expect.element(screen.getByText("Tour 1")).toBeVisible();
+  await expect.element(screen.getByText("6 m.", { exact: true })).toBeVisible();
+  await expect.element(screen.getByText("12 m.", { exact: true })).toBeVisible();
+  await expect.element(screen.getByText("Enregistré", { exact: true })).toBeVisible();
+  await expect.element(screen.getByRole("button", { name: "Enregistrer" })).toBeDisabled();
+});
+
+test("typing a Step works out its Stitch count and label", async () => {
+  const screen = await renderEditor();
+  await screen.getByRole("textbox", { name: "Étape 2" }).fill("(sc, inc) x 3");
+  await expect.element(screen.getByText("9 m.", { exact: true })).toBeVisible();
+  await expect.element(screen.getByText("Tour 2")).toBeVisible();
+  await screen.getByRole("spinbutton", { name: "Répétition de l’Étape 2" }).fill("2");
+  await expect.element(screen.getByText("Tours 2–3")).toBeVisible();
+  await expect.element(screen.getByText("Modifications non enregistrées")).toBeVisible();
+});
+
+test("an invalid Step says why, and the Pattern can still be saved", async () => {
+  const screen = await renderEditor();
+  const step = screen.getByRole("textbox", { name: "Étape 2" });
+  await step.fill("sc, foo");
+  await expect.element(step).toHaveAttribute("aria-invalid", "true");
+  await expect
+    .element(step)
+    .toHaveAccessibleDescription(/« foo » n’est ni une Abréviation ni un Alias\./);
+  const save = screen.getByRole("button", { name: "Enregistrer" });
+  await expect.element(save).toBeEnabled();
+  await save.click();
+  await expect.poll(() => sent[0]?.lines[2]).toMatchObject({ id: uuid(3), text: "sc, foo" });
+  // The stubbed API fails: the error shows and the changes stay unsaved.
+  await expect
+    .element(screen.getByRole("alert").getByText("Une erreur est survenue. Réessaie."))
+    .toBeVisible();
+  await expect.element(save).toBeEnabled();
+});
+
+test("adding and moving Steps keeps the ids of the existing ones", async () => {
+  const screen = await renderEditor();
+  await screen.getByRole("button", { name: "Monter Étape 2" }).click();
+  await screen.getByRole("button", { name: "Étape", exact: true }).click();
+  await expect.element(screen.getByRole("textbox", { name: "Étape 3" })).toHaveFocus();
+  await screen.getByRole("button", { name: "Enregistrer" }).click();
+  await expect.poll(() => sent[0]?.lines.length).toBe(4);
+  const ids = sent[0].lines.map((line) => line.id);
+  expect(ids.slice(0, 3)).toEqual([uuid(1), uuid(3), uuid(2)]);
+  expect(ids[3]).toMatch(/^[\da-f-]{36}$/);
+  expect(ids.slice(0, 3)).not.toContain(ids[3]);
+});
+
+test("Tab completes the abbreviation being typed, Tab again swaps in the next match", async () => {
+  const screen = await renderEditor();
+  const step = screen.getByRole("textbox", { name: "Étape 2" });
+  await step.fill("h");
+  // The palette explains the first match, in French.
+  await expect.element(screen.getByText(/demi-bride$/)).toBeVisible();
+  await userEvent.keyboard("{Tab}");
+  await expect.element(step).toHaveValue("hdc ");
+  await userEvent.keyboard("{Tab}");
+  await expect.element(step).toHaveValue("hdc2tog ");
+  await expect.element(step).toHaveFocus();
+  // A Pattern Yarn completes across spaces.
+  await step.fill("sc 6, change t");
+  await userEvent.keyboard("{Tab}");
+  await expect.element(step).toHaveValue("sc 6, change to A ");
+});
+
+test("a Written Pattern can be followed, and has its Resources", async () => {
+  const screen = await renderEditor();
+  await expect.element(screen.getByRole("button", { name: "Suivre" })).toBeVisible();
+  await expect.element(screen.getByRole("heading", { name: "Ressources" })).toBeVisible();
+  await expect.element(screen.getByText("Aucune Ressource pour l’instant.")).toBeVisible();
+});
+
+test("a PDF Pattern shows its PDF instead of Steps, and is not followed", async () => {
+  const screen = await renderEditor({ ...pattern, kind: "pdf", yarns: [], lines: [] });
+  const file = `/api/patterns/${id}/file`;
+  // The browser's own viewer, with a link for where it shows nothing.
+  await expect.element(screen.getByLabelText("PDF de Bonnet")).toHaveAttribute("data", file);
+  const open = screen.getByRole("link", { name: "Ouvrir le PDF dans un nouvel onglet" });
+  await expect.element(open).toHaveAttribute("href", file);
+  await expect.element(open).toHaveAttribute("target", "_blank");
+  await expect
+    .element(screen.getByText("Un Modèle PDF se lit, mais ne se suit pas en Mode Focus."))
+    .toBeVisible();
+
+  await expect.element(screen.getByRole("button", { name: "Suivre" })).not.toBeInTheDocument();
+  await expect.element(screen.getByRole("textbox", { name: "Étape 1" })).not.toBeInTheDocument();
+  await expect.element(screen.getByText("Fils du Modèle")).not.toBeInTheDocument();
+  await expect.element(screen.getByLabelText("Mes notes")).toBeVisible();
+  await expect.element(screen.getByRole("heading", { name: "Ressources" })).toBeVisible();
+  await expect.element(screen.getByRole("button", { name: "Supprimer Bonnet" })).toBeVisible();
+
+  // Its name and Author notes are saved with nothing else.
+  await screen.getByLabelText("Nom du Modèle").fill("Châle");
+  await screen.getByLabelText("Notes de l’auteur").fill("Crochet 4 mm");
+  await screen.getByRole("button", { name: "Enregistrer" }).click();
+  await expect
+    .poll(() => sent[0])
+    .toEqual({ name: "Châle", authorNotes: "Crochet 4 mm", yarns: [], aliases: [], lines: [] });
+});
+
+test("a viewer reads a Shared Pattern and changes nothing but My notes", async () => {
+  const screen = await renderEditor({
+    ...pattern,
+    owned: false,
+    authorNotes: Option.some("Crochet 4 mm"),
+    aliases: [{ name: "shell", definition: "5 dc in next st" }],
+    resources: [
+      {
+        id: ResourceId.make(uuid(5)),
+        kind: "link",
+        title: Option.some("Tutoriel"),
+        url: "https://example.com/tuto",
+      },
+    ],
+  });
+  // Everything its owner sees.
+  await expect.element(screen.getByText("Partagé avec toi")).toBeVisible();
+  await expect.element(screen.getByRole("heading", { name: "Bonnet" })).toBeVisible();
+  await expect.element(screen.getByText("Crochet 4 mm")).toBeVisible();
+  await expect
+    .element(screen.getByRole("region", { name: "Fils du Modèle" }).getByRole("listitem"))
+    .toHaveTextContent("A · Moyen · Couleur libre");
+  await expect
+    .element(screen.getByRole("region", { name: "Alias" }).getByRole("listitem"))
+    .toHaveTextContent("shell · 5 dc in next st");
+  await expect.element(screen.getByText("Corps")).toBeVisible();
+  await expect.element(screen.getByText("6 sc in MR")).toBeVisible();
+  await expect.element(screen.getByText("Tour 2")).toBeVisible();
+  await expect.element(screen.getByText("12 m.", { exact: true })).toBeVisible();
+  await expect
+    .element(screen.getByRole("link", { name: "Tutoriel" }))
+    .toHaveAttribute("href", "https://example.com/tuto");
+
+  // Nothing to change it with: My notes are the only field, Follow and the dismissal of an
+  // error aside the only buttons.
+  await expect.element(screen.getByRole("textbox")).toHaveAccessibleName("Mes notes");
+  await expect.element(screen.getByRole("spinbutton")).not.toBeInTheDocument();
+  await expect.element(screen.getByRole("combobox")).not.toBeInTheDocument();
+  await expect.element(screen.getByRole("button")).toHaveAccessibleName("Suivre");
+});
+
+test("a viewer reads the PDF of a Shared PDF Pattern", async () => {
+  const screen = await renderEditor({
+    ...pattern,
+    owned: false,
+    kind: "pdf",
+    yarns: [],
+    lines: [],
+  });
+  await expect
+    .element(screen.getByLabelText("PDF de Bonnet"))
+    .toHaveAttribute("data", `/api/patterns/${id}/file`);
+  await expect.element(screen.getByLabelText("Mes notes")).toBeVisible();
+  await expect.element(screen.getByRole("button")).not.toBeInTheDocument();
+});
