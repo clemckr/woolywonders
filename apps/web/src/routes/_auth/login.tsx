@@ -16,6 +16,7 @@ import {
   GoogleButton,
   authStyles as styles,
 } from "#/core/auth/auth-ui.tsx";
+import { loginUrl, returnPath } from "#/core/auth/return-path.ts";
 import { useAuth } from "#/core/auth/use-auth.ts";
 
 // `error`: set by better-auth when Google sign-in or an email verification link fails.
@@ -44,9 +45,9 @@ const LoginPage = () => {
         password,
         rememberMe,
         // An unverified email gets a fresh link on sign-in; it signs in and lands back here.
-        callbackURL: `${window.location.origin}/login`,
+        callbackURL: loginUrl(search.redirect),
       },
-      { onSuccess: () => void navigate({ to: "/" }) },
+      { onSuccess: () => void navigate({ href: returnPath(search.redirect) }) },
     );
   };
 
@@ -74,7 +75,7 @@ const LoginPage = () => {
           </AuthAlert>
         )}
         <GoogleButton
-          onClick={() => signInWithGoogle.mutate()}
+          onClick={() => signInWithGoogle.mutate(search.redirect)}
           disabled={signInWithGoogle.isPending}
         />
         {failed && <AuthErrorAlert code={failure ? failure.code : search.error} />}
@@ -120,7 +121,10 @@ const LoginPage = () => {
         </form>
       </div>
       <p className={styles.footer}>
-        <Trans i18nKey="auth.login.noAccount" components={{ signup: <Link to="/signup" /> }} />
+        <Trans
+          i18nKey="auth.login.noAccount"
+          components={{ signup: <Link to="/signup" search={{ redirect: search.redirect }} /> }}
+        />
       </p>
     </>
   );

@@ -16,16 +16,18 @@ import {
   GoogleButton,
   NewPasswordField,
 } from "#/core/auth/auth-ui.tsx";
+import { loginUrl } from "#/core/auth/return-path.ts";
 import { useAuth } from "#/core/auth/use-auth.ts";
 
 const SignupPage = () => {
   const { t } = useTranslation();
+  const search = Route.useSearch();
   const { signUp, signInWithGoogle, sendVerificationEmail } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [sent, setSent] = useState(false);
   // The verification link signs in and lands on /login, which sends signed-in users on.
-  const callbackURL = `${window.location.origin}/login`;
+  const callbackURL = loginUrl(search.redirect);
 
   if (sent) {
     return (
@@ -59,7 +61,7 @@ const SignupPage = () => {
       <div className={styles.body}>
         <AuthHeader title={t("auth.signup.title")} subtitle={t("auth.signup.subtitle")} />
         <GoogleButton
-          onClick={() => signInWithGoogle.mutate()}
+          onClick={() => signInWithGoogle.mutate(search.redirect)}
           disabled={signInWithGoogle.isPending}
         />
         {failure && <AuthErrorAlert code={failure.code} />}
@@ -86,7 +88,10 @@ const SignupPage = () => {
         </form>
       </div>
       <p className={styles.footer}>
-        <Trans i18nKey="auth.signup.hasAccount" components={{ login: <Link to="/login" /> }} />
+        <Trans
+          i18nKey="auth.signup.hasAccount"
+          components={{ login: <Link to="/login" search={{ redirect: search.redirect }} /> }}
+        />
       </p>
     </>
   );

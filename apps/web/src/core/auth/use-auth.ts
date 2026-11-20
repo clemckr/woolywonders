@@ -5,6 +5,7 @@ import { queryOptions, useMutation, useQuery, useQueryClient } from "@tanstack/r
 import type { AuthError, SignInInput, SignUpInput, User } from "#/core/auth/auth-service.ts";
 
 import { AuthService } from "#/core/auth/auth-service.ts";
+import { returnPath } from "#/core/auth/return-path.ts";
 import { runtime } from "#/lib/runtime.ts";
 
 export const sessionQueryOptions = queryOptions({
@@ -31,12 +32,13 @@ export function useAuth() {
     onSuccess: (user) => queryClient.setQueryData(sessionQueryOptions.queryKey, user),
   });
 
-  // Leaves the app for Google's consent page; the session exists once it comes back.
-  const signInWithGoogle = useMutation<string, AuthError>({
-    mutationFn: run((auth) =>
+  // Leaves the app for Google's consent page; the session exists once it comes back, on the
+  // page that asked to sign in if there is one.
+  const signInWithGoogle = useMutation<string, AuthError, string | undefined>({
+    mutationFn: run((auth, redirect) =>
       auth.signInSocial({
         provider: "google",
-        callbackURL: `${window.location.origin}/`,
+        callbackURL: `${window.location.origin}${returnPath(redirect)}`,
         errorCallbackURL: `${window.location.origin}/login`,
       }),
     ),
