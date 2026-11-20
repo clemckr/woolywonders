@@ -1,4 +1,4 @@
-import type { Colorway, ColorwayId, Remaining, Skein, SkeinId } from "@woolywonders/core";
+import type { Colorway, ColorwayId, Page, Remaining, Skein, SkeinId } from "@woolywonders/core";
 
 import { MAX_PAGE_LIMIT } from "@woolywonders/core";
 import { Context, Effect, Layer, Option } from "effect";
@@ -14,7 +14,20 @@ export interface ColorwayChoice {
   readonly brandName: string;
 }
 
-const firstPage = { limit: MAX_PAGE_LIMIT, offset: 0 };
+// Every page of a list, one request per MAX_PAGE_LIMIT items.
+const listAll = Effect.fnUntraced(function* <A, E, R>(
+  list: (query: { limit: number; offset: number }) => Effect.Effect<Page<A>, E, R>,
+) {
+  const items: Array<A> = [];
+  let total = Infinity;
+  while (items.length < total) {
+    const page = yield* list({ limit: MAX_PAGE_LIMIT, offset: items.length });
+    if (page.items.length === 0) break;
+    items.push(...page.items);
+    total = page.total;
+  }
+  return items;
+});
 
 // The signed-in user's skeins through the `/api/skeins` endpoints.
 // Failures keep their API error's tag, e.g. `SkeinLimitReached`.
@@ -26,39 +39,23 @@ export class StashService extends Context.Service<StashService>()(
 
       // Every page, since groups and totals need the whole stash.
       // MAX_SKEINS_PER_USER caps it at 10 requests.
-      const listSkeins = Effect.gen(function* () {
-        const skeins: Array<SkeinJson> = [];
-        let total = Infinity;
-        while (skeins.length < total) {
-          const page = yield* api.skeins.list({
-            query: { limit: MAX_PAGE_LIMIT, offset: skeins.length },
-          });
-          if (page.items.length === 0) break;
-          skeins.push(...page.items);
-          total = page.total;
-        }
-        return skeins;
-      });
+      const listSkeins = listAll((query) => api.skeins.list({ query }));
 
-      // ponytail: one request per yarn, over the first page of yarns and of
-      // their colorways; add a cross-yarn colorway endpoint if it gets slow.
+      // Every Colorway of every Yarn, so that one chosen long ago is still
+      // found: a request per 100 Yarns and per 100 Colorways.
       const listColorwayChoices = Effect.gen(function* () {
-        const { items: yarns } = yield* api.yarns.list({ query: firstPage });
-        const choices = yield* Effect.forEach(
-          yarns,
-          ({ yarn, brandName }) =>
-            api.colorways.list({ query: { yarnId: yarn.id, ...firstPage } }).pipe(
-              Effect.map(({ items }) =>
-                items.map((colorway): ColorwayChoice => ({
-                  colorway,
-                  yarnName: yarn.name,
-                  brandName,
-                })),
-              ),
-            ),
-          { concurrency: 4 },
+        const [yarns, colorways] = yield* Effect.all(
+          [
+            listAll((query) => api.yarns.list({ query })),
+            listAll((query) => api.colorways.list({ query })),
+          ],
+          { concurrency: 2 },
         );
-        return choices.flat();
+        const byId = new Map(yarns.map((row) => [row.yarn.id, row]));
+        return colorways.flatMap((colorway): Array<ColorwayChoice> => {
+          const row = byId.get(colorway.yarnId);
+          return row ? [{ colorway, yarnName: row.yarn.name, brandName: row.brandName }] : [];
+        });
       });
 
       const removeSkeins = (ids: ReadonlyArray<SkeinId>) =>

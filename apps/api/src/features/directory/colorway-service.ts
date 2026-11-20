@@ -59,7 +59,11 @@ const orNotFound =
 export class ColorwayService extends Context.Service<
   ColorwayService,
   {
-    list(userId: UserId, yarnId: YarnId, params: PageParams): Effect.Effect<Page<ColorwaySummary>>;
+    list(
+      userId: UserId,
+      yarnId: YarnId | undefined,
+      params: PageParams,
+    ): Effect.Effect<Page<ColorwaySummary>>;
     findById(userId: UserId, id: ColorwayId): Effect.Effect<Colorway, ColorwayNotFound>;
     create(
       userId: UserId,
@@ -101,6 +105,12 @@ export class ColorwayService extends Context.Service<
       const ownedBy = (userId: string) =>
         sql`yarn_id IN (SELECT id FROM yarns WHERE user_id = ${userId})`;
 
+      // The colorways of one yarn or, without one, all the user's.
+      const ofYarn = (userId: string, yarnId: string | undefined) =>
+        yarnId === undefined
+          ? ownedBy(userId)
+          : sql.and([sql`yarn_id = ${yarnId}`, ownedBy(userId)]);
+
       const OwnedColorway = Schema.Struct({ id: ColorwayId, userId: UserId });
 
       // The colorways of `source` as reads show them.
@@ -111,7 +121,7 @@ export class ColorwayService extends Context.Service<
       const findPageOwned = SqlSchema.findAll({
         Request: Schema.Struct({
           userId: UserId,
-          yarnId: YarnId,
+          yarnId: Schema.UndefinedOr(YarnId),
           limit: Schema.Int,
           offset: Schema.Int,
         }),
@@ -121,7 +131,7 @@ export class ColorwayService extends Context.Service<
             SELECT colorways.*,
               (SELECT count(*)::int FROM skeins WHERE colorway_id = colorways.id) AS skein_count
             FROM (${resolved("colorways")}) AS colorways
-            WHERE yarn_id = ${yarnId} AND ${ownedBy(userId)}
+            WHERE ${ofYarn(userId, yarnId)}
             ORDER BY created_at DESC, id DESC
             LIMIT ${limit} OFFSET ${offset}
           `.pipe(
@@ -131,10 +141,10 @@ export class ColorwayService extends Context.Service<
           ),
       });
 
-      const countOwned = (userId: UserId, yarnId: YarnId) =>
+      const countOwned = (userId: UserId, yarnId: YarnId | undefined) =>
         sql<{ readonly count: number }>`
           SELECT count(*)::int AS count FROM colorways
-          WHERE yarn_id = ${yarnId} AND ${ownedBy(userId)}
+          WHERE ${ofYarn(userId, yarnId)}
         `.pipe(Effect.map(([{ count }]) => count));
 
       const findOneOwned = SqlSchema.findOne({
@@ -268,7 +278,7 @@ export class ColorwayService extends Context.Service<
         findUsage({ id, userId }).pipe(orNotFound(id));
 
       const list = Effect.fn("ColorwayService.list")(
-        (userId: UserId, yarnId: YarnId, params: PageParams) =>
+        (userId: UserId, yarnId: YarnId | undefined, params: PageParams) =>
           Effect.all(
             {
               items: findPageOwned({ userId, yarnId, ...params }),

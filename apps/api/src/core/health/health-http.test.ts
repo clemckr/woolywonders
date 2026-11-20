@@ -17,6 +17,7 @@ const TestStorageLayer = Layer.succeed(
   Storage,
   Storage.of({
     put: () => Effect.void,
+    get: () => Effect.succeed(new Uint8Array()),
     delete: () => Effect.void,
     deletePrefix: () => Effect.void,
     url: (key) => key,

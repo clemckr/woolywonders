@@ -39,6 +39,8 @@ export interface NavBarItemProps extends UseRender.ComponentProps<"button"> {
   badge?: number;
   /** For button items; a router link (`render={<Link to="/stash" />}`) sets `aria-current` itself. */
   active?: boolean;
+  /** Rendered under the item, e.g. a submenu. */
+  submenu?: ReactNode;
 }
 
 export const NavBarItem = ({
@@ -48,6 +50,7 @@ export const NavBarItem = ({
   hue = "patterns",
   badge,
   active,
+  submenu,
   ...props
 }: NavBarItemProps) => {
   const element = useRender({
@@ -72,6 +75,7 @@ export const NavBarItem = ({
   return (
     <li className={styles.cell} data-hue={hue}>
       {element}
+      {submenu}
     </li>
   );
 };

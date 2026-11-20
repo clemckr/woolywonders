@@ -16,7 +16,7 @@ import { Route } from "./_authenticated.tsx";
 const renderAt = async (path: string) => {
   const rootRoute = createRootRoute({ component: Route.options.component! });
   const routeTree = rootRoute.addChildren(
-    ["/directory", "/stash", "/wishlist"].map((p) =>
+    ["/directory", "/stash", "/wishlist", "/patterns", "/projects"].map((p) =>
       createRoute({ getParentRoute: () => rootRoute, path: p }),
     ),
   );
@@ -57,4 +57,38 @@ test("mobile: views become tabs that navigate", async () => {
   await expect
     .element(screen.getByRole("tab", { name: "Souhaits" }))
     .toHaveAttribute("aria-selected", "true");
+});
+
+test("Patterns is a section of its own", async () => {
+  await page.viewport(1440, 900);
+  const screen = await renderAt("/patterns");
+  const sections = screen.getByRole("navigation", { name: "Sections" });
+  await expect
+    .element(sections.getByRole("link", { name: "Modèles" }).first())
+    .toHaveAttribute("aria-current", "page");
+  await expect
+    .element(sections.getByRole("link", { name: "Laines" }))
+    .not.toHaveAttribute("aria-current");
+  await expect
+    .element(
+      screen
+        .getByRole("navigation", { name: "Vues de mes modèles" })
+        .getByRole("link", { name: "Modèles" }),
+    )
+    .toHaveAttribute("aria-current", "page");
+  await expect.element(screen.getByRole("heading", { name: "Mes modèles" })).toBeVisible();
+});
+
+test("Projects is a section of its own", async () => {
+  await page.viewport(1440, 900);
+  const screen = await renderAt("/projects");
+  await expect
+    .element(
+      screen
+        .getByRole("navigation", { name: "Sections" })
+        .getByRole("link", { name: "Projets" })
+        .first(),
+    )
+    .toHaveAttribute("aria-current", "page");
+  await expect.element(screen.getByRole("heading", { name: "Mes projets" })).toBeVisible();
 });

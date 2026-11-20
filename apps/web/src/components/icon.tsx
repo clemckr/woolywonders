@@ -1,6 +1,8 @@
 import type { ReactNode, SVGProps } from "react";
 
 import {
+  ArrowDown,
+  ArrowUp,
   Check,
   ChevronLeft,
   ChevronRight,
@@ -14,6 +16,7 @@ import {
   Package,
   Play,
   Plus,
+  RotateCcw,
   Search,
   TriangleAlert,
   X,
@@ -58,6 +61,9 @@ const ICONS = {
   stock: Package,
   lecture: Play,
   fermer: X,
+  monter: ArrowUp,
+  descendre: ArrowDown,
+  "remise-a-zero": RotateCcw,
 };
 
 export type IconName = keyof typeof ICONS;
