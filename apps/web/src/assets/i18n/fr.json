@@ -1017,5 +1017,11 @@
     "field": {
       "showPassword": "Afficher le mot de passe"
     }
+  },
+  "notFound": {
+    "title": "Cette page s’est déroulée",
+    "text": "Le lien est peut-être erroné, ou la page n’existe plus. Tes laines, modèles et projets sont toujours là où tu les as laissés.",
+    "home": "Retour à l’accueil",
+    "mascot": "Pelote, perplexe, cherche la page manquante"
   }
 }

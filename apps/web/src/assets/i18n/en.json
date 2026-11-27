@@ -971,5 +971,11 @@
     "field": {
       "showPassword": "Show password"
     }
+  },
+  "notFound": {
+    "title": "This page has rolled away",
+    "text": "The link may be wrong, or the page no longer exists. Your yarn, patterns and projects are all where you left them.",
+    "home": "Back home",
+    "mascot": "Pelote, puzzled, looking for the missing page"
   }
 }

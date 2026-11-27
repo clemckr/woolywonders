@@ -1,0 +1,53 @@
+.page {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: var(--space-7) var(--space-4);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.content {
+  display: grid;
+  justify-items: center;
+  width: min(100%, 520px);
+  text-align: center;
+}
+
+/* « 4 Pelote 4 »: the mascot stands in for the zero, on the numerals' baseline. */
+.code {
+  display: flex;
+  align-items: center;
+  gap: clamp(4px, 1.5vw, 12px);
+  margin: 0;
+  font: 400 clamp(112px, 30vw, 184px) / 0.85 var(--font-display);
+  letter-spacing: -0.04em;
+  color: var(--primary);
+}
+
+.zero {
+  width: clamp(112px, 31vw, 188px);
+  height: auto;
+  margin-bottom: -0.06em;
+}
+
+.title {
+  margin: var(--space-6) 0 0;
+  font: var(--type-display-l);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.text {
+  max-width: 40ch;
+  margin: var(--space-3) 0 var(--space-6);
+  font: var(--type-body);
+  color: var(--ink-muted);
+  text-wrap: pretty;
+}
+
+@media (max-width: 480px) {
+  .title {
+    font: var(--type-title);
+  }
+}

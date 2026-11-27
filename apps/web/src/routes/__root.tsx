@@ -6,6 +6,7 @@ import { ReactQueryDevtoolsPanel } from "@tanstack/react-query-devtools";
 import { createRootRouteWithContext, HeadContent, Outlet } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 
+import { NotFound } from "#/components/not-found.tsx";
 import { pageTitle } from "#/lib/i18n.ts";
 
 const RootLayout = () => (
@@ -34,4 +35,5 @@ const RootLayout = () => (
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => pageTitle(),
   component: RootLayout,
+  notFoundComponent: NotFound,
 });
