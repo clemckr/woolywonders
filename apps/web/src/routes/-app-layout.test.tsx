@@ -70,12 +70,8 @@ test("Patterns is a section of its own", async () => {
     .element(sections.getByRole("link", { name: "Laines" }))
     .not.toHaveAttribute("aria-current");
   await expect
-    .element(
-      screen
-        .getByRole("navigation", { name: "Vues de mes modèles" })
-        .getByRole("link", { name: "Modèles" }),
-    )
-    .toHaveAttribute("aria-current", "page");
+    .element(screen.getByRole("navigation", { name: "Vues de mes modèles" }))
+    .not.toBeInTheDocument();
   await expect.element(screen.getByRole("heading", { name: "Mes modèles" })).toBeVisible();
 });
 

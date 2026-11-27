@@ -62,6 +62,8 @@ const AppLayout = () => {
   const at = pathname.startsWith("/shared/") ? "/patterns" : pathname;
   const isCurrent = (to: string) => at === to || at.startsWith(`${to}/`);
   const section = SECTIONS.find((s) => s.tabs.some((item) => isCurrent(item.to))) ?? SECTIONS[0];
+  // A section with a single view needs no tabs.
+  const multiView = section.tabs.length > 1;
   const tab = section.tabs.find((item) => isCurrent(item.to)) ?? section.tabs[0];
 
   // Focus mode takes the whole screen: nothing but the Step being worked.
@@ -91,6 +93,7 @@ const AppLayout = () => {
               label={t(s.label)}
               active={s.id === section.id}
               submenu={
+                multiView &&
                 s.id === section.id && (
                   <nav className={styles.views} aria-label={t(section.views)}>
                     {section.tabs.map((item) => (
@@ -111,13 +114,15 @@ const AppLayout = () => {
             <h1 className={styles.title}>{t(section.title)}</h1>
             <p className={styles.lede}>{t("lede" in tab ? tab.lede : section.lede)}</p>
           </header>
-          <Tabs
-            className={styles.tabs}
-            items={section.tabs.map((item) => ({ id: item.to, label: t(item.label) }))}
-            value={tab.to}
-            onValueChange={(to) => void navigate({ to })}
-            label={t(section.views)}
-          />
+          {multiView && (
+            <Tabs
+              className={styles.tabs}
+              items={section.tabs.map((item) => ({ id: item.to, label: t(item.label) }))}
+              value={tab.to}
+              onValueChange={(to) => void navigate({ to })}
+              label={t(section.views)}
+            />
+          )}
           <Outlet />
         </div>
       </main>
