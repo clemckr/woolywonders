@@ -15,6 +15,7 @@ import {
   CheckEmail,
 } from "#/core/auth/auth-ui.tsx";
 import { useAuth } from "#/core/auth/use-auth.ts";
+import i18n, { pageTitle } from "#/lib/i18n.ts";
 
 const ForgotPasswordPage = () => {
   const { t } = useTranslation();
@@ -92,4 +93,7 @@ const ForgotPasswordPage = () => {
   );
 };
 
-export const Route = createFileRoute("/_auth/forgot-password")({ component: ForgotPasswordPage });
+export const Route = createFileRoute("/_auth/forgot-password")({
+  head: () => pageTitle(i18n.t("auth.forgotPassword.title")),
+  component: ForgotPasswordPage,
+});

@@ -13,8 +13,10 @@ import {
   filteredYarnsQueryOptions,
   yarnsQueryOptions,
 } from "#/features/directory/hooks/use-yarn.ts";
+import i18n, { pageTitle } from "#/lib/i18n.ts";
 
 export const Route = createFileRoute("/_authenticated/directory")({
+  head: () => pageTitle(i18n.t("directory.title")),
   // `yarn`: open that yarn's colorways and scroll to it, e.g. after an import.
   validateSearch: Schema.toStandardSchemaV1(Schema.Struct({ yarn: Schema.optional(YarnId) })),
   loader: ({ context: { queryClient } }) =>

@@ -10,6 +10,7 @@ import {
   ProjectsPageSkeleton,
 } from "#/features/projects/components/projects-page.tsx";
 import { projectQueryOptions } from "#/features/projects/hooks/use-project.ts";
+import i18n, { pageTitle } from "#/lib/i18n.ts";
 
 const decodeProjectId = Schema.decodeUnknownOption(ProjectId);
 const decodeProjectPatternId = Schema.decodeUnknownOption(ProjectPatternId);
@@ -34,6 +35,14 @@ export const Route = createFileRoute(
         : error;
     }
     return { projectId: projectId.value, projectPatternId: projectPatternId.value };
+  },
+  head: ({ match: { context }, loaderData }) => {
+    const name =
+      loaderData &&
+      context.queryClient
+        .getQueryData(projectQueryOptions(loaderData.projectId).queryKey)
+        ?.name.trim();
+    return pageTitle(name || i18n.t("projects.untitled"));
   },
   pendingComponent: ProjectsPageSkeleton,
   pendingMs: 300,

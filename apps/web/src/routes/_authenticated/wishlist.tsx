@@ -8,8 +8,10 @@ import {
   WishlistPageSkeleton,
 } from "#/features/wishlist/components/wishlist-page.tsx";
 import { WishlistSearch, wishesQueryOptions } from "#/features/wishlist/hooks/use-wish.ts";
+import i18n, { pageTitle } from "#/lib/i18n.ts";
 
 export const Route = createFileRoute("/_authenticated/wishlist")({
+  head: () => pageTitle(i18n.t("wishlist.title")),
   validateSearch: Schema.toStandardSchemaV1(WishlistSearch),
   loader: ({ context: { queryClient } }) =>
     Promise.all([

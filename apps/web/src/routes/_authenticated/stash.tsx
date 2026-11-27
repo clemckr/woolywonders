@@ -8,8 +8,10 @@ import {
   StashPageSkeleton,
 } from "#/features/stash/components/stash-page.tsx";
 import { skeinsQueryOptions, StashSearch } from "#/features/stash/hooks/use-skein.ts";
+import i18n, { pageTitle } from "#/lib/i18n.ts";
 
 export const Route = createFileRoute("/_authenticated/stash")({
+  head: () => pageTitle(i18n.t("stash.title")),
   validateSearch: Schema.toStandardSchemaV1(StashSearch),
   loader: ({ context: { queryClient } }) =>
     Promise.all([

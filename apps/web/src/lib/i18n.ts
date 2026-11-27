@@ -40,3 +40,8 @@ export const setLanguage = (lng: string) => {
 };
 
 export default i18n;
+
+/** A route's `head`: the browser tab title, the page then the app; the app alone when the page has none. */
+export const pageTitle = (page?: string) => ({
+  meta: [{ title: page ? `${page} | WoolyWonders` : "WoolyWonders" }],
+});
