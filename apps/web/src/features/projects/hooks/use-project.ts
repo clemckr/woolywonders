@@ -1,6 +1,7 @@
 import type { PatternId, ProjectId } from "@woolywonders/core";
 
 import { queryOptions, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useRouter } from "@tanstack/react-router";
 import { Predicate } from "effect";
 
 import type { ProgressInput } from "#/features/projects/lib/progress-outbox.ts";
@@ -83,6 +84,7 @@ export const withProgress = (
 
 export function useProjectMutations() {
   const queryClient = useQueryClient();
+  const router = useRouter();
   const invalidate = () => queryClient.invalidateQueries({ queryKey: ["projects"] });
   const store = (project: ProjectJson) => {
     queryClient.setQueryData(projectQueryOptions(project.id).queryKey, project);
@@ -102,7 +104,13 @@ export function useProjectMutations() {
       runtime.runPromise(
         ProjectService.use((projects) => projects.saveProject(input.id, input.payload)),
       ),
-    onSuccess: store,
+    onSuccess: (project) => {
+      const renamed =
+        queryClient.getQueryData(projectQueryOptions(project.id).queryKey)?.name !== project.name;
+      // The tab title shows the name: worked out again by the route's `head`.
+      if (renamed) void router.invalidate();
+      return store(project);
+    },
   });
 
   const remove = useMutation({

@@ -93,7 +93,7 @@ export const AuthAlert = ({
   children: ReactNode;
 }) => (
   <div className={styles.alert} data-tone={tone} role={tone === "danger" ? "alert" : "status"}>
-    <Icon name={tone === "danger" ? "erreur" : "check"} size={20} />
+    <Icon name={tone === "danger" ? "error" : "check"} size={20} />
     <p>{children}</p>
   </div>
 );
@@ -182,7 +182,7 @@ export const CheckEmail = ({
     <>
       <AuthTopBar>
         <button type="button" className={styles.back} onClick={onFix} aria-label={t("auth.back")}>
-          <Icon name="chevron-gauche" />
+          <Icon name="chevron-left" />
         </button>
       </AuthTopBar>
       <div className={styles.body}>

@@ -79,7 +79,7 @@ const Detail = ({ id }: { id: ProjectId }) => {
     <div className={patterns.editor}>
       <div className={patterns.bar}>
         <Link to="/projects" className={patterns.back}>
-          <Icon name="chevron-gauche" size={20} />
+          <Icon name="chevron-left" size={20} />
           {t("projects.detail.back")}
         </Link>
         <div className={patterns.act}>
@@ -106,7 +106,7 @@ const Detail = ({ id }: { id: ProjectId }) => {
       </div>
       {failure && (
         <div className={patterns.alert} role="alert">
-          <Icon name="erreur" size={20} />
+          <Icon name="error" size={20} />
           {failure}
         </div>
       )}
@@ -151,7 +151,7 @@ const Detail = ({ id }: { id: ProjectId }) => {
                   <Button
                     variant="quiet"
                     size="sm"
-                    icon="monter"
+                    icon="move-up"
                     aria-label={t("patterns.editor.moveUp", { line: item.patternName })}
                     disabled={index === 0 || update.isPending}
                     onClick={() => move(index, -1)}
@@ -159,7 +159,7 @@ const Detail = ({ id }: { id: ProjectId }) => {
                   <Button
                     variant="quiet"
                     size="sm"
-                    icon="descendre"
+                    icon="move-down"
                     aria-label={t("patterns.editor.moveDown", { line: item.patternName })}
                     disabled={index === items.length - 1 || update.isPending}
                     onClick={() => move(index, 1)}
@@ -350,7 +350,7 @@ const ProjectPattern = ({ project, item, isNext, busy, onDone, onYarns }: Projec
       <div className={styles.itemActions}>
         <Button
           variant={isNext ? "primary" : "secondary"}
-          icon="lecture"
+          icon="play"
           render={
             <Link
               to="/projects/$projectId/focus/$projectPatternId"

@@ -1,4 +1,4 @@
-/* Laines › Répertoire. Wide (≥80rem): filters beside the results. Compact: filters
+/* Yarn › Directory. Wide (≥80rem): filters beside the results. Compact: filters
    in a panel behind a button. Phone (<48rem): one column, stacked cards. */
 .page {
   /* Derived from the ink, so they follow the theme. */
@@ -70,16 +70,95 @@
   align-items: center;
 }
 
-.toolsEnd {
+/* Same head as Stash and Wishlist: the tally, then the page's one primary action. */
+.head {
   display: flex;
-  gap: var(--space-2);
-  align-items: center;
-  margin-left: auto;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
 }
 
+.sum {
+  margin: 0;
+  font: var(--type-small);
+  color: var(--ink-muted);
+
+  b {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+}
+
+/* Above the sticky toolbar and filters. */
+.addPositioner {
+  z-index: 3;
+}
+
+.addPopup {
+  box-sizing: border-box;
+  width: min(340px, calc(100vw - var(--space-5)));
+  padding: var(--space-2);
+  background: var(--surface-raised);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-2);
+  outline: 0;
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--duration-control) var(--ease-out),
+    transform var(--duration-control) var(--ease-out);
+
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.addItem {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2px var(--space-3);
+  align-items: center;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+  outline: 0;
+
+  & > svg {
+    grid-row: span 2;
+    align-self: start;
+    color: var(--primary);
+  }
+
+  &[data-highlighted] {
+    background: var(--primary-soft);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+  }
+}
+
+.addLabel {
+  font: var(--type-control);
+}
+
+.addHint {
+  font: var(--type-small);
+  color: var(--ink-muted);
+}
+
+/* Search and the filter toggle share a line; the stock tabs always take the next. */
 .search {
   position: relative;
-  flex: 1 1 340px;
+  flex: 1 1 0;
   min-width: 0;
 }
 
@@ -126,6 +205,13 @@
   position: absolute;
   right: 6px;
   top: 6px;
+}
+
+/* Its own line, the tabs keeping their natural width. */
+.stockRow {
+  display: flex;
+  flex-basis: 100%;
+  min-width: 0;
 }
 
 .filterToggle[aria-expanded="true"] {
@@ -363,6 +449,11 @@
   width: 300px;
   height: 48px;
   border-radius: var(--radius-md);
+}
+
+.boneSum {
+  width: 160px;
+  height: 20px;
 }
 
 .boneButton {
@@ -1255,6 +1346,15 @@
 
 /* ---------- Wide: the toolbar and the filters stay in view ---------- */
 @media (width >= 80rem) {
+  /* No filter toggle here: the tabs join the search's line. */
+  .search {
+    flex-basis: 340px;
+  }
+
+  .stockRow {
+    flex-basis: auto;
+  }
+
   .page {
     /* The search field's height plus the toolbar's padding. */
     --tools-height: calc(52px + 2 * var(--space-3));
@@ -1300,29 +1400,8 @@
     gap: 20px;
   }
 
-  .search {
-    flex-basis: 100%;
-  }
-
-  .toolsEnd {
-    width: 100%;
-    margin-left: 0;
-    justify-content: space-between;
-  }
-
-  .stockTabs {
-    flex-basis: 100%;
-
-    & [role="tablist"] {
-      overflow: visible;
-    }
-
-    & [role="tab"] {
-      flex: 1 1 0;
-      gap: 6px;
-      padding: 0 var(--space-2);
-      white-space: nowrap;
-    }
+  .filterToggle {
+    height: 52px;
   }
 
   .results {
@@ -1459,4 +1538,22 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-3);
+}
+
+/* Below sm, like the bottom nav: the filter toggle shrinks to its icon, leaving
+   the search room; the label stays for screen readers. */
+@media (width < 40rem) {
+  .filterToggle {
+    width: 52px;
+    padding: 0;
+
+    & > span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
 }

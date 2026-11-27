@@ -83,19 +83,19 @@
     animation: tail 2.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
   }
 
-  &[data-mood="joie"] .figure {
+  &[data-mood="joy"] .figure {
     animation:
       hop 0.7s var(--ease-out) 2,
       bob 3.2s cubic-bezier(0.45, 0, 0.55, 1) 1.4s infinite;
   }
 
-  &[data-mood="reflexion"] .strands {
+  &[data-mood="thinking"] .strands {
     transform-box: view-box;
     transform-origin: 60px 62px;
     animation: roll 2.4s linear infinite;
   }
 
-  &[data-mood="reflexion"] .dots circle {
+  &[data-mood="thinking"] .dots circle {
     animation: dot 1.2s ease-in-out infinite;
 
     &:nth-child(2) {
@@ -107,19 +107,19 @@
     }
   }
 
-  &[data-mood="oups"] .figure {
+  &[data-mood="oops"] .figure {
     animation: shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) 2;
   }
 
-  &[data-mood="dodo"] .figure {
+  &[data-mood="sleep"] .figure {
     animation: breathe 4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
   }
 
-  &[data-mood="dodo"] .zz {
+  &[data-mood="sleep"] .zz {
     animation: zz 3s ease-in-out infinite;
   }
 
-  &:is([data-mood="dodo"], [data-mood="joie"]) .eyes {
+  &:is([data-mood="sleep"], [data-mood="joy"]) .eyes {
     animation: none;
   }
 }

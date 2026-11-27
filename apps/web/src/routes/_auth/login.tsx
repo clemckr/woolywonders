@@ -18,6 +18,7 @@ import {
 } from "#/core/auth/auth-ui.tsx";
 import { loginUrl, returnPath } from "#/core/auth/return-path.ts";
 import { useAuth } from "#/core/auth/use-auth.ts";
+import i18n, { pageTitle } from "#/lib/i18n.ts";
 
 // `error`: set by better-auth when Google sign-in or an email verification link fails.
 // `reset`: set after a new password was saved.
@@ -61,7 +62,7 @@ const LoginPage = () => {
           mascot={
             failed && (
               <Mascot
-                mood="oups"
+                mood="oops"
                 size={64}
                 label={t("auth.mascotOups")}
                 className={styles.mobileOnly}
@@ -131,6 +132,7 @@ const LoginPage = () => {
 };
 
 export const Route = createFileRoute("/_auth/login")({
+  head: () => pageTitle(i18n.t("auth.login.submit")),
   validateSearch: Schema.toStandardSchemaV1(LoginSearch),
   component: LoginPage,
 });

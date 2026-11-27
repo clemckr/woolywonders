@@ -15,6 +15,7 @@ import {
   NewPasswordField,
 } from "#/core/auth/auth-ui.tsx";
 import { useAuth } from "#/core/auth/use-auth.ts";
+import i18n, { pageTitle } from "#/lib/i18n.ts";
 
 // better-auth's emailed link redirects here with `?token=`, or `?error=INVALID_TOKEN`.
 const ResetPasswordSearch = Schema.Struct({
@@ -86,6 +87,7 @@ const ResetPasswordPage = () => {
 };
 
 export const Route = createFileRoute("/_auth/reset-password")({
+  head: () => pageTitle(i18n.t("auth.resetPassword.title")),
   validateSearch: Schema.toStandardSchemaV1(ResetPasswordSearch),
   component: ResetPasswordPage,
 });

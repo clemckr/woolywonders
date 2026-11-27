@@ -173,7 +173,7 @@ export function useWishlist(search: WishlistSearch) {
 
 const toDyeLot = (value: string) => value.trim();
 
-// "Je l'ai acheté": the dye lot and number of the skeins bought, the wished
+// "I bought it": the dye lot and number of the skeins bought, the wished
 // quantity by default.
 export function useBuyWish(options: {
   entry: WishEntry;
@@ -217,7 +217,7 @@ export function useBuyWish(options: {
     form,
     dyeLotError,
     countError,
-    // "Crée 2 Pelotes à 100 % dans ton Stock, toutes du Bain 6014. Le Souhait disparaît ensuite."
+    // "Creates 2 skeins at 100 % in your stash, all from dye lot 6014. The wish then disappears."
     description:
       dyeLot === "" ? t("wishlist.buy.noDyeLot") : t("wishlist.buy.description", { count, dyeLot }),
     submitLabel: t("wishlist.buy.submit", { count }),

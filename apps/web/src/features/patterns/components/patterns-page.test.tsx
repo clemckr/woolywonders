@@ -58,7 +58,7 @@ const renderPage = async (patterns: Array<PatternSummary>) => {
       createRoute({
         getParentRoute: () => root,
         path: "/patterns/$patternId",
-        component: () => "La page du Modèle",
+        component: () => "La page du modèle",
       }),
     ]),
     history: createMemoryHistory({ initialEntries: ["/"] }),
@@ -86,33 +86,47 @@ const pdf = (size = 4) =>
 
 test("an empty list invites writing a first Pattern, or the Upload of a PDF", async () => {
   const screen = await renderPage([]);
-  await expect.element(screen.getByText("Aucun Modèle")).toBeVisible();
-  await expect.element(screen.getByRole("button", { name: "Nouveau Modèle" })).toBeVisible();
-  await expect.element(screen.getByRole("button", { name: "Téléverser un PDF" })).toBeVisible();
+  await expect.element(screen.getByText(i18n.t("patterns.empty.title"))).toBeVisible();
+  await expect.element(screen.getByRole("button", { name: i18n.t("patterns.new") })).toBeVisible();
+  await expect
+    .element(screen.getByRole("button", { name: i18n.t("patterns.upload") }))
+    .toBeVisible();
 });
 
 test("each Pattern shows when it changed and links to its editor", async () => {
   const screen = await renderPage([bonnet]);
-  await expect.element(screen.getByText("1 Modèle", { exact: true })).toBeVisible();
+  await expect
+    .element(screen.getByText(i18n.t("patterns.count", { count: 1 }), { exact: true }))
+    .toBeVisible();
   await expect
     .element(screen.getByRole("link", { name: "Bonnet" }))
     .toHaveAttribute("href", `/patterns/${id}`);
-  await expect.element(screen.getByText("Modifié le 4 mars 2026")).toBeVisible();
-  // Deleting takes a second click.
-  await screen.getByRole("button", { name: "Supprimer Bonnet" }).click();
   await expect
-    .element(screen.getByRole("button", { name: "Confirmer la suppression de Bonnet" }))
+    .element(screen.getByText(i18n.t("patterns.updated", { date: "4 mars 2026" })))
+    .toBeVisible();
+  // Deleting takes a second click.
+  await screen
+    .getByRole("button", { name: i18n.t("patterns.deleteNamed", { name: "Bonnet" }) })
+    .click();
+  await expect
+    .element(
+      screen.getByRole("button", {
+        name: i18n.t("patterns.deleteConfirmNamed", { name: "Bonnet" }),
+      }),
+    )
     .toBeVisible();
 });
 
 test("Written Patterns and PDF Patterns are listed together, each saying which it is", async () => {
   const chale = PatternId.make("019a1200-0000-7000-8000-000000000001");
   const screen = await renderPage([bonnet, { ...bonnet, id: chale, kind: "pdf", name: "Châle" }]);
-  await expect.element(screen.getByText("2 Modèles", { exact: true })).toBeVisible();
+  await expect
+    .element(screen.getByText(i18n.t("patterns.count", { count: 2 }), { exact: true }))
+    .toBeVisible();
   const rows = screen.getByRole("listitem");
   await expect.element(rows.nth(0).getByRole("link", { name: "Bonnet" })).toBeVisible();
-  await expect.element(rows.nth(0).getByText("Modèle écrit")).toBeVisible();
-  await expect.element(rows.nth(1).getByText("Modèle PDF")).toBeVisible();
+  await expect.element(rows.nth(0).getByText(i18n.t("patterns.kinds.written"))).toBeVisible();
+  await expect.element(rows.nth(1).getByText(i18n.t("patterns.kinds.pdf"))).toBeVisible();
   await expect
     .element(screen.getByRole("link", { name: "Châle" }))
     .toHaveAttribute("href", `/patterns/${chale}`);
@@ -122,12 +136,18 @@ test("a Shared Pattern is listed as shared with the user, who cannot delete it",
   const chale = PatternId.make("019a1200-0000-7000-8000-000000000001");
   const screen = await renderPage([bonnet, { ...bonnet, id: chale, name: "Châle", owned: false }]);
   const rows = screen.getByRole("listitem");
-  await expect.element(rows.nth(0).getByText("Partagé avec toi")).not.toBeInTheDocument();
-  await expect.element(rows.nth(1).getByText("Partagé avec toi")).toBeVisible();
+  await expect
+    .element(rows.nth(0).getByText(i18n.t("patterns.shared.withYou")))
+    .not.toBeInTheDocument();
+  await expect.element(rows.nth(1).getByText(i18n.t("patterns.shared.withYou"))).toBeVisible();
   await expect
     .element(rows.nth(1).getByRole("link", { name: "Châle" }))
     .toHaveAttribute("href", `/patterns/${chale}`);
-  await expect.element(rows.nth(0).getByRole("button", { name: "Supprimer Bonnet" })).toBeVisible();
+  await expect
+    .element(
+      rows.nth(0).getByRole("button", { name: i18n.t("patterns.deleteNamed", { name: "Bonnet" }) }),
+    )
+    .toBeVisible();
   await expect.element(rows.nth(1).getByRole("button")).not.toBeInTheDocument();
 });
 
@@ -149,7 +169,7 @@ test("the Upload of a PDF opens the new PDF Pattern", async () => {
     updatedAt: at,
   });
   screen.pick(pdf());
-  await expect.element(screen.getByText("La page du Modèle")).toBeVisible();
+  await expect.element(screen.getByText("La page du modèle")).toBeVisible();
   expect(screen.router.state.location.pathname).toBe(
     "/patterns/019a1200-0000-7000-8000-000000000002",
   );
@@ -160,7 +180,7 @@ test("a PDF over the limit is refused before it is sent, naming the limit", asyn
   screen.pick(pdf(MAX_FILE_SIZE_BYTES + 1));
   await expect
     .element(screen.getByRole("alert"))
-    .toHaveTextContent("Ce fichier dépasse 20 Mo. Compresse-le ou choisis-en un plus petit.");
+    .toHaveTextContent(i18n.t("errors.FileTooLarge", { max: "20" }));
   expect(sent).toBe(0);
 });
 
@@ -171,25 +191,19 @@ test("a refused Upload says what is wrong and the way out", async () => {
   // The server cut the upload short.
   answer(413, null);
   screen.pick(pdf());
-  await expect
-    .element(alert)
-    .toHaveTextContent("Ce fichier dépasse 20 Mo. Compresse-le ou choisis-en un plus petit.");
+  await expect.element(alert).toHaveTextContent(i18n.t("errors.FileTooLarge", { max: "20" }));
 
   answer(422, { _tag: "InvalidFile", expected: ["application/pdf"] });
   screen.pick(pdf());
-  await expect
-    .element(alert)
-    .toHaveTextContent("Ce fichier n’est pas un PDF. Choisis un fichier PDF.");
+  await expect.element(alert).toHaveTextContent(i18n.t("errors.InvalidPdf"));
 
   answer(409, { _tag: "StorageQuotaExceeded", limit: 100 });
   screen.pick(pdf());
   await expect
     .element(alert)
-    .toHaveTextContent(
-      "Tu as atteint la limite de 100 fichiers. Supprime un PDF ou un fichier de Ressource pour en ajouter.",
-    );
+    .toHaveTextContent(i18n.t("errors.FileQuotaExceeded", { limit: "100" }));
 
   answer(409, { _tag: "PatternLimitReached", limit: 1000 });
   screen.pick(pdf());
-  await expect.element(alert).toHaveTextContent("Tu as atteint le nombre maximum de Modèles.");
+  await expect.element(alert).toHaveTextContent(i18n.t("errors.PatternLimitReached"));
 });

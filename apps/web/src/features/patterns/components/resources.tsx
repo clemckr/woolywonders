@@ -132,7 +132,7 @@ export const Resources = ({
       </p>
       {failure && (
         <div className={styles.alert} role="alert">
-          <Icon name="erreur" size={20} />
+          <Icon name="error" size={20} />
           {failure}
         </div>
       )}
@@ -201,7 +201,7 @@ export const Resources = ({
                     <Button
                       variant="quiet"
                       size="sm"
-                      icon="monter"
+                      icon="move-up"
                       aria-label={t("patterns.editor.moveUp", { line: name })}
                       disabled={index === 0 || busy}
                       onClick={() => move(index, -1)}
@@ -209,7 +209,7 @@ export const Resources = ({
                     <Button
                       variant="quiet"
                       size="sm"
-                      icon="descendre"
+                      icon="move-down"
                       aria-label={t("patterns.editor.moveDown", { line: name })}
                       disabled={index === resources.length - 1 || busy}
                       onClick={() => move(index, 1)}

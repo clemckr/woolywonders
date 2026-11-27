@@ -18,6 +18,7 @@ import {
 } from "#/core/auth/auth-ui.tsx";
 import { loginUrl } from "#/core/auth/return-path.ts";
 import { useAuth } from "#/core/auth/use-auth.ts";
+import i18n, { pageTitle } from "#/lib/i18n.ts";
 
 const SignupPage = () => {
   const { t } = useTranslation();
@@ -55,7 +56,7 @@ const SignupPage = () => {
     <>
       <AuthTopBar>
         <Link to="/login" className={styles.back} aria-label={t("auth.back")}>
-          <Icon name="chevron-gauche" />
+          <Icon name="chevron-left" />
         </Link>
       </AuthTopBar>
       <div className={styles.body}>
@@ -97,4 +98,7 @@ const SignupPage = () => {
   );
 };
 
-export const Route = createFileRoute("/_auth/signup")({ component: SignupPage });
+export const Route = createFileRoute("/_auth/signup")({
+  head: () => pageTitle(i18n.t("auth.signup.submit")),
+  component: SignupPage,
+});

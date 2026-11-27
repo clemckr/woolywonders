@@ -29,7 +29,7 @@ const Shell = ({
           <Dialog.Close
             className={stash.dialogClose}
             aria-label={t("directory.form.close")}
-            render={<Button variant="quiet" icon="fermer" />}
+            render={<Button variant="quiet" icon="close" />}
           />
           {children}
         </Dialog.Popup>

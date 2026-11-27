@@ -68,7 +68,7 @@ export const PatternsPage = () => {
       className={message.error ? styles.alert : styles.note}
       role={message.error ? "alert" : "status"}
     >
-      {message.error && <Icon name="erreur" size={20} />}
+      {message.error && <Icon name="error" size={20} />}
       {message.text}
     </div>
   );
@@ -176,7 +176,7 @@ export const PatternsPageError = () => {
       <EmptyState
         className={stash.none}
         title={t("patterns.loadError.title")}
-        mood="oups"
+        mood="oops"
         size={104}
         mascotLabel={t("directory.loadError.mascot")}
         action={

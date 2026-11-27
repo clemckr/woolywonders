@@ -11,6 +11,7 @@ import {
   PatternsPageSkeleton,
 } from "#/features/patterns/components/patterns-page.tsx";
 import { patternQueryOptions } from "#/features/patterns/hooks/use-pattern.ts";
+import i18n, { pageTitle } from "#/lib/i18n.ts";
 
 const decodeId = Schema.decodeUnknownOption(PatternId);
 
@@ -25,6 +26,12 @@ export const Route = createFileRoute("/_authenticated/patterns_/$patternId")({
       throw Predicate.isTagged(error, "PatternNotFound") ? notFound() : error;
     }
     return id.value;
+  },
+  head: ({ match: { context }, loaderData }) => {
+    const name =
+      loaderData &&
+      context.queryClient.getQueryData(patternQueryOptions(loaderData).queryKey)?.name.trim();
+    return pageTitle(name || i18n.t("patterns.untitled"));
   },
   pendingComponent: PatternsPageSkeleton,
   pendingMs: 300,

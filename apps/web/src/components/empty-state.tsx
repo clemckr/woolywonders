@@ -7,7 +7,7 @@ import { Mascot } from "#/components/mascot.tsx";
 import styles from "./empty-state.module.css";
 
 export interface EmptyStateProps {
-  /** What is empty, warmly: « Ta wishlist dort encore ». */
+  /** What is empty, warmly: “Your wishlist is still asleep”. */
   title: ReactNode;
   /** What the list is for. */
   children?: ReactNode;
@@ -23,7 +23,7 @@ export const EmptyState = ({
   title,
   children,
   action,
-  mood = "dodo",
+  mood = "sleep",
   size = 112,
   mascotLabel,
   className,

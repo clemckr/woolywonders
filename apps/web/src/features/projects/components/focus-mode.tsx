@@ -92,7 +92,7 @@ const NotFollowed = ({ project, item }: { project: ProjectJson; item: Item }) =>
       <main className={styles.focusEnd}>
         <EmptyState
           title={t("projects.focus.noSteps.pdfTitle")}
-          mood="reflexion"
+          mood="thinking"
           mascotLabel={t("projects.focus.noSteps.mascot")}
           action={
             <span className={styles.focusEndActions}>
@@ -224,7 +224,7 @@ const Followed = ({ project, item }: { project: ProjectJson; item: Item }) => {
           className={styles.focusBack}
           aria-label={t("projects.focus.back", project)}
         >
-          <Icon name="chevron-gauche" size={20} />
+          <Icon name="chevron-left" size={20} />
           <span>{project.name}</span>
         </Link>
         <h1 className={styles.focusTitle}>{item.patternName}</h1>
@@ -249,7 +249,7 @@ const Followed = ({ project, item }: { project: ProjectJson; item: Item }) => {
       <main className={styles.focusEnd}>
         <EmptyState
           title={t("projects.focus.noSteps.title")}
-          mood="reflexion"
+          mood="thinking"
           mascotLabel={t("projects.focus.noSteps.mascot")}
           action={
             <Button
@@ -274,7 +274,7 @@ const Followed = ({ project, item }: { project: ProjectJson; item: Item }) => {
       <main className={styles.focusEnd}>
         <EmptyState
           title={t("projects.focus.done.title", { name: item.patternName })}
-          mood="joie"
+          mood="joy"
           mascotLabel={t("projects.focus.done.mascot")}
           action={
             <span className={styles.focusEndActions}>
@@ -282,7 +282,7 @@ const Followed = ({ project, item }: { project: ProjectJson; item: Item }) => {
                 <Button
                   variant="accent"
                   size="lg"
-                  icon="lecture"
+                  icon="play"
                   render={
                     <Link
                       to="/projects/$projectId/focus/$projectPatternId"
@@ -368,7 +368,7 @@ const Followed = ({ project, item }: { project: ProjectJson; item: Item }) => {
               )}
               {worked && worked.errors.length > 0 ? (
                 <li className={styles.unsure}>
-                  <Icon name="alerte" size={16} />
+                  <Icon name="warning" size={16} />
                   {t("projects.focus.hasErrors")}
                 </li>
               ) : (
@@ -413,7 +413,7 @@ const Followed = ({ project, item }: { project: ProjectJson; item: Item }) => {
           <Button
             variant="night"
             size="lg"
-            icon="chevron-gauche"
+            icon="chevron-left"
             aria-label={t("projects.focus.previous")}
             disabled={here.index === 0 && here.repeat === 1}
             onClick={() => change(goBack(steps, progress))}
@@ -421,7 +421,7 @@ const Followed = ({ project, item }: { project: ProjectJson; item: Item }) => {
           <Button
             variant="accent"
             size="lg"
-            iconEnd={isLastRepeat && isLastStep ? "check" : "chevron-droite"}
+            iconEnd={isLastRepeat && isLastStep ? "check" : "chevron-right"}
             className={styles.next}
             onClick={() => change(advance(steps, progress))}
           >
@@ -447,7 +447,7 @@ const Followed = ({ project, item }: { project: ProjectJson; item: Item }) => {
           />
           <Button
             variant="night"
-            icon="remise-a-zero"
+            icon="reset"
             aria-label={t("projects.focus.tallyReset")}
             disabled={progress.tally === 0}
             onClick={() => change({ ...progress, tally: 0 })}

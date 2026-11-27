@@ -369,7 +369,7 @@ const YarnForm = ({ item, initial, onClose }: YarnFormProps) => {
         errors.includes("colorwaysIncomplete") ||
         failure) && (
         <div className={styles.alert} role="alert">
-          <Icon name="erreur" size={20} />
+          <Icon name="error" size={20} />
           {failure ??
             (errors.includes("colorwaysRequired")
               ? t("directory.editor.colorwayRequired")
@@ -501,7 +501,7 @@ const ColorwayRow = ({
           <Button
             variant="quiet"
             size="sm"
-            iconEnd={open ? "moins" : "plus"}
+            iconEnd={open ? "minus" : "plus"}
             aria-expanded={open}
             onClick={onToggle}
           >
@@ -516,7 +516,7 @@ const ColorwayRow = ({
           <Button
             variant="quiet"
             size="sm"
-            icon="fermer"
+            icon="close"
             aria-label={t("directory.editor.removeColorway", { name: label })}
             onClick={onRemove}
           />
@@ -673,7 +673,7 @@ interface PhotoSlotProps {
   badge?: string;
   removeLabel: string;
   onRemove: () => void;
-  /** Offers « Remplacer » when given. */
+  /** Offers “Replace” when given. */
   onReplace?: (files: ReadonlyArray<File>) => void;
 }
 
@@ -695,7 +695,7 @@ const PhotoSlot = ({ photo, alt, badge, removeLabel, onRemove, onReplace }: Phot
         <Button
           variant="quiet"
           size="sm"
-          icon="fermer"
+          icon="close"
           aria-label={removeLabel}
           onClick={onRemove}
         />
