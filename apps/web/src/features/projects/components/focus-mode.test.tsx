@@ -99,27 +99,51 @@ const renderFocus = async (
 
 test("follows the Pattern one Step, then one Repeat, at a time", async () => {
   const screen = await renderFocus();
-  await expect.element(screen.getByText("Étape 1 sur 3")).toBeVisible();
+  await expect
+    .element(screen.getByText(i18n.t("projects.focus.step", { step: 1, steps: 3 })))
+    .toBeVisible();
   await expect.element(screen.getByText("Corps")).toBeVisible();
-  await expect.element(screen.getByText("6 m.", { exact: true })).toBeVisible();
-  await expect.element(screen.getByRole("button", { name: "Précédent" })).toBeDisabled();
+  await expect
+    .element(screen.getByText(i18n.t("patterns.editor.count", { count: 6 }), { exact: true }))
+    .toBeVisible();
+  await expect
+    .element(screen.getByRole("button", { name: i18n.t("projects.focus.previous") }))
+    .toBeDisabled();
 
-  await screen.getByRole("button", { name: "Étape suivante" }).click();
-  await expect.element(screen.getByText("Étape 2 sur 3")).toBeVisible();
-  await expect.element(screen.getByRole("status")).toHaveTextContent("Répétition1sur 2");
+  await screen.getByRole("button", { name: i18n.t("projects.focus.nextStep") }).click();
+  await expect
+    .element(screen.getByText(i18n.t("projects.focus.step", { step: 2, steps: 3 })))
+    .toBeVisible();
+  await expect
+    .element(screen.getByRole("status"))
+    .toHaveTextContent(
+      `${i18n.t("projects.focus.repeat")}1${i18n.t("projects.focus.repeatOf", { repeats: 2 })}`,
+    );
   // The Stitch count and the label are those of the Repeat being worked.
-  await expect.element(screen.getByText("12 m.", { exact: true })).toBeVisible();
-  await expect.element(screen.getByText("Tour 2", { exact: true })).toBeVisible();
+  await expect
+    .element(screen.getByText(i18n.t("patterns.editor.count", { count: 12 }), { exact: true }))
+    .toBeVisible();
+  await expect
+    .element(screen.getByText(i18n.t("patterns.labels.round", { from: "2" }), { exact: true }))
+    .toBeVisible();
 
-  await screen.getByRole("button", { name: "Répétition suivante" }).click();
-  await expect.element(screen.getByText("24 m.", { exact: true })).toBeVisible();
-  await expect.element(screen.getByText("Tour 3", { exact: true })).toBeVisible();
+  await screen.getByRole("button", { name: i18n.t("projects.focus.nextRepeat") }).click();
+  await expect
+    .element(screen.getByText(i18n.t("patterns.editor.count", { count: 24 }), { exact: true }))
+    .toBeVisible();
+  await expect
+    .element(screen.getByText(i18n.t("patterns.labels.round", { from: "3" }), { exact: true }))
+    .toBeVisible();
 
   // The keyboard moves too, and counts the free tally.
   await userEvent.keyboard("{ArrowLeft}");
-  await expect.element(screen.getByText("12 m.", { exact: true })).toBeVisible();
+  await expect
+    .element(screen.getByText(i18n.t("patterns.editor.count", { count: 12 }), { exact: true }))
+    .toBeVisible();
   await userEvent.keyboard("++-");
-  await expect.element(screen.getByRole("textbox", { name: "Compteur libre" })).toHaveValue("1");
+  await expect
+    .element(screen.getByRole("textbox", { name: i18n.t("projects.focus.tally") }))
+    .toHaveValue("1");
 
   // A save that fails keeps the Progress on the device, and says so quietly.
   await expect.element(screen.getByText(/gardée sur cet appareil/)).toBeVisible();
@@ -130,37 +154,41 @@ test("a Step with errors is still followed, and the last one finishes the Patter
   await expect.element(screen.getByText("weave in the ends")).toBeVisible();
   await expect.element(screen.getByText(/Cette étape a des erreurs/)).toBeVisible();
 
-  await screen.getByRole("button", { name: "Terminer le modèle" }).click();
-  await expect.element(screen.getByText("Bonnet est terminé")).toBeVisible();
+  await screen.getByRole("button", { name: i18n.t("projects.focus.finish") }).click();
   await expect
-    .element(screen.getByRole("button", { name: "Retour au projet", exact: true }))
+    .element(screen.getByText(i18n.t("projects.focus.done.title", { name: "Bonnet" })))
+    .toBeVisible();
+  await expect
+    .element(screen.getByRole("button", { name: i18n.t("projects.focus.done.back"), exact: true }))
     .toHaveAttribute("href", `/projects/${projectId}`);
 
-  await screen.getByRole("button", { name: "Rouvrir" }).click();
-  await expect.element(screen.getByText("Étape 3 sur 3")).toBeVisible();
+  await screen.getByRole("button", { name: i18n.t("projects.detail.reopen") }).click();
+  await expect
+    .element(screen.getByText(i18n.t("projects.focus.step", { step: 3, steps: 3 })))
+    .toBeVisible();
 });
 
 test("a Pattern without any Step says so instead of counting", async () => {
   const screen = await renderFocus(FRESH, []);
-  await expect.element(screen.getByText("Ce modèle n’a pas encore d’étape")).toBeVisible();
-  await expect.element(screen.getByRole("button", { name: "Ouvrir le modèle" })).toBeVisible();
+  await expect.element(screen.getByText(i18n.t("projects.focus.noSteps.title"))).toBeVisible();
+  await expect
+    .element(screen.getByRole("button", { name: i18n.t("projects.focus.noSteps.action") }))
+    .toBeVisible();
 });
 
 test("a PDF Pattern reached by its address is not followed: its PDF is offered instead", async () => {
   const screen = await renderFocus(FRESH, [], "pdf");
-  await expect
-    .element(screen.getByText("Un modèle PDF ne se suit pas en mode focus"))
-    .toBeVisible();
+  await expect.element(screen.getByText(i18n.t("projects.focus.noSteps.pdfTitle"))).toBeVisible();
   const open = screen.getByRole("button", {
-    name: "Ouvrir le PDF de Bonnet dans un nouvel onglet",
+    name: i18n.t("patterns.pdf.openNamed", { name: "Bonnet" }),
   });
   await expect.element(open).toHaveAttribute("href", `/api/patterns/${pattern.id}/file`);
   await expect.element(open).toHaveAttribute("target", "_blank");
   await expect
-    .element(screen.getByRole("button", { name: "Retour au projet", exact: true }))
+    .element(screen.getByRole("button", { name: i18n.t("projects.focus.done.back"), exact: true }))
     .toHaveAttribute("href", `/projects/${projectId}`);
   await expect
-    .element(screen.getByRole("button", { name: "Étape suivante" }))
+    .element(screen.getByRole("button", { name: i18n.t("projects.focus.nextStep") }))
     .not.toBeInTheDocument();
   // Nothing was kept to send as Progress.
   expect(pending()).toHaveLength(0);
@@ -168,13 +196,19 @@ test("a PDF Pattern reached by its address is not followed: its PDF is offered i
 
 test("shows a later change from another device once nothing waits here", async () => {
   const screen = await renderFocus();
-  await expect.element(screen.getByText("Étape 1 sur 3")).toBeVisible();
+  await expect
+    .element(screen.getByText(i18n.t("projects.focus.step", { step: 1, steps: 3 })))
+    .toBeVisible();
 
   // The refetch after a sync on reconnect brings the Progress another device saved later.
   const later = { ...FRESH, stepId: Option.some(StepId.make(uuid(4))), tally: 42 };
   screen.queryClient.setQueryData(projectQueryOptions(projectId).queryKey, (project) =>
     withProgress(project, { projectPatternId, progress: later }),
   );
-  await expect.element(screen.getByText("Étape 3 sur 3")).toBeVisible();
-  await expect.element(screen.getByRole("textbox", { name: "Compteur libre" })).toHaveValue("42");
+  await expect
+    .element(screen.getByText(i18n.t("projects.focus.step", { step: 3, steps: 3 })))
+    .toBeVisible();
+  await expect
+    .element(screen.getByRole("textbox", { name: i18n.t("projects.focus.tally") }))
+    .toHaveValue("42");
 });

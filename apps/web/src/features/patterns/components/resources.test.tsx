@@ -83,8 +83,12 @@ const renderResources = async (resources = pattern.resources) => {
 test("lists the Resources in order, each opening in a new tab", async () => {
   const screen = await renderResources();
   const rows = screen.getByRole("listitem");
-  await expect.element(rows.nth(0).getByText("Lien", { exact: true })).toBeVisible();
-  await expect.element(rows.nth(1).getByText("PDF", { exact: true })).toBeVisible();
+  await expect
+    .element(rows.nth(0).getByText(i18n.t("patterns.resources.kinds.link"), { exact: true }))
+    .toBeVisible();
+  await expect
+    .element(rows.nth(1).getByText(i18n.t("patterns.resources.kinds.pdf"), { exact: true }))
+    .toBeVisible();
 
   const link = screen.getByRole("link", { name: "www.youtube.com" });
   await expect.element(link).toHaveAttribute("href", "https://www.youtube.com/watch?v=abc");
@@ -98,8 +102,8 @@ test("lists the Resources in order, each opening in a new tab", async () => {
 
 test("adds a link, refusing anything but an http or https address", async () => {
   const screen = await renderResources();
-  const url = screen.getByLabelText("Adresse du lien");
-  const add = screen.getByRole("button", { name: "Ajouter le lien" });
+  const url = screen.getByLabelText(i18n.t("patterns.resources.url"));
+  const add = screen.getByRole("button", { name: i18n.t("patterns.resources.addLink") });
 
   await url.fill("javascript:alert(1)");
   await add.click();
@@ -112,7 +116,7 @@ test("adds a link, refusing anything but an http or https address", async () => 
   const added = { id: uuid(3), kind: "link", title: "Tuto", url: "https://example.com/tuto" };
   answer(201, added);
   await url.fill(" https://example.com/tuto ");
-  await screen.getByLabelText("Titre (facultatif)").fill("Tuto");
+  await screen.getByLabelText(i18n.t("patterns.resources.linkTitle")).fill("Tuto");
   await add.click();
   await expect
     .element(screen.getByRole("link", { name: "Tuto" }))
@@ -134,35 +138,25 @@ test("adds a file, and says what is wrong and the way out when it is refused", a
 
   // Over the limit: refused before it is sent.
   screen.pick(new File([new Uint8Array(MAX_FILE_SIZE_BYTES + 1)], "gros.pdf"));
-  await expect
-    .element(alert)
-    .toHaveTextContent("Ce fichier dépasse 20 Mo. Compresse-le ou choisis-en un plus petit.");
+  await expect.element(alert).toHaveTextContent(i18n.t("errors.FileTooLarge", { max: "20" }));
   expect(sent).toHaveLength(0);
 
   const photo = new File([new Uint8Array(4)], "photo.png", { type: "image/png" });
   answer(422, { _tag: "InvalidFile", expected: ["application/pdf", "image/jpeg"] });
   screen.pick(photo);
-  await expect
-    .element(alert)
-    .toHaveTextContent(
-      "Ce fichier n’est ni un PDF ni une image. Choisis un PDF ou une image JPEG, PNG ou WebP.",
-    );
+  await expect.element(alert).toHaveTextContent(i18n.t("errors.InvalidFile"));
 
   answer(409, { _tag: "StorageQuotaExceeded", limit: 100 });
   screen.pick(photo);
   await expect
     .element(alert)
-    .toHaveTextContent(
-      "Tu as atteint la limite de 100 fichiers. Supprime un PDF ou un fichier de ressource pour en ajouter.",
-    );
+    .toHaveTextContent(i18n.t("errors.FileQuotaExceeded", { limit: "100" }));
 
   answer(409, { _tag: "ResourceLimitReached", limit: 50 });
   screen.pick(photo);
   await expect
     .element(alert)
-    .toHaveTextContent(
-      "Ce modèle a atteint la limite de 50 ressources. Supprimes-en une pour en ajouter.",
-    );
+    .toHaveTextContent(i18n.t("errors.ResourceLimitReached", { limit: "50" }));
 
   // The server names it after the file: no title is sent.
   sent.length = 0;
@@ -179,8 +173,12 @@ test("adds a file, and says what is wrong and the way out when it is refused", a
 
 test("renames a Resource", async () => {
   const screen = await renderResources();
-  await screen.getByRole("button", { name: "Renommer Diagramme" }).click();
-  const title = screen.getByRole("textbox", { name: "Titre de Diagramme" });
+  await screen
+    .getByRole("button", { name: i18n.t("patterns.resources.renameNamed", { name: "Diagramme" }) })
+    .click();
+  const title = screen.getByRole("textbox", {
+    name: i18n.t("patterns.resources.titleOf", { name: "Diagramme" }),
+  });
   await expect.element(title).toHaveFocus();
   answer(200, { id: chart, kind: "file", title: "Grille", contentType: "application/pdf" });
   await title.fill("Grille");
@@ -198,14 +196,20 @@ test("renames a Resource", async () => {
 test("moves a Resource with buttons", async () => {
   const screen = await renderResources();
   await expect
-    .element(screen.getByRole("button", { name: "Monter www.youtube.com" }))
+    .element(
+      screen.getByRole("button", {
+        name: i18n.t("patterns.editor.moveUp", { line: "www.youtube.com" }),
+      }),
+    )
     .toBeDisabled();
   const [first, second] = pattern.resources;
   answer(200, [
     { id: chart, kind: "file", title: "Diagramme", contentType: "application/pdf" },
     { id: video, kind: "link", title: null, url: "https://www.youtube.com/watch?v=abc" },
   ]);
-  await screen.getByRole("button", { name: "Descendre www.youtube.com" }).click();
+  await screen
+    .getByRole("button", { name: i18n.t("patterns.editor.moveDown", { line: "www.youtube.com" }) })
+    .click();
   const rows = screen.getByRole("listitem");
   await expect.element(rows.nth(0).getByRole("link", { name: "Diagramme" })).toBeVisible();
   await expect.element(rows.nth(1).getByRole("link", { name: "www.youtube.com" })).toBeVisible();
@@ -220,11 +224,15 @@ test("moves a Resource with buttons", async () => {
 
 test("deletes a Resource on a second click", async () => {
   const screen = await renderResources();
-  await screen.getByRole("button", { name: "Supprimer Diagramme" }).click();
+  await screen
+    .getByRole("button", { name: i18n.t("patterns.deleteNamed", { name: "Diagramme" }) })
+    .click();
   await expect.element(screen.getByText(/Cette ressource sera supprimée/)).toBeVisible();
   expect(sent).toHaveLength(0);
   answer(204);
-  await screen.getByRole("button", { name: "Confirmer la suppression de Diagramme" }).click();
+  await screen
+    .getByRole("button", { name: i18n.t("patterns.deleteConfirmNamed", { name: "Diagramme" }) })
+    .click();
   await expect.element(screen.getByRole("link", { name: "Diagramme" })).not.toBeInTheDocument();
   await expect.element(screen.getByRole("link", { name: "www.youtube.com" })).toBeVisible();
   expect(sent).toEqual([

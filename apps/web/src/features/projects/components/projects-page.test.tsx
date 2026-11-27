@@ -34,9 +34,9 @@ const renderPage = async (projects: Array<ProjectSummary>) => {
 
 test("an empty list says what a Project is for and invites making one", async () => {
   const screen = await renderPage([]);
-  await expect.element(screen.getByText("Aucun projet")).toBeVisible();
+  await expect.element(screen.getByText(i18n.t("projects.empty.title"))).toBeVisible();
   await expect.element(screen.getByText(/garde ta place/)).toBeVisible();
-  await expect.element(screen.getByRole("button", { name: "Nouveau projet" })).toBeVisible();
+  await expect.element(screen.getByRole("button", { name: i18n.t("projects.new") })).toBeVisible();
 });
 
 test("each Project shows how many of its Patterns are done and links to itself", async () => {
@@ -45,14 +45,22 @@ test("each Project shows how many of its Patterns are done and links to itself",
   const screen = await renderPage([
     { id, name: "Layette", createdAt: updatedAt, updatedAt, patternCount: 3, doneCount: 1 },
   ]);
-  await expect.element(screen.getByText("1 projet", { exact: true })).toBeVisible();
+  await expect
+    .element(screen.getByText(i18n.t("projects.count", { count: 1 }), { exact: true }))
+    .toBeVisible();
   await expect
     .element(screen.getByRole("link", { name: "Layette" }))
     .toHaveAttribute("href", `/projects/${id}`);
   await expect.element(screen.getByText(/1 modèle terminé sur 3/)).toBeVisible();
   // Deleting takes a second click.
-  await screen.getByRole("button", { name: "Supprimer Layette" }).click();
+  await screen
+    .getByRole("button", { name: i18n.t("patterns.deleteNamed", { name: "Layette" }) })
+    .click();
   await expect
-    .element(screen.getByRole("button", { name: "Confirmer la suppression de Layette" }))
+    .element(
+      screen.getByRole("button", {
+        name: i18n.t("patterns.deleteConfirmNamed", { name: "Layette" }),
+      }),
+    )
     .toBeVisible();
 });

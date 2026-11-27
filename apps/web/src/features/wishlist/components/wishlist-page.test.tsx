@@ -18,7 +18,13 @@ test("an empty wishlist invites adding a first wish, opening the colorway picker
       <WishlistPage search={{}} />
     </QueryClientProvider>,
   );
-  await expect.element(screen.getByText("Aucun souhait")).toBeVisible();
-  await screen.getByRole("button", { name: "Ajouter un souhait" }).click();
-  await expect.element(screen.getByText("Étape 1 sur 2 · Choisis le coloris")).toBeVisible();
+  await expect.element(screen.getByText(i18n.t("wishlist.empty.title"))).toBeVisible();
+  await screen.getByRole("button", { name: i18n.t("wishlist.add.title") }).click();
+  await expect
+    .element(
+      screen.getByText(
+        i18n.t("stash.add.step", { step: 1, label: i18n.t("stash.add.chooseColorway") }),
+      ),
+    )
+    .toBeVisible();
 });

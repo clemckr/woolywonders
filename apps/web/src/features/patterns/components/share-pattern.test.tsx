@@ -92,30 +92,40 @@ test("the owner creates the link, copies it, revokes it, and shares again with a
   };
   const copy = vi.spyOn(navigator.clipboard, "writeText").mockResolvedValue();
   const screen = await renderAt(`/patterns/${id}`);
-  await expect.element(screen.getByText("Partagé", { exact: true })).not.toBeInTheDocument();
+  await expect
+    .element(screen.getByText(i18n.t("patterns.share.shared"), { exact: true }))
+    .not.toBeInTheDocument();
 
-  await screen.getByRole("button", { name: "Partager" }).click();
-  const dialog = screen.getByRole("dialog", { name: "Partager Bonnet" });
-  await dialog.getByRole("button", { name: "Créer le lien" }).click();
-  const link = dialog.getByLabelText("Lien vers ce modèle partagé");
+  await screen.getByRole("button", { name: i18n.t("patterns.share.action") }).click();
+  const dialog = screen.getByRole("dialog", {
+    name: i18n.t("patterns.share.title", { name: "Bonnet" }),
+  });
+  await dialog.getByRole("button", { name: i18n.t("patterns.share.create") }).click();
+  const link = dialog.getByLabelText(i18n.t("patterns.share.link"));
   await expect.element(link).toHaveValue(`${location.origin}/shared/${first}`);
   await expect.element(link).toHaveAttribute("readonly");
-  await expect.element(screen.getByText("Partagé", { exact: true })).toBeVisible();
+  await expect
+    .element(screen.getByText(i18n.t("patterns.share.shared"), { exact: true }))
+    .toBeVisible();
 
-  await dialog.getByRole("button", { name: "Copier le lien" }).click();
-  await expect.element(dialog.getByRole("button", { name: "Lien copié" })).toBeVisible();
+  await dialog.getByRole("button", { name: i18n.t("patterns.share.copy") }).click();
+  await expect
+    .element(dialog.getByRole("button", { name: i18n.t("patterns.share.copied") }))
+    .toBeVisible();
   expect(copy).toHaveBeenCalledWith(`${location.origin}/shared/${first}`);
 
   // Revoking takes a second click.
-  await dialog.getByRole("button", { name: "Révoquer le lien", exact: true }).click();
+  await dialog.getByRole("button", { name: i18n.t("patterns.share.revoke"), exact: true }).click();
   expect(sent).not.toContain(`DELETE /api/patterns/${id}/share`);
-  await dialog.getByRole("button", { name: "Confirmer la révocation du lien" }).click();
+  await dialog.getByRole("button", { name: i18n.t("patterns.share.revokeConfirm") }).click();
   await expect.element(link).not.toBeInTheDocument();
-  await expect.element(screen.getByText("Partagé", { exact: true })).not.toBeInTheDocument();
+  await expect
+    .element(screen.getByText(i18n.t("patterns.share.shared"), { exact: true }))
+    .not.toBeInTheDocument();
   expect(sent).toContain(`DELETE /api/patterns/${id}/share`);
 
   token = second;
-  await dialog.getByRole("button", { name: "Créer le lien" }).click();
+  await dialog.getByRole("button", { name: i18n.t("patterns.share.create") }).click();
   await expect.element(link).toHaveValue(`${location.origin}/shared/${second}`);
 });
 
@@ -125,7 +135,7 @@ test("a share link makes its opener a viewer and lands on the Shared Pattern, in
       ? Response.json(bonnet(null, false))
       : Response.json({ notes: null });
   const screen = await renderAt(`/shared/${first}`);
-  await expect.element(screen.getByText("Partagé avec toi")).toBeVisible();
+  await expect.element(screen.getByText(i18n.t("patterns.shared.withYou"))).toBeVisible();
   await expect.element(screen.getByRole("heading", { name: "Bonnet" })).toBeVisible();
   expect(screen.router.state.location.pathname).toBe(`/patterns/${id}`);
   // The Pattern came with the link: it is not asked for again.
@@ -138,14 +148,16 @@ test("a share link makes its opener a viewer and lands on the Shared Pattern, in
 test("a link that was revoked, or is not one, says it no longer works", async () => {
   respond = () => Response.json({ _tag: "ShareLinkNotFound" }, { status: 404 });
   const screen = await renderAt(`/shared/${first}`);
-  await expect.element(screen.getByText("Ce lien ne fonctionne plus")).toBeVisible();
+  await expect.element(screen.getByText(i18n.t("patterns.shareLink.notFound.title"))).toBeVisible();
   await expect
-    .element(screen.getByRole("button", { name: "Retour aux modèles" }))
+    .element(screen.getByRole("button", { name: i18n.t("patterns.notFound.back") }))
     .toHaveAttribute("href", "/patterns");
   expect(sent).toEqual([`POST /api/patterns/shared/${first}`]);
   await screen.unmount();
 
   const malformed = await renderAt("/shared/abc");
-  await expect.element(malformed.getByText("Ce lien ne fonctionne plus")).toBeVisible();
+  await expect
+    .element(malformed.getByText(i18n.t("patterns.shareLink.notFound.title")))
+    .toBeVisible();
   expect(sent).toEqual([]);
 });

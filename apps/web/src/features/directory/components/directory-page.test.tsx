@@ -18,6 +18,8 @@ test("a failed search shows an error with a retry", async () => {
     </QueryClientProvider>,
   );
   const alert = screen.getByRole("alert");
-  await expect.element(alert.getByText("Le répertoire n’a pas pu se charger")).toBeVisible();
-  await expect.element(alert.getByRole("button", { name: "Réessayer" })).toBeVisible();
+  await expect.element(alert.getByText(i18n.t("directory.loadError.title"))).toBeVisible();
+  await expect
+    .element(alert.getByRole("button", { name: i18n.t("directory.loadError.retry") }))
+    .toBeVisible();
 });

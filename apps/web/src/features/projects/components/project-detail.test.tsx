@@ -72,37 +72,71 @@ test("a PDF Pattern in a Project opens its PDF: it is marked done, never followe
     </QueryClientProvider>,
   );
 
-  const open = screen.getByRole("button", { name: "Ouvrir le PDF de Châle dans un nouvel onglet" });
+  const open = screen.getByRole("button", {
+    name: i18n.t("patterns.pdf.openNamed", { name: "Châle" }),
+  });
   await expect
     .element(open)
     .toHaveAttribute("href", `/api/patterns/${project.patterns[0]?.patternId}/file`);
   await expect.element(open).toHaveAttribute("target", "_blank");
+  await expect.element(screen.getByText(i18n.t("patterns.pdf.hint"))).toBeVisible();
   await expect
-    .element(screen.getByText("Un modèle PDF se lit, mais ne se suit pas en mode focus."))
-    .toBeVisible();
-  await expect
-    .element(screen.getByRole("button", { name: "Suivre Châle" }))
+    .element(
+      screen.getByRole("button", {
+        name: i18n.t("projects.detail.followNamed", { name: "Châle" }),
+      }),
+    )
     .not.toBeInTheDocument();
 
   // The Written Pattern beside it is the one to pick up next.
   await expect
-    .element(screen.getByRole("button", { name: "Suivre Bonnet" }))
+    .element(
+      screen.getByRole("button", {
+        name: i18n.t("projects.detail.followNamed", { name: "Bonnet" }),
+      }),
+    )
     .toHaveAttribute("data-variant", "primary");
   await expect
-    .element(screen.getByRole("button", { name: "Marquer Bonnet terminé" }))
+    .element(
+      screen.getByRole("button", {
+        name: i18n.t("projects.detail.markDoneNamed", { name: "Bonnet" }),
+      }),
+    )
     .toBeVisible();
 
   // Marking it done saves a Progress with nothing but done, and it still is not followed.
-  await screen.getByRole("button", { name: "Marquer Châle terminé" }).click();
-  await expect.element(screen.getByRole("button", { name: "Rouvrir Châle" })).toBeVisible();
-  await expect.element(screen.getByText("Terminé", { exact: true })).toBeVisible();
+  await screen
+    .getByRole("button", { name: i18n.t("projects.detail.markDoneNamed", { name: "Châle" }) })
+    .click();
+  await expect
+    .element(
+      screen.getByRole("button", {
+        name: i18n.t("projects.detail.reopenNamed", { name: "Châle" }),
+      }),
+    )
+    .toBeVisible();
+  await expect
+    .element(screen.getByText(i18n.t("projects.detail.done"), { exact: true }))
+    .toBeVisible();
   await expect.poll(() => sent).toEqual([{ stepId: null, repeat: 1, tally: 0, done: true }]);
   await expect.poll(pending).toHaveLength(0);
   await expect
-    .element(screen.getByRole("button", { name: "Suivre Châle" }))
+    .element(
+      screen.getByRole("button", {
+        name: i18n.t("projects.detail.followNamed", { name: "Châle" }),
+      }),
+    )
     .not.toBeInTheDocument();
 
-  await screen.getByRole("button", { name: "Rouvrir Châle" }).click();
-  await expect.element(screen.getByRole("button", { name: "Marquer Châle terminé" })).toBeVisible();
+  await screen
+    .getByRole("button", { name: i18n.t("projects.detail.reopenNamed", { name: "Châle" }) })
+    .click();
+  await expect
+    .element(
+      screen.getByRole("button", {
+        name: i18n.t("projects.detail.markDoneNamed", { name: "Châle" }),
+      }),
+    )
+    .toBeVisible();
   await expect.poll(() => sent.at(-1)).toEqual({ stepId: null, repeat: 1, tally: 0, done: false });
 });

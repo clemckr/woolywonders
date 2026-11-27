@@ -42,17 +42,19 @@ const renderAt = async (path: string) => {
 test("desktop: sidebar marks the section and the current view", async () => {
   await page.viewport(1440, 900);
   const screen = await renderAt("/stash");
-  const views = screen.getByRole("navigation", { name: "Vues de mes laines" });
+  const views = screen.getByRole("navigation", { name: i18n.t("nav.yarnViews") });
   await expect
-    .element(views.getByRole("link", { name: "Stock" }))
+    .element(views.getByRole("link", { name: i18n.t("stash.title") }))
     .toHaveAttribute("aria-current", "page");
   await expect
-    .element(views.getByRole("link", { name: "Répertoire" }))
+    .element(views.getByRole("link", { name: i18n.t("directory.title") }))
     .not.toHaveAttribute("aria-current");
   // Section link points at /directory but stays current on /stash.
   await expect
     .element(
-      screen.getByRole("navigation", { name: "Sections" }).getByRole("link", { name: "Laines" }),
+      screen
+        .getByRole("navigation", { name: i18n.t("nav.sections") })
+        .getByRole("link", { name: i18n.t("nav.yarn") }),
     )
     .toHaveAttribute("aria-current", "page");
   expect(screen.container.querySelector('[role="tablist"]')).not.toBeVisible();
@@ -62,28 +64,30 @@ test("mobile: views become tabs that navigate", async () => {
   await page.viewport(390, 844);
   const screen = await renderAt("/directory");
   await expect
-    .element(screen.getByRole("tab", { name: "Répertoire" }))
+    .element(screen.getByRole("tab", { name: i18n.t("directory.title") }))
     .toHaveAttribute("aria-selected", "true");
-  await screen.getByRole("tab", { name: "Wishlist" }).click();
+  await screen.getByRole("tab", { name: i18n.t("wishlist.title") }).click();
   await expect
-    .element(screen.getByRole("tab", { name: "Wishlist" }))
+    .element(screen.getByRole("tab", { name: i18n.t("wishlist.title") }))
     .toHaveAttribute("aria-selected", "true");
 });
 
 test("Patterns is a section of its own", async () => {
   await page.viewport(1440, 900);
   const screen = await renderAt("/patterns");
-  const sections = screen.getByRole("navigation", { name: "Sections" });
+  const sections = screen.getByRole("navigation", { name: i18n.t("nav.sections") });
   await expect
-    .element(sections.getByRole("link", { name: "Modèles" }).first())
+    .element(sections.getByRole("link", { name: i18n.t("nav.patterns") }).first())
     .toHaveAttribute("aria-current", "page");
   await expect
-    .element(sections.getByRole("link", { name: "Laines" }))
+    .element(sections.getByRole("link", { name: i18n.t("nav.yarn") }))
     .not.toHaveAttribute("aria-current");
   await expect
-    .element(screen.getByRole("navigation", { name: "Vues de mes modèles" }))
+    .element(screen.getByRole("navigation", { name: i18n.t("nav.patternsViews") }))
     .not.toBeInTheDocument();
-  await expect.element(screen.getByRole("heading", { name: "Mes modèles" })).toBeVisible();
+  await expect
+    .element(screen.getByRole("heading", { name: i18n.t("nav.patternsTitle") }))
+    .toBeVisible();
 });
 
 test("Projects is a section of its own", async () => {
@@ -92,19 +96,21 @@ test("Projects is a section of its own", async () => {
   await expect
     .element(
       screen
-        .getByRole("navigation", { name: "Sections" })
-        .getByRole("link", { name: "Projets" })
+        .getByRole("navigation", { name: i18n.t("nav.sections") })
+        .getByRole("link", { name: i18n.t("nav.projects") })
         .first(),
     )
     .toHaveAttribute("aria-current", "page");
-  await expect.element(screen.getByRole("heading", { name: "Mes projets" })).toBeVisible();
+  await expect
+    .element(screen.getByRole("heading", { name: i18n.t("nav.projectsTitle") }))
+    .toBeVisible();
 });
 
 test("desktop: the account menu offers language, theme and sign out", async () => {
   await page.viewport(1440, 900);
   const screen = await renderAt("/stash");
-  await screen.getByRole("button", { name: "Menu du compte" }).click();
+  await screen.getByRole("button", { name: i18n.t("nav.accountMenu") }).click();
   await expect.element(screen.getByRole("radio", { name: "English" })).toBeVisible();
-  await expect.element(screen.getByRole("radio", { name: "Soir" })).toBeVisible();
-  await expect.element(screen.getByRole("button", { name: "Se déconnecter" })).toBeVisible();
+  await expect.element(screen.getByRole("radio", { name: i18n.t("nav.themeDark") })).toBeVisible();
+  await expect.element(screen.getByRole("button", { name: i18n.t("nav.signOut") })).toBeVisible();
 });
