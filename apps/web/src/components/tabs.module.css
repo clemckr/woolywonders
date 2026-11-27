@@ -1,3 +1,8 @@
+/* In a flex or grid parent, let the list shrink and scroll instead of pushing past the page. */
+.root {
+  min-width: 0;
+}
+
 .list {
   display: flex;
   gap: var(--space-1);
