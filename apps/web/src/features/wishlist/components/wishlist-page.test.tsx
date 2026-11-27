@@ -18,7 +18,7 @@ test("an empty wishlist invites adding a first wish, opening the colorway picker
       <WishlistPage search={{}} />
     </QueryClientProvider>,
   );
-  await expect.element(screen.getByText("Aucun Souhait")).toBeVisible();
+  await expect.element(screen.getByText("Aucun souhait")).toBeVisible();
   await screen.getByRole("button", { name: "Ajouter un souhait" }).click();
-  await expect.element(screen.getByText("Étape 1 sur 2 · Choisis le Coloris")).toBeVisible();
+  await expect.element(screen.getByText("Étape 1 sur 2 · Choisis le coloris")).toBeVisible();
 });

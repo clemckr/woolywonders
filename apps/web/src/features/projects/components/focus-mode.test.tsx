@@ -128,12 +128,12 @@ test("follows the Pattern one Step, then one Repeat, at a time", async () => {
 test("a Step with errors is still followed, and the last one finishes the Pattern", async () => {
   const screen = await renderFocus({ ...FRESH, stepId: Option.some(StepId.make(uuid(4))) });
   await expect.element(screen.getByText("weave in the ends")).toBeVisible();
-  await expect.element(screen.getByText(/Cette Étape a des erreurs/)).toBeVisible();
+  await expect.element(screen.getByText(/Cette étape a des erreurs/)).toBeVisible();
 
-  await screen.getByRole("button", { name: "Terminer le Modèle" }).click();
+  await screen.getByRole("button", { name: "Terminer le modèle" }).click();
   await expect.element(screen.getByText("Bonnet est terminé")).toBeVisible();
   await expect
-    .element(screen.getByRole("button", { name: "Retour au Projet", exact: true }))
+    .element(screen.getByRole("button", { name: "Retour au projet", exact: true }))
     .toHaveAttribute("href", `/projects/${projectId}`);
 
   await screen.getByRole("button", { name: "Rouvrir" }).click();
@@ -142,14 +142,14 @@ test("a Step with errors is still followed, and the last one finishes the Patter
 
 test("a Pattern without any Step says so instead of counting", async () => {
   const screen = await renderFocus(FRESH, []);
-  await expect.element(screen.getByText("Ce Modèle n’a pas encore d’Étape")).toBeVisible();
-  await expect.element(screen.getByRole("button", { name: "Ouvrir le Modèle" })).toBeVisible();
+  await expect.element(screen.getByText("Ce modèle n’a pas encore d’étape")).toBeVisible();
+  await expect.element(screen.getByRole("button", { name: "Ouvrir le modèle" })).toBeVisible();
 });
 
 test("a PDF Pattern reached by its address is not followed: its PDF is offered instead", async () => {
   const screen = await renderFocus(FRESH, [], "pdf");
   await expect
-    .element(screen.getByText("Un Modèle PDF ne se suit pas en Mode Focus"))
+    .element(screen.getByText("Un modèle PDF ne se suit pas en mode focus"))
     .toBeVisible();
   const open = screen.getByRole("button", {
     name: "Ouvrir le PDF de Bonnet dans un nouvel onglet",
@@ -157,7 +157,7 @@ test("a PDF Pattern reached by its address is not followed: its PDF is offered i
   await expect.element(open).toHaveAttribute("href", `/api/patterns/${pattern.id}/file`);
   await expect.element(open).toHaveAttribute("target", "_blank");
   await expect
-    .element(screen.getByRole("button", { name: "Retour au Projet", exact: true }))
+    .element(screen.getByRole("button", { name: "Retour au projet", exact: true }))
     .toHaveAttribute("href", `/projects/${projectId}`);
   await expect
     .element(screen.getByRole("button", { name: "Étape suivante" }))

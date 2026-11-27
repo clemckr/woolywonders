@@ -78,7 +78,7 @@ test("a PDF Pattern in a Project opens its PDF: it is marked done, never followe
     .toHaveAttribute("href", `/api/patterns/${project.patterns[0]?.patternId}/file`);
   await expect.element(open).toHaveAttribute("target", "_blank");
   await expect
-    .element(screen.getByText("Un Modèle PDF se lit, mais ne se suit pas en Mode Focus."))
+    .element(screen.getByText("Un modèle PDF se lit, mais ne se suit pas en mode focus."))
     .toBeVisible();
   await expect
     .element(screen.getByRole("button", { name: "Suivre Châle" }))

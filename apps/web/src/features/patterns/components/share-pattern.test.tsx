@@ -97,7 +97,7 @@ test("the owner creates the link, copies it, revokes it, and shares again with a
   await screen.getByRole("button", { name: "Partager" }).click();
   const dialog = screen.getByRole("dialog", { name: "Partager Bonnet" });
   await dialog.getByRole("button", { name: "Créer le lien" }).click();
-  const link = dialog.getByLabelText("Lien vers ce Modèle partagé");
+  const link = dialog.getByLabelText("Lien vers ce modèle partagé");
   await expect.element(link).toHaveValue(`${location.origin}/shared/${first}`);
   await expect.element(link).toHaveAttribute("readonly");
   await expect.element(screen.getByText("Partagé", { exact: true })).toBeVisible();
@@ -140,7 +140,7 @@ test("a link that was revoked, or is not one, says it no longer works", async ()
   const screen = await renderAt(`/shared/${first}`);
   await expect.element(screen.getByText("Ce lien ne fonctionne plus")).toBeVisible();
   await expect
-    .element(screen.getByRole("button", { name: "Retour aux Modèles" }))
+    .element(screen.getByRole("button", { name: "Retour aux modèles" }))
     .toHaveAttribute("href", "/patterns");
   expect(sent).toEqual([`POST /api/patterns/shared/${first}`]);
   await screen.unmount();

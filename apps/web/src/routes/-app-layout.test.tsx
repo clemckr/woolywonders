@@ -53,9 +53,9 @@ test("mobile: views become tabs that navigate", async () => {
   await expect
     .element(screen.getByRole("tab", { name: "Répertoire" }))
     .toHaveAttribute("aria-selected", "true");
-  await screen.getByRole("tab", { name: "Souhaits" }).click();
+  await screen.getByRole("tab", { name: "Wishlist" }).click();
   await expect
-    .element(screen.getByRole("tab", { name: "Souhaits" }))
+    .element(screen.getByRole("tab", { name: "Wishlist" }))
     .toHaveAttribute("aria-selected", "true");
 });
 

@@ -18,7 +18,7 @@ test("an empty stash invites adding a first skein, opening the colorway picker",
       <StashPage search={{}} />
     </QueryClientProvider>,
   );
-  await expect.element(screen.getByText("Ton Stock est vide")).toBeVisible();
+  await expect.element(screen.getByText("Ton stock est vide")).toBeVisible();
   await screen.getByRole("button", { name: "Ajouter des pelotes" }).click();
-  await expect.element(screen.getByText("Étape 1 sur 2 · Choisis le Coloris")).toBeVisible();
+  await expect.element(screen.getByText("Étape 1 sur 2 · Choisis le coloris")).toBeVisible();
 });

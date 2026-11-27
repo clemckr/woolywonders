@@ -69,8 +69,8 @@ const renderEditor = async (shown = pattern) => {
 
 test("shows a Pattern with its labels and Stitch counts worked out, saved", async () => {
   const screen = await renderEditor();
-  await expect.element(screen.getByLabelText("Nom du Modèle")).toHaveValue("Bonnet");
-  await expect.element(screen.getByLabelText("Nom de la Section")).toHaveValue("Corps");
+  await expect.element(screen.getByLabelText("Nom du modèle")).toHaveValue("Bonnet");
+  await expect.element(screen.getByLabelText("Nom de la section")).toHaveValue("Corps");
   await expect.element(screen.getByRole("textbox", { name: "Étape 1" })).toHaveValue("6 sc in MR");
   await expect.element(screen.getByText("Tour 1")).toBeVisible();
   await expect.element(screen.getByText("6 m.", { exact: true })).toBeVisible();
@@ -84,7 +84,7 @@ test("typing a Step works out its Stitch count and label", async () => {
   await screen.getByRole("textbox", { name: "Étape 2" }).fill("(sc, inc) x 3");
   await expect.element(screen.getByText("9 m.", { exact: true })).toBeVisible();
   await expect.element(screen.getByText("Tour 2")).toBeVisible();
-  await screen.getByRole("spinbutton", { name: "Répétition de l’Étape 2" }).fill("2");
+  await screen.getByRole("spinbutton", { name: "Répétition de l’étape 2" }).fill("2");
   await expect.element(screen.getByText("Tours 2–3")).toBeVisible();
   await expect.element(screen.getByText("Modifications non enregistrées")).toBeVisible();
 });
@@ -96,7 +96,7 @@ test("an invalid Step says why, and the Pattern can still be saved", async () =>
   await expect.element(step).toHaveAttribute("aria-invalid", "true");
   await expect
     .element(step)
-    .toHaveAccessibleDescription(/« foo » n’est ni une Abréviation ni un Alias\./);
+    .toHaveAccessibleDescription(/« foo » n’est ni une abréviation ni un alias\./);
   const save = screen.getByRole("button", { name: "Enregistrer" });
   await expect.element(save).toBeEnabled();
   await save.click();
@@ -142,7 +142,7 @@ test("a Written Pattern can be followed, and has its Resources", async () => {
   const screen = await renderEditor();
   await expect.element(screen.getByRole("button", { name: "Suivre" })).toBeVisible();
   await expect.element(screen.getByRole("heading", { name: "Ressources" })).toBeVisible();
-  await expect.element(screen.getByText("Aucune Ressource pour l’instant.")).toBeVisible();
+  await expect.element(screen.getByText("Aucune ressource pour l’instant.")).toBeVisible();
 });
 
 test("a PDF Pattern shows its PDF instead of Steps, and is not followed", async () => {
@@ -154,18 +154,18 @@ test("a PDF Pattern shows its PDF instead of Steps, and is not followed", async 
   await expect.element(open).toHaveAttribute("href", file);
   await expect.element(open).toHaveAttribute("target", "_blank");
   await expect
-    .element(screen.getByText("Un Modèle PDF se lit, mais ne se suit pas en Mode Focus."))
+    .element(screen.getByText("Un modèle PDF se lit, mais ne se suit pas en mode focus."))
     .toBeVisible();
 
   await expect.element(screen.getByRole("button", { name: "Suivre" })).not.toBeInTheDocument();
   await expect.element(screen.getByRole("textbox", { name: "Étape 1" })).not.toBeInTheDocument();
-  await expect.element(screen.getByText("Fils du Modèle")).not.toBeInTheDocument();
+  await expect.element(screen.getByText("Fils du modèle")).not.toBeInTheDocument();
   await expect.element(screen.getByLabelText("Mes notes")).toBeVisible();
   await expect.element(screen.getByRole("heading", { name: "Ressources" })).toBeVisible();
   await expect.element(screen.getByRole("button", { name: "Supprimer Bonnet" })).toBeVisible();
 
   // Its name and Author notes are saved with nothing else.
-  await screen.getByLabelText("Nom du Modèle").fill("Châle");
+  await screen.getByLabelText("Nom du modèle").fill("Châle");
   await screen.getByLabelText("Notes de l’auteur").fill("Crochet 4 mm");
   await screen.getByRole("button", { name: "Enregistrer" }).click();
   await expect
@@ -193,7 +193,7 @@ test("a viewer reads a Shared Pattern and changes nothing but My notes", async (
   await expect.element(screen.getByRole("heading", { name: "Bonnet" })).toBeVisible();
   await expect.element(screen.getByText("Crochet 4 mm")).toBeVisible();
   await expect
-    .element(screen.getByRole("region", { name: "Fils du Modèle" }).getByRole("listitem"))
+    .element(screen.getByRole("region", { name: "Fils du modèle" }).getByRole("listitem"))
     .toHaveTextContent("A · Moyen · Couleur libre");
   await expect
     .element(screen.getByRole("region", { name: "Alias" }).getByRole("listitem"))

@@ -14,23 +14,23 @@
     "yarnViews": "Vues de mes laines",
     "patterns": "Modèles",
     "patternsTitle": "Mes modèles",
-    "patternsLede": "Les Modèles que tu écris, Étape par Étape, avec leur Nombre de mailles calculé.",
+    "patternsLede": "Les modèles que tu écris, étape par étape, avec leur nombre de mailles calculé.",
     "patternsViews": "Vues de mes modèles",
     "projects": "Projets",
     "projectsTitle": "Mes projets",
-    "projectsLede": "Ce que tu crochètes : un ou plusieurs Modèles, chacun avec sa Progression.",
+    "projectsLede": "Ce que tu crochètes : un ou plusieurs modèles, chacun avec sa progression.",
     "projectsViews": "Vues de mes projets"
   },
   "directory": {
     "title": "Répertoire",
-    "subtitle": "Tes Marques, leurs Fils et leurs Coloris.",
+    "subtitle": "Tes marques, leurs fils et leurs coloris.",
     "search": "Rechercher un fil, une marque…",
-    "brands_one": "{{count}} Marque",
-    "brands_other": "{{count}} Marques",
-    "yarns_one": "{{count}} Fil",
-    "yarns_other": "{{count}} Fils",
-    "colorways_one": "{{count}} Coloris",
-    "colorways_other": "{{count}} Coloris",
+    "brands_one": "{{count}} marque",
+    "brands_other": "{{count}} marques",
+    "yarns_one": "{{count}} fil",
+    "yarns_other": "{{count}} fils",
+    "colorways_one": "{{count}} coloris",
+    "colorways_other": "{{count}} coloris",
     "yarnCount_one": "{{count}} fil",
     "yarnCount_other": "{{count}} fils",
     "colorwayCount_one": "{{count}} coloris",
@@ -216,7 +216,7 @@
       "notes": "Notes"
     },
     "loadError": {
-      "title": "Le Répertoire n’a pas pu se charger",
+      "title": "Le répertoire n’a pas pu se charger",
       "text": "Vérifie ta connexion, puis réessaie.",
       "retry": "Réessayer",
       "mascot": "Pelote oups"
@@ -291,7 +291,7 @@
   },
   "stash": {
     "title": "Stock",
-    "subtitle": "Toutes tes Pelotes, par Coloris puis par Bain.",
+    "subtitle": "Toutes tes pelotes, par coloris puis par bain.",
     "search": "Rechercher un coloris, un fil…",
     "brand": "Marque",
     "brandCount": "Marque · {{count}}",
@@ -308,7 +308,7 @@
     "add": {
       "title": "Ajouter des pelotes",
       "step": "Étape {{step}} sur 2 · {{label}}",
-      "chooseColorway": "Choisis le Coloris",
+      "chooseColorway": "Choisis le coloris",
       "colorway": "Coloris",
       "change": "Changer",
       "dyeLot": "Bain",
@@ -319,31 +319,31 @@
       "submit_one": "Ajouter {{count}} pelote",
       "submit_other": "Ajouter {{count}} pelotes",
       "notInStash": "Pas en stock",
-      "noColorways": "Ajoute d’abord un coloris dans ton Répertoire.",
+      "noColorways": "Ajoute d’abord un coloris dans ton répertoire.",
       "newLot": "Nouveau bain pour {{colorway}}.",
       "noLot": "Laisse vide pour des pelotes sans numéro de bain.",
       "existingLot_one": "{{count}} pelote déjà dans ce bain.",
       "existingLot_other": "{{count}} pelotes déjà dans ce bain.",
-      "added_one": "{{count}} pelote {{colorway}} ajoutée au Stock.",
-      "added_other": "{{count}} pelotes {{colorway}} ajoutées au Stock."
+      "added_one": "{{count}} pelote {{colorway}} ajoutée au stock.",
+      "added_other": "{{count}} pelotes {{colorway}} ajoutées au stock."
     },
     "detail": {
-      "hint": "Touche un cran pour régler ce qui reste. Au cran 10 %, tu peux déclarer la Pelote épuisée.",
+      "hint": "Touche un cran pour régler ce qui reste. Au cran 10 %, tu peux déclarer la pelote épuisée.",
       "skein": "Pelote {{number}}",
-      "usedUp": "Épuisée : retirer du Stock",
+      "usedUp": "Épuisée : retirer du stock",
       "deleteTitle": "Supprimer la pelote ?",
-      "deleteDescription": "Cette Pelote {{colorway}} ({{dyeLot}}) est épuisée. Elle sera retirée du Stock ; cette action est définitive.",
+      "deleteDescription": "Cette pelote {{colorway}} ({{dyeLot}}) est épuisée. Elle sera retirée du stock ; cette action est définitive.",
       "delete": "Supprimer",
       "keep": "Garder",
-      "removed": "Pelote épuisée retirée du Stock."
+      "removed": "Pelote épuisée retirée du stock."
     },
     "empty": {
-      "title": "Ton Stock est vide",
-      "description": "Ajoute les Pelotes que tu possèdes pour savoir en magasin ce que tu as déjà."
+      "title": "Ton stock est vide",
+      "description": "Ajoute les pelotes que tu possèdes pour savoir en magasin ce que tu as déjà."
     },
-    "loading": "Chargement de ton Stock…",
+    "loading": "Chargement de ton stock…",
     "loadError": {
-      "title": "Le Stock n’a pas pu se charger"
+      "title": "Le stock n’a pas pu se charger"
     },
     "legend": "Six crans, un par palier :",
     "legendHint": "touche une pelote pour la mettre à jour.",
@@ -377,21 +377,21 @@
   "wishlist": {
     "quantityLabel": "Pelotes souhaitées, {{name}}",
     "search": "Rechercher un souhait…",
-    "noResults": "Aucun Souhait ne correspond à ta recherche.",
-    "loading": "Chargement de tes Souhaits…",
+    "noResults": "Aucun souhait ne correspond à ta recherche.",
+    "loading": "Chargement de ta wishlist…",
     "loadError": {
-      "title": "Les Souhaits ne se sont pas chargés"
+      "title": "La wishlist n’a pas pu se charger"
     },
-    "title": "Souhaits",
-    "subtitle": "Les Coloris à acheter. Une fois achetés, ils rejoignent ton Stock.",
-    "count_one": "{{count}} Souhait",
-    "count_other": "{{count}} Souhaits",
+    "title": "Wishlist",
+    "subtitle": "Les coloris à acheter. Une fois achetés, ils rejoignent ton stock.",
+    "count_one": "{{count}} souhait",
+    "count_other": "{{count}} souhaits",
     "toBuy_one": "{{count}} pelote à acheter",
     "toBuy_other": "{{count}} pelotes à acheter",
     "wished": "Souhaité",
-    "remove": "Retirer des Souhaits",
-    "removed": "{{colorway}} retiré des Souhaits.",
-    "added": "{{colorway}} ajouté aux Souhaits.",
+    "remove": "Retirer de la wishlist",
+    "removed": "{{colorway}} retiré de la wishlist.",
+    "added": "{{colorway}} ajouté à la wishlist.",
     "add": {
       "title": "Ajouter un souhait",
       "quantityInvalid": "Entre 1 et 999 pelotes.",
@@ -400,16 +400,16 @@
     },
     "buy": {
       "title": "Je l’ai acheté",
-      "dyeLotRequired": "Indique le Bain : il sert à repérer les écarts de teinte.",
-      "noDyeLot": "Rien n’est créé tant que le Bain manque.",
-      "description_one": "Crée {{count}} Pelote à 100 % dans ton Stock, du Bain {{dyeLot}}. Le Souhait disparaît ensuite.",
-      "description_other": "Crée {{count}} Pelotes à 100 % dans ton Stock, toutes du Bain {{dyeLot}}. Le Souhait disparaît ensuite.",
-      "submit_one": "Ajouter {{count}} pelote au Stock",
-      "submit_other": "Ajouter {{count}} pelotes au Stock"
+      "dyeLotRequired": "Indique le bain : il sert à repérer les écarts de teinte.",
+      "noDyeLot": "Rien n’est créé tant que le bain manque.",
+      "description_one": "Crée {{count}} pelote à 100 % dans ton stock, du bain {{dyeLot}}. Il quitte ensuite la wishlist.",
+      "description_other": "Crée {{count}} pelotes à 100 % dans ton stock, toutes du bain {{dyeLot}}. Elles quittent ensuite la wishlist.",
+      "submit_one": "Ajouter {{count}} pelote au stock",
+      "submit_other": "Ajouter {{count}} pelotes au stock"
     },
     "empty": {
-      "title": "Aucun Souhait",
-      "description": "Note ici les Coloris à acheter. Quand c’est fait, ils rejoindront ton Stock en un geste."
+      "title": "Aucun souhait",
+      "description": "Note ici les coloris à acheter. Quand c’est fait, ils rejoindront ton stock en un geste."
     }
   },
   "catalog": {
@@ -423,11 +423,11 @@
       "4": "Vérifier"
     },
     "stepOf": "Étape {{step}} sur 4 · {{name}}",
-    "q1": "Quel Catalogue ?",
+    "q1": "Quel catalogue ?",
     "q2": "Quel fil de {{catalog}} ?",
     "q3": "Quels coloris de {{yarn}} ?",
     "q4": "Vérifie ta sélection",
-    "searchCatalogs": "Rechercher un Catalogue",
+    "searchCatalogs": "Rechercher un catalogue",
     "searchYarns": "Filtrer les fils",
     "searchColorways": "Filtrer par nom",
     "families": "Familles de couleur",
@@ -438,7 +438,7 @@
     "yarnCount_other": "{{count}} fils",
     "colorwayCount_one": "{{count}} coloris",
     "colorwayCount_other": "{{count}} coloris",
-    "alreadyImported": "Déjà dans ton Répertoire",
+    "alreadyImported": "Déjà dans ton répertoire",
     "selectAll": "Tout cocher ({{count}})",
     "unselectAll": "Tout décocher",
     "chosen_one": "coloris choisi",
@@ -453,29 +453,29 @@
     "remove": "Retirer {{name}}",
     "emptySelection": "Ta sélection est vide",
     "emptyMascot": "Pelote réfléchit",
-    "pickCatalog": "Choisir un Catalogue",
-    "importHint": "L’import est une copie : tu peux la modifier sans toucher au Catalogue. Les coloris arrivent sans stock.",
+    "pickCatalog": "Choisir un catalogue",
+    "importHint": "L’import est une copie : tu peux la modifier sans toucher au catalogue. Les coloris arrivent sans stock.",
     "submit_one": "Importer {{count}} coloris",
     "submit_other": "Importer {{count}} coloris",
     "importing": "Import en cours…",
     "importFailed": "L’import n’a pas abouti. Ta sélection est gardée, réessaie.",
-    "done_one": "{{count}} coloris ajouté à ton Répertoire",
-    "done_other": "{{count}} coloris ajoutés à ton Répertoire",
+    "done_one": "{{count}} coloris ajouté à ton répertoire",
+    "done_other": "{{count}} coloris ajoutés à ton répertoire",
     "doneText": "Tu peux maintenant leur ajouter des pelotes.",
     "doneMascot": "Pelote est contente",
-    "viewDirectory": "Voir le Répertoire",
+    "viewDirectory": "Voir le répertoire",
     "importMore": "Importer d’autres laines",
     "leave": "Quitter l’import ? Ta sélection sera perdue.",
-    "importButton": "Importer depuis un Catalogue"
+    "importButton": "Importer depuis un catalogue"
   },
   "patterns": {
     "title": "Modèles",
-    "count_one": "{{count}} Modèle",
-    "count_other": "{{count}} Modèles",
-    "new": "Nouveau Modèle",
+    "count_one": "{{count}} modèle",
+    "count_other": "{{count}} modèles",
+    "new": "Nouveau modèle",
     "untitled": "Modèle sans titre",
-    "upload": "Téléverser un PDF",
-    "uploading": "Téléversement…",
+    "upload": "Uploader un PDF",
+    "uploading": "Upload en cours…",
     "kinds": {
       "written": "Modèle écrit",
       "pdf": "Modèle PDF"
@@ -485,21 +485,21 @@
     "deleteNamed": "Supprimer {{name}}",
     "deleteConfirm": "Confirmer la suppression",
     "deleteConfirmNamed": "Confirmer la suppression de {{name}}",
-    "deleteWarning": "Ses Étapes seront supprimées aussi. C’est définitif.",
-    "deleteWarningPdf": "Son PDF et ses Ressources seront supprimés aussi. C’est définitif.",
+    "deleteWarning": "Ses étapes seront supprimées aussi. C’est définitif.",
+    "deleteWarningPdf": "Son PDF et ses ressources seront supprimés aussi. C’est définitif.",
     "deleted": "{{name}} supprimé.",
-    "loading": "Chargement de tes Modèles…",
+    "loading": "Chargement de tes modèles…",
     "empty": {
-      "title": "Aucun Modèle",
-      "description": "Écris ton premier Modèle Étape par Étape : son Nombre de mailles se calcule pendant que tu tapes."
+      "title": "Aucun modèle",
+      "description": "Écris ton premier modèle étape par étape : son nombre de mailles se calcule pendant que tu tapes."
     },
     "loadError": {
-      "title": "Les Modèles ne se sont pas chargés"
+      "title": "Les modèles ne se sont pas chargés"
     },
     "notFound": {
-      "title": "Ce Modèle est introuvable",
+      "title": "Ce modèle est introuvable",
       "text": "Il a peut-être été supprimé, ou n’est plus partagé avec toi.",
-      "back": "Retour aux Modèles"
+      "back": "Retour aux modèles"
     },
     "labels": {
       "round": "Tour {{from}}",
@@ -509,28 +509,28 @@
     },
     "editor": {
       "back": "Modèles",
-      "name": "Nom du Modèle",
-      "nameRequired": "Donne un nom au Modèle.",
+      "name": "Nom du modèle",
+      "nameRequired": "Donne un nom au modèle.",
       "authorNotes": "Notes de l’auteur",
-      "authorNotesHint": "Visibles par toutes les personnes avec qui le Modèle est partagé.",
+      "authorNotesHint": "Visibles par toutes les personnes avec qui le modèle est partagé.",
       "save": "Enregistrer",
       "saving": "Enregistrement…",
       "saved": "Enregistré",
       "unsaved": "Modifications non enregistrées",
       "invalid": "Corrige les champs marqués en rouge, puis enregistre à nouveau.",
-      "leave": "Quitter ce Modèle ? Tes modifications non enregistrées seront perdues.",
+      "leave": "Quitter ce modèle ? Tes modifications non enregistrées seront perdues.",
       "steps": "Étapes",
-      "noSteps": "Aucune Étape. Ajoute la première.",
+      "noSteps": "Aucune étape. Ajoute la première.",
       "step": "Étape {{number}}",
       "stepPlaceholder": "ex. (sc, inc) x 6",
-      "section": "Nom de la Section",
-      "sectionRequired": "Nomme la Section, ou supprime-la.",
-      "repeat": "Répétition de l’Étape {{number}}",
-      "repeatTitle": "Répétition : combien de fois de suite cette Étape est travaillée",
+      "section": "Nom de la section",
+      "sectionRequired": "Nomme la section, ou supprime-la.",
+      "repeat": "Répétition de l’étape {{number}}",
+      "repeatTitle": "Répétition : combien de fois de suite cette étape est travaillée",
       "count_one": "{{count}} m.",
       "count_other": "{{count}} m.",
       "countTitle": "Nombre de mailles",
-      "countUnknown": "Nombre de mailles inconnu tant que les Étapes précédentes ont des erreurs",
+      "countUnknown": "Nombre de mailles inconnu tant que les étapes précédentes ont des erreurs",
       "errorCount_one": "{{count}} erreur",
       "errorCount_other": "{{count}} erreurs",
       "moveUp": "Monter {{line}}",
@@ -538,42 +538,42 @@
       "remove": "Supprimer {{line}}",
       "addStep": "Étape",
       "addSection": "Section",
-      "keysHint": "Entrée ajoute une Étape en dessous. Tab complète une abréviation, Tab encore propose la suivante, Échap laisse Tab passer au champ suivant.",
-      "limit": "Un Modèle contient au plus {{max}} Étapes et Sections."
+      "keysHint": "Entrée ajoute une étape en dessous. Tab complète une abréviation, Tab encore propose la suivante, Échap laisse Tab passer au champ suivant.",
+      "limit": "Un modèle contient au plus {{max}} étapes et sections."
     },
     "yarns": {
-      "title": "Fils du Modèle",
-      "hint": "Les fils que le Modèle demande. Le premier est utilisé au départ ; les Étapes en changent avec « change to B ».",
-      "label": "Nom du Fil du Modèle {{number}}",
-      "weight": "Poids du Fil du Modèle {{label}}",
-      "color": "Couleur du Fil du Modèle {{label}}",
+      "title": "Fils du modèle",
+      "hint": "Les fils que le modèle demande. Le premier est utilisé au départ ; les étapes en changent avec « change to B ».",
+      "label": "Nom du fil du modèle {{number}}",
+      "weight": "Poids du fil du modèle {{label}}",
+      "color": "Couleur du fil du modèle {{label}}",
       "noColor": "Couleur libre",
-      "add": "Fil du Modèle",
-      "remove": "Retirer le Fil du Modèle {{label}}",
+      "add": "Fil du modèle",
+      "remove": "Retirer le fil du modèle {{label}}",
       "errors": {
-        "required": "Donne un nom au Fil du Modèle, par exemple A ou MC.",
+        "required": "Donne un nom au fil du modèle, par exemple A ou MC.",
         "comma": "Le nom ne peut pas contenir de virgule.",
-        "taken": "Un autre Fil du Modèle porte déjà ce nom."
+        "taken": "Un autre fil du modèle porte déjà ce nom."
       }
     },
     "aliases": {
       "title": "Alias",
-      "hint": "Des noms pour les points propres au Modèle, utilisés dans les Étapes comme une Abréviation.",
-      "name": "Nom de l’Alias {{number}}",
+      "hint": "Des noms pour les points propres au modèle, utilisés dans les étapes comme une abréviation.",
+      "name": "Nom de l’alias {{number}}",
       "namePlaceholder": "ex. shell",
-      "kind": "Façon de définir l’Alias {{name}}",
+      "kind": "Façon de définir l’alias {{name}}",
       "byDefinition": "Abréviations",
       "byCounts": "Travaille / fait",
-      "definition": "Définition de l’Alias {{name}}",
+      "definition": "Définition de l’alias {{name}}",
       "definitionPlaceholder": "ex. 5 dc in next st",
       "works": "Travaille",
       "makes": "Fait",
       "result": "Travaille {{works}}, fait {{makes}}",
       "add": "Alias",
-      "remove": "Retirer l’Alias {{name}}",
+      "remove": "Retirer l’alias {{name}}",
       "nameErrors": {
-        "invalid": "Ce nom n’est pas utilisable : lettres, chiffres et tirets seulement, sans Abréviation ni mot de la grammaire.",
-        "taken": "Un Alias précédent porte déjà ce nom."
+        "invalid": "Ce nom n’est pas utilisable : lettres, chiffres et tirets seulement, sans abréviation ni mot de la grammaire.",
+        "taken": "Un alias précédent porte déjà ce nom."
       }
     },
     "palette": {
@@ -596,7 +596,7 @@
         "turn": "tourner l’ouvrage (rangs)",
         "join": "fermer le tour",
         "fastenOff": "arrêter le fil",
-        "changeTo": "passer au Fil du Modèle {{label}}"
+        "changeTo": "passer au fil du modèle {{label}}"
       }
     },
     "abbreviations": {
@@ -647,7 +647,7 @@
       "ttr": "double bride tunisienne"
     },
     "stepErrors": {
-      "empty-step": "L’Étape est vide : écris-la ou supprime-la.",
+      "empty-step": "L’étape est vide : écris-la ou supprime-la.",
       "unexpected-text": "« {{text}} » n’est pas compris ici.",
       "invalid-count": "« {{text}} » n’est pas un nombre valable : un seul par maille, de 1 à 10 000.",
       "too-large": "C’est trop grand pour être calculé.",
@@ -655,31 +655,31 @@
       "unmatched-close": "Cette parenthèse fermante n’a pas d’ouvrante.",
       "empty-group": "Ce groupe est vide.",
       "placement-not-allowed": "« {{text}} » ne peut pas aller là.",
-      "counts-as-misplaced": "« counts as » ne va que sur la première chaînette de l’Étape.",
+      "counts-as-misplaced": "« counts as » ne va que sur la première chaînette de l’étape.",
       "not-allowed-in-group": "« {{text}} » ne peut pas aller dans un groupe.",
-      "not-allowed-in-alias": "« {{text}} » ne peut pas servir dans un Alias.",
+      "not-allowed-in-alias": "« {{text}} » ne peut pas servir dans un alias.",
       "nothing-to-work-into": "« {{text}} » : il n’y a encore rien dans quoi travailler.",
       "repeat-works-nothing": "« {{text}} » se répète sans travailler de maille.",
-      "unknown-abbreviation": "« {{name}} » n’est ni une Abréviation ni un Alias.",
+      "unknown-abbreviation": "« {{name}} » n’est ni une abréviation ni un alias.",
       "not-a-stitch": "« {{name}} » est un terme, pas une maille.",
-      "broken-alias": "L’Alias « {{name}} » a des erreurs.",
-      "unknown-yarn": "« {{label}} » n’est pas un Fil du Modèle.",
+      "broken-alias": "L’alias « {{name}} » a des erreurs.",
+      "unknown-yarn": "« {{label}} » n’est pas un fil du modèle.",
       "too-many-stitches": "« {{text}} » demande {{needs}} mailles, il n’en reste que {{left}}.",
       "uneven-repeat": "« {{text}} » ne tombe pas juste sur les {{left}} mailles restantes.",
-      "stitches-left": "Mailles de l’Étape précédente non travaillées : {{left}}."
+      "stitches-left": "Mailles de l’étape précédente non travaillées : {{left}}."
     },
     "pdf": {
       "title": "PDF",
-      "hint": "Un Modèle PDF se lit, mais ne se suit pas en Mode Focus.",
+      "hint": "Un modèle PDF se lit, mais ne se suit pas en mode focus.",
       "open": "Ouvrir le PDF dans un nouvel onglet",
       "openNamed": "Ouvrir le PDF de {{name}} dans un nouvel onglet",
       "frame": "PDF de {{name}}"
     },
     "resources": {
       "title": "Ressources",
-      "hint": "Des fichiers (PDF ou image) et des liens (un site, une vidéo) à garder sous la main avec ce Modèle. Ils s’ouvrent dans un nouvel onglet.",
-      "hintShared": "Des fichiers (PDF ou image) et des liens (un site, une vidéo) qui accompagnent ce Modèle. Ils s’ouvrent dans un nouvel onglet.",
-      "empty": "Aucune Ressource pour l’instant.",
+      "hint": "Des fichiers (PDF ou image) et des liens (un site, une vidéo) à garder sous la main avec ce modèle. Ils s’ouvrent dans un nouvel onglet.",
+      "hintShared": "Des fichiers (PDF ou image) et des liens (un site, une vidéo) qui accompagnent ce modèle. Ils s’ouvrent dans un nouvel onglet.",
+      "empty": "Aucune ressource pour l’instant.",
       "kinds": {
         "link": "Lien",
         "pdf": "PDF",
@@ -689,7 +689,7 @@
       "renameNamed": "Renommer {{name}}",
       "titleOf": "Titre de {{name}}",
       "titleHint": "Entrée enregistre, Échap annule. Un titre vide revient au nom par défaut.",
-      "removeWarning": "Cette Ressource sera supprimée. C’est définitif.",
+      "removeWarning": "Cette ressource sera supprimée. C’est définitif.",
       "url": "Adresse du lien",
       "urlInvalid": "Cette adresse n’est pas un lien web. Elle doit commencer par http:// ou https://.",
       "linkTitle": "Titre (facultatif)",
@@ -697,11 +697,11 @@
       "addFile": "Ajouter un fichier",
       "fileHint": "PDF ou image (JPEG, PNG, WebP), {{max}} Mo au plus.",
       "sending": "Envoi du fichier…",
-      "limit": "Un Modèle contient au plus {{max}} Ressources. Supprimes-en une pour en ajouter."
+      "limit": "Un modèle contient au plus {{max}} ressources. Supprimes-en une pour en ajouter."
     },
     "myNotes": {
       "label": "Mes notes",
-      "hint": "Personne d’autre ne les voit. Elles suivent le Modèle dans chaque Projet qui l’utilise, et s’enregistrent quand tu quittes le champ.",
+      "hint": "Personne d’autre ne les voit. Elles suivent le modèle dans chaque projet qui l’utilise, et s’enregistrent quand tu quittes le champ.",
       "saved": "Mes notes sont enregistrées.",
       "saveError": "Mes notes n’ont pas pu être enregistrées. Vérifie ta connexion, puis quitte à nouveau le champ.",
       "loadError": "Mes notes n’ont pas pu se charger. Recharge la page pour réessayer."
@@ -711,12 +711,12 @@
       "shared": "Partagé",
       "title": "Partager {{name}}",
       "create": "Créer le lien",
-      "link": "Lien vers ce Modèle partagé",
+      "link": "Lien vers ce modèle partagé",
       "copy": "Copier le lien",
       "copied": "Lien copié",
       "revoke": "Révoquer le lien",
       "revokeConfirm": "Confirmer la révocation du lien",
-      "revokeWarning": "Les personnes qui ont ouvert le lien perdront ce Modèle, et il quittera leurs Projets avec sa Progression."
+      "revokeWarning": "Les personnes qui ont ouvert le lien perdront ce modèle, et il quittera leurs projets avec sa progression."
     },
     "shared": {
       "withYou": "Partagé avec toi"
@@ -724,42 +724,42 @@
     "shareLink": {
       "notFound": {
         "title": "Ce lien ne fonctionne plus",
-        "text": "La personne à qui appartient ce Modèle partagé l’a peut-être révoqué."
+        "text": "La personne à qui appartient ce modèle partagé l’a peut-être révoqué."
       }
     }
   },
   "projects": {
     "title": "Projets",
-    "count_one": "{{count}} Projet",
-    "count_other": "{{count}} Projets",
-    "new": "Nouveau Projet",
+    "count_one": "{{count}} projet",
+    "count_other": "{{count}} projets",
+    "new": "Nouveau projet",
     "untitled": "Projet sans titre",
-    "noPatterns": "Aucun Modèle",
-    "done_one": "{{count}} Modèle terminé sur {{total}}",
-    "done_other": "{{count}} Modèles terminés sur {{total}}",
-    "deleteWarning": "Sa Progression sera supprimée aussi. C’est définitif.",
-    "loading": "Chargement de tes Projets…",
+    "noPatterns": "Aucun modèle",
+    "done_one": "{{count}} modèle terminé sur {{total}}",
+    "done_other": "{{count}} modèles terminés sur {{total}}",
+    "deleteWarning": "Sa progression sera supprimée aussi. C’est définitif.",
+    "loading": "Chargement de tes projets…",
     "empty": {
-      "title": "Aucun Projet",
-      "description": "Un Projet réunit les Modèles que tu crochètes et garde ta place dans chacun, Étape par Étape."
+      "title": "Aucun projet",
+      "description": "Un projet réunit les modèles que tu crochètes et garde ta place dans chacun, étape par étape."
     },
     "loadError": {
-      "title": "Les Projets n’ont pas pu se charger"
+      "title": "Les projets n’ont pas pu se charger"
     },
     "notFound": {
-      "title": "Ce Projet est introuvable",
-      "back": "Retour aux Projets"
+      "title": "Ce projet est introuvable",
+      "back": "Retour aux projets"
     },
     "detail": {
       "back": "Projets",
-      "name": "Nom du Projet",
-      "nameRequired": "Donne un nom au Projet.",
+      "name": "Nom du projet",
+      "nameRequired": "Donne un nom au projet.",
       "patterns": "Modèles",
-      "noPatterns": "Aucun Modèle dans ce Projet. Ajoutes-en un pour le suivre en Mode Focus.",
-      "add": "Ajouter un Modèle",
-      "addPlaceholder": "Choisis l’un de tes Modèles…",
-      "noOwnPatterns": "Tu n’as pas encore de Modèle à ajouter.",
-      "limit": "Un Projet contient au plus {{max}} Modèles.",
+      "noPatterns": "Aucun modèle dans ce projet. Ajoutes-en un pour le suivre en mode focus.",
+      "add": "Ajouter un modèle",
+      "addPlaceholder": "Choisis l’un de tes modèles…",
+      "noOwnPatterns": "Tu n’as pas encore de modèle à ajouter.",
+      "limit": "Un projet contient au plus {{max}} modèles.",
       "follow": "Suivre",
       "followNamed": "Suivre {{name}}",
       "resume": "Reprendre",
@@ -770,57 +770,57 @@
       "reopen": "Rouvrir",
       "reopenNamed": "Rouvrir {{name}}",
       "done": "Terminé",
-      "notStarted_one": "Pas commencé · {{count}} Étape",
-      "notStarted_other": "Pas commencé · {{count}} Étapes",
-      "positionRepeat": "Étape {{step}} sur {{steps}} · Répétition {{repeat}} sur {{repeats}}",
+      "notStarted_one": "Pas commencé · {{count}} étape",
+      "notStarted_other": "Pas commencé · {{count}} étapes",
+      "positionRepeat": "Étape {{step}} sur {{steps}} · répétition {{repeat}} sur {{repeats}}",
       "remove": "Retirer",
-      "removeNamed": "Retirer {{name}} du Projet",
+      "removeNamed": "Retirer {{name}} du projet",
       "removeConfirm": "Confirmer le retrait",
-      "removeConfirmNamed": "Confirmer le retrait de {{name}} du Projet",
-      "removeWarning": "Sa Progression dans ce Projet sera perdue. Le Modèle, lui, reste.",
-      "more": "Fils et Mes notes",
-      "yarnsHint": "Choisis lequel de tes Coloris tu utilises pour chaque Fil du Modèle.",
-      "noYarns": "Ce Modèle ne demande aucun Fil du Modèle.",
-      "noColorways": "Ton Répertoire n’a pas encore de Coloris. Ajoutes-en là-bas pour les choisir ici.",
-      "colorway": "Coloris pour le Fil du Modèle {{label}}",
-      "noColorway": "Aucun Coloris choisi"
+      "removeConfirmNamed": "Confirmer le retrait de {{name}} du projet",
+      "removeWarning": "Sa progression dans ce projet sera perdue. Le modèle, lui, reste.",
+      "more": "Fils et mes notes",
+      "yarnsHint": "Choisis lequel de tes coloris tu utilises pour chaque fil du modèle.",
+      "noYarns": "Ce modèle ne demande aucun fil du modèle.",
+      "noColorways": "Ton répertoire n’a pas encore de coloris. Ajoutes-en là-bas pour les choisir ici.",
+      "colorway": "Coloris pour le fil du modèle {{label}}",
+      "noColorway": "Aucun coloris choisi"
     },
     "follow": {
-      "choose": "Reprends-le dans un Projet, ou commences-en un nouveau.",
+      "choose": "Reprends-le dans un projet, ou commences-en un nouveau.",
       "resumeIn": "Reprendre dans {{name}}"
     },
     "focus": {
-      "back": "Retour au Projet {{name}}",
+      "back": "Retour au projet {{name}}",
       "step": "Étape {{step}} sur {{steps}}",
       "before": "Étapes précédentes",
       "after": "Étapes suivantes",
       "emptyStep": "(Étape vide)",
-      "hasErrors": "Cette Étape a des erreurs : son Nombre de mailles n’est pas calculé.",
-      "yarn": "Fil du Modèle {{label}}",
+      "hasErrors": "Cette étape a des erreurs : son nombre de mailles n’est pas calculé.",
+      "yarn": "Fil du modèle {{label}}",
       "repeat": "Répétition",
       "repeatOf": "sur {{repeats}}",
       "previous": "Précédent",
       "nextRepeat": "Répétition suivante",
       "nextStep": "Étape suivante",
-      "finish": "Terminer le Modèle",
+      "finish": "Terminer le modèle",
       "tally": "Compteur libre",
       "tallyReset": "Remettre le compteur libre à zéro",
       "keys": "Espace ou → suivant · ← précédent · + et − compteur libre",
-      "saveLater": "Pas encore synchronisée : ta Progression est gardée sur cet appareil et se synchronisera dès que possible.",
-      "saveGone": "Ce Projet ou son Modèle a changé ailleurs : ta Progression ne peut pas être enregistrée.",
+      "saveLater": "Pas encore synchronisée : ta progression est gardée sur cet appareil et se synchronisera dès que possible.",
+      "saveGone": "Ce projet ou son modèle a changé ailleurs : ta progression ne peut pas être enregistrée.",
       "reload": "Recharger",
       "noSteps": {
-        "title": "Ce Modèle n’a pas encore d’Étape",
-        "pdfTitle": "Un Modèle PDF ne se suit pas en Mode Focus",
-        "pdfText": "Il se lit : ouvre son PDF, ou reviens au Projet.",
-        "text": "Écris ses Étapes, puis suis-les ici.",
-        "action": "Ouvrir le Modèle",
+        "title": "Ce modèle n’a pas encore d’étape",
+        "pdfTitle": "Un modèle PDF ne se suit pas en mode focus",
+        "pdfText": "Il se lit : ouvre son PDF, ou reviens au projet.",
+        "text": "Écris ses étapes, puis suis-les ici.",
+        "action": "Ouvrir le modèle",
         "mascot": "Pelote réfléchit"
       },
       "done": {
         "title": "{{name}} est terminé",
-        "text": "Toutes les Étapes sont travaillées. Ta Progression est gardée si tu le rouvres.",
-        "back": "Retour au Projet",
+        "text": "Toutes les étapes sont travaillées. Ta progression est gardée si tu le rouvres.",
+        "back": "Retour au projet",
         "mascot": "Pelote ravie"
       }
     }
@@ -840,23 +840,23 @@
     "unknown": "Une erreur est survenue. Réessaie.",
     "SkeinLimitReached": "Tu as atteint le nombre maximum de pelotes.",
     "SkeinNotFound": "Cette pelote n’existe plus.",
-    "CatalogYarnNotFound": "Ce fil n’est plus dans le Catalogue.",
+    "CatalogYarnNotFound": "Ce fil n’est plus dans le catalogue.",
     "WishNotFound": "Ce souhait n’existe plus.",
-    "WishAlreadyExists": "Ce coloris est déjà dans tes Souhaits.",
-    "PatternNotFound": "Ce Modèle n’existe plus.",
-    "PatternLimitReached": "Tu as atteint le nombre maximum de Modèles.",
+    "WishAlreadyExists": "Ce coloris est déjà dans ta wishlist.",
+    "PatternNotFound": "Ce modèle n’existe plus.",
+    "PatternLimitReached": "Tu as atteint le nombre maximum de modèles.",
     "FileTooLarge": "Ce fichier dépasse {{max}} Mo. Compresse-le ou choisis-en un plus petit.",
     "InvalidPdf": "Ce fichier n’est pas un PDF. Choisis un fichier PDF.",
     "InvalidFile": "Ce fichier n’est ni un PDF ni une image. Choisis un PDF ou une image JPEG, PNG ou WebP.",
-    "FileQuotaExceeded": "Tu as atteint la limite de {{limit}} fichiers. Supprime un PDF ou un fichier de Ressource pour en ajouter.",
-    "ResourceLimitReached": "Ce Modèle a atteint la limite de {{limit}} Ressources. Supprimes-en une pour en ajouter.",
-    "ResourceNotFound": "Cette Ressource n’existe plus. Recharge la page pour voir celles qui restent.",
-    "NotAWrittenPattern": "Un Modèle PDF n’a pas d’Étapes : il se lit et se marque terminé, mais ne se suit pas en Mode Focus.",
-    "ProjectNotFound": "Ce Projet n’existe plus.",
-    "ProjectLimitReached": "Tu as atteint le nombre maximal de Projets.",
-    "ProjectPatternNotFound": "Ce Modèle n’est plus dans le Projet.",
-    "StepNotFound": "Cette Étape n’existe plus.",
-    "PatternYarnNotFound": "Ce Fil du Modèle n’existe plus."
+    "FileQuotaExceeded": "Tu as atteint la limite de {{limit}} fichiers. Supprime un PDF ou un fichier de ressource pour en ajouter.",
+    "ResourceLimitReached": "Ce modèle a atteint la limite de {{limit}} ressources. Supprimes-en une pour en ajouter.",
+    "ResourceNotFound": "Cette ressource n’existe plus. Recharge la page pour voir celles qui restent.",
+    "NotAWrittenPattern": "Un modèle PDF n’a pas d’étapes : il se lit et se marque terminé, mais ne se suit pas en mode focus.",
+    "ProjectNotFound": "Ce projet n’existe plus.",
+    "ProjectLimitReached": "Tu as atteint le nombre maximal de projets.",
+    "ProjectPatternNotFound": "Ce modèle n’est plus dans le projet.",
+    "StepNotFound": "Cette étape n’existe plus.",
+    "PatternYarnNotFound": "Ce fil du modèle n’existe plus."
   },
   "auth": {
     "brand": "WoolyWonders",
@@ -926,7 +926,7 @@
     "backHome": "Retour à Woolywonders",
     "terms": {
       "title": "Conditions d'utilisation",
-      "intro": "Les présentes Conditions d'utilisation régissent votre utilisation de Woolywonders. En créant un compte ou en utilisant le service, vous les acceptez. Si vous ne les acceptez pas, merci de ne pas utiliser Woolywonders.",
+      "intro": "Les présentes conditions d'utilisation régissent votre utilisation de Woolywonders. En créant un compte ou en utilisant le service, vous les acceptez. Si vous ne les acceptez pas, merci de ne pas utiliser Woolywonders.",
       "sections": [
         {
           "heading": "1. Votre compte",
@@ -964,7 +964,7 @@
     },
     "privacy": {
       "title": "Politique de confidentialité",
-      "intro": "Cette Politique de confidentialité explique quelles données personnelles Woolywonders collecte, pourquoi, et quels sont vos choix. Nous ne collectons que ce qui est nécessaire au fonctionnement du service et nous ne vendons jamais vos données.",
+      "intro": "Cette politique de confidentialité explique quelles données personnelles Woolywonders collecte, pourquoi, et quels sont vos choix. Nous ne collectons que ce qui est nécessaire au fonctionnement du service et nous ne vendons jamais vos données.",
       "sections": [
         {
           "heading": "1. Données collectées",

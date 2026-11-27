@@ -58,7 +58,7 @@ const renderPage = async (patterns: Array<PatternSummary>) => {
       createRoute({
         getParentRoute: () => root,
         path: "/patterns/$patternId",
-        component: () => "La page du Modèle",
+        component: () => "La page du modèle",
       }),
     ]),
     history: createMemoryHistory({ initialEntries: ["/"] }),
@@ -86,14 +86,14 @@ const pdf = (size = 4) =>
 
 test("an empty list invites writing a first Pattern, or the Upload of a PDF", async () => {
   const screen = await renderPage([]);
-  await expect.element(screen.getByText("Aucun Modèle")).toBeVisible();
-  await expect.element(screen.getByRole("button", { name: "Nouveau Modèle" })).toBeVisible();
-  await expect.element(screen.getByRole("button", { name: "Téléverser un PDF" })).toBeVisible();
+  await expect.element(screen.getByText("Aucun modèle")).toBeVisible();
+  await expect.element(screen.getByRole("button", { name: "Nouveau modèle" })).toBeVisible();
+  await expect.element(screen.getByRole("button", { name: "Uploader un PDF" })).toBeVisible();
 });
 
 test("each Pattern shows when it changed and links to its editor", async () => {
   const screen = await renderPage([bonnet]);
-  await expect.element(screen.getByText("1 Modèle", { exact: true })).toBeVisible();
+  await expect.element(screen.getByText("1 modèle", { exact: true })).toBeVisible();
   await expect
     .element(screen.getByRole("link", { name: "Bonnet" }))
     .toHaveAttribute("href", `/patterns/${id}`);
@@ -108,7 +108,7 @@ test("each Pattern shows when it changed and links to its editor", async () => {
 test("Written Patterns and PDF Patterns are listed together, each saying which it is", async () => {
   const chale = PatternId.make("019a1200-0000-7000-8000-000000000001");
   const screen = await renderPage([bonnet, { ...bonnet, id: chale, kind: "pdf", name: "Châle" }]);
-  await expect.element(screen.getByText("2 Modèles", { exact: true })).toBeVisible();
+  await expect.element(screen.getByText("2 modèles", { exact: true })).toBeVisible();
   const rows = screen.getByRole("listitem");
   await expect.element(rows.nth(0).getByRole("link", { name: "Bonnet" })).toBeVisible();
   await expect.element(rows.nth(0).getByText("Modèle écrit")).toBeVisible();
@@ -149,7 +149,7 @@ test("the Upload of a PDF opens the new PDF Pattern", async () => {
     updatedAt: at,
   });
   screen.pick(pdf());
-  await expect.element(screen.getByText("La page du Modèle")).toBeVisible();
+  await expect.element(screen.getByText("La page du modèle")).toBeVisible();
   expect(screen.router.state.location.pathname).toBe(
     "/patterns/019a1200-0000-7000-8000-000000000002",
   );
@@ -186,10 +186,10 @@ test("a refused Upload says what is wrong and the way out", async () => {
   await expect
     .element(alert)
     .toHaveTextContent(
-      "Tu as atteint la limite de 100 fichiers. Supprime un PDF ou un fichier de Ressource pour en ajouter.",
+      "Tu as atteint la limite de 100 fichiers. Supprime un PDF ou un fichier de ressource pour en ajouter.",
     );
 
   answer(409, { _tag: "PatternLimitReached", limit: 1000 });
   screen.pick(pdf());
-  await expect.element(alert).toHaveTextContent("Tu as atteint le nombre maximum de Modèles.");
+  await expect.element(alert).toHaveTextContent("Tu as atteint le nombre maximum de modèles.");
 });
