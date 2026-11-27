@@ -140,12 +140,16 @@ test("follows the Pattern one Step, then one Repeat, at a time", async () => {
   await expect
     .element(screen.getByText(i18n.t("patterns.editor.count", { count: 12 }), { exact: true }))
     .toBeVisible();
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+  onTestFinished(() => void vi.useRealTimers());
   await userEvent.keyboard("++-");
   await expect
     .element(screen.getByRole("textbox", { name: i18n.t("projects.focus.tally") }))
     .toHaveValue("1");
 
   // A save that fails keeps the Progress on the device, and says so quietly.
+  await vi.advanceTimersByTimeAsync(1000);
+  vi.useRealTimers();
   await expect.element(screen.getByText(/gardée sur cet appareil/)).toBeVisible();
 });
 
