@@ -5,6 +5,13 @@
     "dismiss": "Dismiss"
   },
   "nav": {
+    "account": "Account",
+    "accountMenu": "Account menu",
+    "language": "Language",
+    "theme": "Theme",
+    "themeAuto": "Auto",
+    "themeLight": "Day",
+    "themeDark": "Night",
     "yarn": "Yarn",
     "signOut": "Sign out",
     "label": "Navigation",

@@ -9,6 +9,7 @@ import {
 } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 
+import { AccountMenu } from "#/components/account-menu.tsx";
 import { NavBar, NavBarItem } from "#/components/nav-bar.tsx";
 import { Tabs } from "#/components/tabs.tsx";
 import { sessionQueryOptions } from "#/core/auth/use-auth.ts";
@@ -61,6 +62,7 @@ const AppLayout = () => {
   // A share link belongs with the Patterns.
   const at = pathname.startsWith("/shared/") ? "/patterns" : pathname;
   const isCurrent = (to: string) => at === to || at.startsWith(`${to}/`);
+  const account = isCurrent("/account");
   const section = SECTIONS.find((s) => s.tabs.some((item) => isCurrent(item.to))) ?? SECTIONS[0];
   // A section with a single view needs no tabs.
   const multiView = section.tabs.length > 1;
@@ -91,8 +93,9 @@ const AppLayout = () => {
               icon={s.icon}
               hue={s.hue}
               label={t(s.label)}
-              active={s.id === section.id}
+              active={!account && s.id === section.id}
               submenu={
+                !account &&
                 multiView &&
                 s.id === section.id && (
                   <nav className={styles.views} aria-label={t(section.views)}>
@@ -106,15 +109,26 @@ const AppLayout = () => {
               }
             />
           ))}
+          <NavBarItem
+            render={<Link to="/account" className={styles.accountTab} />}
+            icon="compte"
+            label={t("nav.account")}
+            active={account}
+          />
         </NavBar>
+        <div className={styles.account}>
+          <AccountMenu />
+        </div>
       </aside>
       <main className={styles.main}>
         <div className={styles.content}>
           <header className={styles.header}>
-            <h1 className={styles.title}>{t(section.title)}</h1>
-            <p className={styles.lede}>{t("lede" in tab ? tab.lede : section.lede)}</p>
+            <h1 className={styles.title}>{t(account ? "nav.account" : section.title)}</h1>
+            {!account && (
+              <p className={styles.lede}>{t("lede" in tab ? tab.lede : section.lede)}</p>
+            )}
           </header>
-          {multiView && (
+          {!account && multiView && (
             <Tabs
               className={styles.tabs}
               items={section.tabs.map((item) => ({ id: item.to, label: t(item.label) }))}

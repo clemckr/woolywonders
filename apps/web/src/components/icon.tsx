@@ -11,6 +11,7 @@ import {
   Handbag,
   Heart,
   Info,
+  LogOut,
   Minus,
   OctagonX,
   Package,
@@ -19,6 +20,7 @@ import {
   RotateCcw,
   Search,
   TriangleAlert,
+  User,
   X,
 } from "lucide-react";
 
@@ -64,6 +66,8 @@ const ICONS = {
   monter: ArrowUp,
   descendre: ArrowDown,
   "remise-a-zero": RotateCcw,
+  compte: User,
+  deconnexion: LogOut,
 };
 
 export type IconName = keyof typeof ICONS;
