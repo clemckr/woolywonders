@@ -294,7 +294,14 @@
       "deleteWarning_one": "Le fil et son coloris disparaîtront du répertoire, avec leurs pelotes.",
       "deleteWarning_other": "Le fil et ses {{count}} coloris disparaîtront du répertoire, avec leurs pelotes."
     },
-    "loading": "Chargement…"
+    "loading": "Chargement…",
+    "addMenu": {
+      "catalog": "Depuis un catalogue",
+      "catalogHint": "Choisis les fils et coloris d'une marque, déjà remplis.",
+      "manual": "À la main",
+      "manualHint": "Recopie ce qui est écrit sur l'étiquette.",
+      "manualLong": "Ajouter un fil à la main"
+    }
   },
   "stash": {
     "title": "Stock",

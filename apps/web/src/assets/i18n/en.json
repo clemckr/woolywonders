@@ -294,7 +294,14 @@
       "deleteWarning_one": "The yarn and its colorway will leave the directory, with their skeins.",
       "deleteWarning_other": "The yarn and its {{count}} colorways will leave the directory, with their skeins."
     },
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "addMenu": {
+      "catalog": "From a catalog",
+      "catalogHint": "Pick a brand's yarns and colorways, already filled in.",
+      "manual": "By hand",
+      "manualHint": "Type in what's on the label.",
+      "manualLong": "Add a yarn by hand"
+    }
   },
   "stash": {
     "title": "Stash",
