@@ -1,12 +1,13 @@
+// oxlint-disable import/no-unassigned-import
+import "@/lib/i18n.ts";
+import "@/lib/theme.ts";
+import "@/styles/tokens.css";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { RouterProvider } from "@tanstack/react-router";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
 import { syncProgress } from "@/features/projects/lib/progress-outbox.ts";
-// oxlint-disable-next-line import/no-unassigned-import
-import "@/lib/i18n.ts";
-import "@/styles/tokens.css";
 import { queryClient } from "@/lib/query-client.ts";
 import { router } from "@/lib/router.ts";
 

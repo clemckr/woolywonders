@@ -24,10 +24,10 @@ import { useWishlist } from "#/features/wishlist/hooks/use-wish.ts";
 import { AddWishDialog, BuyWishDialog } from "./wish-dialogs.tsx";
 import styles from "./wishlist.module.css";
 
-// Skipped until the API has them: projects (grouping, "lier à un projet"),
-// and "déjà en stock".
+// Skipped until the API has them: projects (grouping, "link to a project"),
+// and "already in stash".
 
-/** Laines › Wishlist: one card per wished colorway, bought into the Stock in one tap. */
+/** Yarn › Wishlist: one card per wished colorway, bought into the stash in one tap. */
 export const WishlistPage = ({ search }: { search: WishlistSearch }) => {
   const { t, i18n } = useTranslation();
   const id = useId();
@@ -98,7 +98,7 @@ export const WishlistPage = ({ search }: { search: WishlistSearch }) => {
             {t("wishlist.search")}
           </label>
           <span className={stash.searchIcon}>
-            <Icon name="recherche" size={22} />
+            <Icon name="search" size={22} />
           </span>
           <input
             id={`${id}-search`}
@@ -165,7 +165,7 @@ export const WishlistPage = ({ search }: { search: WishlistSearch }) => {
                 </Button>
                 <Button
                   variant="quiet"
-                  icon="coeur"
+                  icon="heart"
                   aria-label={`${t("wishlist.remove")} · ${wish.colorway.name}`}
                   disabled={wishlist.removePending}
                   onClick={() => wishlist.remove(entry)}
@@ -209,7 +209,7 @@ export const WishlistPageError = () => {
       <EmptyState
         className={stash.none}
         title={t("wishlist.loadError.title")}
-        mood="oups"
+        mood="oops"
         size={104}
         mascotLabel={t("directory.loadError.mascot")}
         action={

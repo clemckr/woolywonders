@@ -1,6 +1,7 @@
 import type { BrandId, ColorFamily, Fiber, YarnId } from "@woolywonders/core";
-import type { ReactNode } from "react";
+import type { ReactElement, ReactNode } from "react";
 
+import { Menu } from "@base-ui/react/menu";
 import { keepPreviousData, useInfiniteQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { useRouter } from "@tanstack/react-router";
 import { ColorFamily as Families, Fiber as Fibers, YarnWeight } from "@woolywonders/core";
@@ -62,14 +63,14 @@ const Check = ({ label, count, checked, onToggle }: CheckProps) => (
   </label>
 );
 
-/** Laines › Répertoire: search, filters and the directory's yarns, each editable in place. */
+/** Yarn › Directory: search, filters and the directory's yarns, each editable in place. */
 export const DirectoryPage = ({
   focusedYarnId,
-  importAction,
+  importLink,
 }: {
   focusedYarnId?: YarnId | undefined;
-  /** The link to the catalog import, from the route so the page needs no router to render. */
-  importAction?: ReactNode;
+  /** The catalog import's `<Link>`, from the route so the page needs no router to render. */
+  importLink?: ReactElement;
 }) => {
   const { t, i18n } = useTranslation();
   const id = useId();
@@ -184,10 +185,34 @@ export const DirectoryPage = ({
       ? brands.find(([brandId]) => brandId === picked.brandId[0])
       : undefined;
 
-  const addButton = (
-    <Button icon="plus" onClick={() => edit("new")}>
-      {t("directory.add")}
-    </Button>
+  // Import fills in a brand's yarns and colorways, so it comes first; typing a label in is the fallback.
+  const addMenu = (
+    <Menu.Root>
+      <Menu.Trigger
+        render={<Button variant="primary" icon="plus" iconEnd="chevron-down" />}
+        nativeButton
+      >
+        {t("directory.add")}
+      </Menu.Trigger>
+      <Menu.Portal>
+        <Menu.Positioner className={styles.addPositioner} side="bottom" align="end" sideOffset={8}>
+          <Menu.Popup className={styles.addPopup}>
+            {importLink && (
+              <Menu.LinkItem className={styles.addItem} render={importLink}>
+                <Icon name="catalog" size={22} />
+                <span className={styles.addLabel}>{t("directory.addMenu.catalog")}</span>
+                <span className={styles.addHint}>{t("directory.addMenu.catalogHint")}</span>
+              </Menu.LinkItem>
+            )}
+            <Menu.Item className={styles.addItem} onClick={() => edit("new")}>
+              <Icon name="manual" size={22} />
+              <span className={styles.addLabel}>{t("directory.addMenu.manual")}</span>
+              <span className={styles.addHint}>{t("directory.addMenu.manualHint")}</span>
+            </Menu.Item>
+          </Menu.Popup>
+        </Menu.Positioner>
+      </Menu.Portal>
+    </Menu.Root>
   );
 
   if (everyCount === 0 && editing !== "new")
@@ -198,8 +223,14 @@ export const DirectoryPage = ({
         mascotLabel={t("directory.emptyMascot")}
         action={
           <div className={styles.emptyActions}>
-            {importAction}
-            {addButton}
+            {importLink && (
+              <Button variant="primary" icon="catalog" render={importLink} nativeButton={false}>
+                {t("catalog.importButton")}
+              </Button>
+            )}
+            <Button icon="manual" onClick={() => edit("new")}>
+              {t("directory.addMenu.manualLong")}
+            </Button>
           </div>
         }
       >
@@ -209,13 +240,24 @@ export const DirectoryPage = ({
 
   return (
     <div className={styles.page}>
+      <div className={styles.head}>
+        <p className={styles.sum}>
+          <b className={styles.num}>{everyCount}</b>{" "}
+          {t("directory.yarnCount", { count: everyCount }).replace(/^\d+\s*/, "")}
+          {" · "}
+          <b className={styles.num}>{brands.length}</b>{" "}
+          {t("directory.brands", { count: brands.length }).replace(/^\d+\s*/, "")}
+        </p>
+        {addMenu}
+      </div>
+
       <div className={styles.tools}>
         <div className={styles.search}>
           <label className={styles.srOnly} htmlFor={`${id}-search`}>
             {t("directory.searchLabel")}
           </label>
           <span className={styles.searchIcon}>
-            <Icon name="recherche" size={22} />
+            <Icon name="search" size={22} />
           </span>
           <input
             id={`${id}-search`}
@@ -233,38 +275,38 @@ export const DirectoryPage = ({
             <span className={styles.searchClear}>
               <Button
                 variant="quiet"
-                icon="fermer"
+                icon="close"
                 aria-label={t("directory.clearSearch")}
                 onClick={() => setQuery("")}
               />
             </span>
           )}
         </div>
-        <Tabs
-          className={styles.stockTabs}
-          label={t("directory.stockLabel")}
-          items={[
-            { id: "all", label: t("directory.stock.all"), count: everyCount },
-            { id: "owned", label: t("directory.stock.owned"), count: owned },
-            { id: "none", label: t("directory.stock.none"), count: everyCount - owned },
-          ]}
-          value={stock}
-          onValueChange={(value) => setStock(value === "owned" || value === "none" ? value : "all")}
-        />
-        <div className={styles.toolsEnd}>
-          <Button
-            className={styles.filterToggle}
-            iconEnd={panelOpen ? "moins" : "plus"}
-            aria-expanded={panelOpen}
-            aria-controls={`${id}-filters`}
-            onClick={() => setPanelOpen(!panelOpen)}
-          >
-            {pickedCount > 0
-              ? t("directory.filtersCount", { count: pickedCount })
-              : t("directory.filters")}
-          </Button>
-          {importAction}
-          {addButton}
+        <Button
+          className={styles.filterToggle}
+          icon="filters"
+          aria-expanded={panelOpen}
+          aria-controls={`${id}-filters`}
+          onClick={() => setPanelOpen(!panelOpen)}
+        >
+          {pickedCount > 0
+            ? t("directory.filtersCount", { count: pickedCount })
+            : t("directory.filters")}
+        </Button>
+        <div className={styles.stockRow}>
+          <Tabs
+            className={styles.stockTabs}
+            label={t("directory.stockLabel")}
+            items={[
+              { id: "all", label: t("directory.stock.all"), count: everyCount },
+              { id: "owned", label: t("directory.stock.owned"), count: owned },
+              { id: "none", label: t("directory.stock.none"), count: everyCount - owned },
+            ]}
+            value={stock}
+            onValueChange={(value) =>
+              setStock(value === "owned" || value === "none" ? value : "all")
+            }
+          />
         </div>
       </div>
 
@@ -377,7 +419,7 @@ export const DirectoryPage = ({
                       onClick={chip.remove}
                     >
                       {chip.label}
-                      <Icon name="fermer" size={16} />
+                      <Icon name="close" size={16} />
                     </button>
                   ))}
                 </div>
@@ -422,7 +464,7 @@ export const DirectoryPage = ({
             <EmptyState
               className={styles.none}
               title={t("directory.noMatch.title")}
-              mood="reflexion"
+              mood="thinking"
               size={104}
               mascotLabel={t("directory.noMatch.mascot")}
               action={<Button onClick={clearAll}>{t("directory.noMatch.clear")}</Button>}
@@ -443,7 +485,7 @@ const LoadError = ({ onRetry }: { onRetry: () => void }) => {
       <EmptyState
         className={styles.none}
         title={t("directory.loadError.title")}
-        mood="oups"
+        mood="oops"
         size={104}
         mascotLabel={t("directory.loadError.mascot")}
         action={<Button onClick={onRetry}>{t("directory.loadError.retry")}</Button>}
@@ -466,10 +508,15 @@ export const DirectoryPageSkeleton = () => {
   return (
     <div className={styles.page}>
       <output className={styles.srOnly}>{t("directory.loading")}</output>
+      <div className={styles.head} aria-hidden="true">
+        <span className={`${styles.bone} ${styles.boneSum}`} />
+        <span className={`${styles.bone} ${styles.boneButton}`} />
+      </div>
       <div className={styles.tools} aria-hidden="true">
         <span className={`${styles.search} ${styles.bone} ${styles.boneSearch}`} />
-        <span className={`${styles.stockTabs} ${styles.bone} ${styles.boneTabs}`} />
-        <span className={`${styles.toolsEnd} ${styles.bone} ${styles.boneButton}`} />
+        <div className={styles.stockRow}>
+          <span className={`${styles.stockTabs} ${styles.bone} ${styles.boneTabs}`} />
+        </div>
       </div>
       <div className={styles.body} aria-hidden="true">
         {/* Hidden below 80rem, like the filters it stands for. */}

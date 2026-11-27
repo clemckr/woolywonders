@@ -9,6 +9,7 @@ import {
   ProjectsPageSkeleton,
 } from "#/features/projects/components/projects-page.tsx";
 import { projectQueryOptions } from "#/features/projects/hooks/use-project.ts";
+import i18n, { pageTitle } from "#/lib/i18n.ts";
 
 const decodeId = Schema.decodeUnknownOption(ProjectId);
 
@@ -23,6 +24,12 @@ export const Route = createFileRoute("/_authenticated/projects_/$projectId")({
       throw Predicate.isTagged(error, "ProjectNotFound") ? notFound() : error;
     }
     return id.value;
+  },
+  head: ({ match: { context }, loaderData }) => {
+    const name =
+      loaderData &&
+      context.queryClient.getQueryData(projectQueryOptions(loaderData).queryKey)?.name.trim();
+    return pageTitle(name || i18n.t("projects.untitled"));
   },
   pendingComponent: ProjectsPageSkeleton,
   pendingMs: 300,

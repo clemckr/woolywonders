@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Woolywonders">
+  <!-- Pelote (src/components/mascot.tsx, idle mood) on the night tile. Colours mirror tokens.css. -->
+  <defs>
+    <clipPath id="ball"><circle cx="60" cy="62" r="40"/></clipPath>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="#2a1342"/>
+  <g transform="translate(-0.6 5.1) scale(0.95)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M87 91C98 98 108 96 108 88C108 81 99 81 100 87C101 92 109 95 116 92" stroke="#9a68cc" stroke-width="4.5"/>
+    <circle cx="60" cy="62" r="40" fill="#9a68cc"/>
+    <g clip-path="url(#ball)" stroke="#7b4bae" stroke-width="2.6">
+      <ellipse cx="60" cy="62" rx="44" ry="13" transform="rotate(-32 60 62)"/>
+      <ellipse cx="60" cy="62" rx="44" ry="25" transform="rotate(-32 60 62)"/>
+      <ellipse cx="60" cy="62" rx="44" ry="36" transform="rotate(-32 60 62)"/>
+      <ellipse cx="60" cy="62" rx="44" ry="9" transform="rotate(52 60 62)"/>
+      <ellipse cx="60" cy="62" rx="44" ry="21" transform="rotate(52 60 62)"/>
+    </g>
+    <path d="M31 47A32 32 0 0 1 49 29" stroke="#c4a2e6" stroke-width="5"/>
+    <g fill="#f08db5">
+      <ellipse cx="40" cy="74" rx="5.5" ry="3.2"/>
+      <ellipse cx="80" cy="74" rx="5.5" ry="3.2"/>
+    </g>
+    <g fill="#22162d">
+      <ellipse cx="48" cy="62" rx="4.5" ry="6"/>
+      <ellipse cx="72" cy="62" rx="4.5" ry="6"/>
+    </g>
+    <g fill="#fff">
+      <circle cx="46.4" cy="59.4" r="1.6"/>
+      <circle cx="70.4" cy="59.4" r="1.6"/>
+    </g>
+    <path d="M53 74Q60 80 67 74" stroke="#22162d" stroke-width="3.2"/>
+  </g>
+</svg>

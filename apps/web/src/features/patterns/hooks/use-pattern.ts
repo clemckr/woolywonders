@@ -4,7 +4,7 @@ import type { Effect } from "effect";
 import type { TFunction } from "i18next";
 
 import { queryOptions, useMutation, useQueryClient } from "@tanstack/react-query";
-import { notFound, redirect } from "@tanstack/react-router";
+import { notFound, redirect, useRouter } from "@tanstack/react-router";
 import {
   InvalidFile,
   MAX_FILE_SIZE_BYTES,
@@ -120,6 +120,7 @@ export function useResourceChange(id: PatternId) {
 
 export function usePatternMutations() {
   const queryClient = useQueryClient();
+  const router = useRouter();
   // Projects show their Patterns' names, and a deleted Step moves their Progress.
   const invalidate = () =>
     Promise.all([
@@ -152,7 +153,11 @@ export function usePatternMutations() {
         PatternService.use((patterns) => patterns.savePattern(input.id, input.payload)),
       ),
     onSuccess: (pattern) => {
-      queryClient.setQueryData(patternQueryOptions(pattern.id).queryKey, pattern);
+      const { queryKey } = patternQueryOptions(pattern.id);
+      const renamed = queryClient.getQueryData(queryKey)?.name !== pattern.name;
+      queryClient.setQueryData(queryKey, pattern);
+      // The tab title shows the name: worked out again by the route's `head`.
+      if (renamed) void router.invalidate();
       return invalidate();
     },
   });

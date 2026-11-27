@@ -205,7 +205,7 @@ export const AddSkeinsDialog = ({
           <Dialog.Close
             className={styles.dialogClose}
             aria-label={t("directory.form.close")}
-            render={<Button variant="quiet" icon="fermer" />}
+            render={<Button variant="quiet" icon="close" />}
           />
           {target !== undefined && (
             <AddForm

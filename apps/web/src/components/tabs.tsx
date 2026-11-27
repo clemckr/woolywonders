@@ -29,7 +29,7 @@ export const Tabs = ({
     value={value}
     defaultValue={defaultValue}
     onValueChange={(id: string) => onValueChange?.(id)}
-    className={className}
+    className={className ? `${styles.root} ${className}` : styles.root}
   >
     <BaseTabs.List className={styles.list} aria-label={label}>
       {items.map((item) => (

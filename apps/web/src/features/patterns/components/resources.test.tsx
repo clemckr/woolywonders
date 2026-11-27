@@ -153,7 +153,7 @@ test("adds a file, and says what is wrong and the way out when it is refused", a
   await expect
     .element(alert)
     .toHaveTextContent(
-      "Tu as atteint la limite de 100 fichiers. Supprime un PDF ou un fichier de Ressource pour en ajouter.",
+      "Tu as atteint la limite de 100 fichiers. Supprime un PDF ou un fichier de ressource pour en ajouter.",
     );
 
   answer(409, { _tag: "ResourceLimitReached", limit: 50 });
@@ -161,7 +161,7 @@ test("adds a file, and says what is wrong and the way out when it is refused", a
   await expect
     .element(alert)
     .toHaveTextContent(
-      "Ce Modèle a atteint la limite de 50 Ressources. Supprimes-en une pour en ajouter.",
+      "Ce modèle a atteint la limite de 50 ressources. Supprimes-en une pour en ajouter.",
     );
 
   // The server names it after the file: no title is sent.
@@ -221,7 +221,7 @@ test("moves a Resource with buttons", async () => {
 test("deletes a Resource on a second click", async () => {
   const screen = await renderResources();
   await screen.getByRole("button", { name: "Supprimer Diagramme" }).click();
-  await expect.element(screen.getByText(/Cette Ressource sera supprimée/)).toBeVisible();
+  await expect.element(screen.getByText(/Cette ressource sera supprimée/)).toBeVisible();
   expect(sent).toHaveLength(0);
   answer(204);
   await screen.getByRole("button", { name: "Confirmer la suppression de Diagramme" }).click();

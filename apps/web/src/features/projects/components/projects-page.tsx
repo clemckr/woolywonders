@@ -56,7 +56,7 @@ export const ProjectsPage = () => {
       className={message.error ? patterns.alert : patterns.note}
       role={message.error ? "alert" : "status"}
     >
-      {message.error && <Icon name="erreur" size={20} />}
+      {message.error && <Icon name="error" size={20} />}
       {message.text}
     </div>
   );
@@ -154,7 +154,7 @@ export const ProjectsPageError = () => {
       <EmptyState
         className={stash.none}
         title={t("projects.loadError.title")}
-        mood="oups"
+        mood="oops"
         size={104}
         mascotLabel={t("directory.loadError.mascot")}
         action={
@@ -189,7 +189,7 @@ export const ProjectNotFoundPage = () => {
     <EmptyState
       className={stash.none}
       title={t("projects.notFound.title")}
-      mood="oups"
+      mood="oops"
       size={104}
       mascotLabel={t("directory.loadError.mascot")}
       action={

@@ -61,7 +61,7 @@ export const PatternView = ({ pattern }: { pattern: PatternJson }) => {
     <div className={styles.editor}>
       <div className={styles.bar}>
         <Link to="/patterns" className={styles.back}>
-          <Icon name="chevron-gauche" size={20} />
+          <Icon name="chevron-left" size={20} />
           {t("patterns.editor.back")}
         </Link>
         <Tag tone="patterns">{t("patterns.shared.withYou")}</Tag>

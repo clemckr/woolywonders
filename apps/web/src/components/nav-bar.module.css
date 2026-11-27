@@ -76,9 +76,9 @@
   color: var(--on-danger);
 }
 
-/* Below sm, inactive items show their icon only; the label stays for screen readers. */
+/* Below sm, items show their icon only; the label stays for screen readers. */
 @media (width < 40rem) {
-  .nav[data-placement="bottom"] .item:not([aria-current="page"]) .label {
+  .nav[data-placement="bottom"] .label {
     position: absolute;
     width: 1px;
     height: 1px;

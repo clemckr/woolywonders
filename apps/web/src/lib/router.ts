@@ -1,5 +1,6 @@
 import { createRouter } from "@tanstack/react-router";
 
+import i18n from "@/lib/i18n.ts";
 import { routeTree } from "@/routeTree.gen.ts";
 
 import { queryClient } from "./query-client.ts";
@@ -18,3 +19,6 @@ declare module "@tanstack/react-router" {
     router: typeof router;
   }
 }
+
+// Tab titles come from each route's `head`, worked out on load: a new language works them out again.
+i18n.on("languageChanged", () => void router.invalidate());

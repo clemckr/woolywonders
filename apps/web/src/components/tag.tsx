@@ -18,8 +18,8 @@ export interface TagProps {
 
 const STATUS_ICON: Partial<Record<NonNullable<TagProps["tone"]>, IconName>> = {
   success: "check",
-  warning: "alerte",
-  danger: "erreur",
+  warning: "warning",
+  danger: "error",
 };
 
 export const Tag = ({
@@ -29,7 +29,7 @@ export const Tag = ({
   className,
 }: TagProps) => (
   <span className={className ? `${styles.tag} ${className}` : styles.tag} data-tone={tone}>
-    {icon && <Icon name={icon} size={14} filled={icon === "coeur"} />}
+    {icon && <Icon name={icon} size={14} filled={icon === "heart"} />}
     {children}
   </span>
 );

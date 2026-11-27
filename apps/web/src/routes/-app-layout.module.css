@@ -37,6 +37,11 @@
   display: none;
 }
 
+/* Mobile: Account is a tab of the bottom bar; from the rail up it lives at the foot of the aside. */
+.account {
+  display: none;
+}
+
 .main {
   min-width: 0;
   padding: var(--space-5) var(--space-4) calc(120px + env(safe-area-inset-bottom));
@@ -117,6 +122,16 @@
     position: static;
   }
 
+  .nav li:has(.accountTab) {
+    display: none;
+  }
+
+  .account {
+    display: flex;
+    justify-content: center;
+    margin-top: auto;
+  }
+
   .nav ul {
     flex-direction: column;
     gap: var(--space-2);
@@ -184,6 +199,14 @@
 
   .nav ul {
     gap: var(--space-1);
+  }
+
+  .account {
+    display: block;
+  }
+
+  .account > * {
+    width: 100%;
   }
 
   /* Submenu stacks under its item. */

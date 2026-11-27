@@ -204,7 +204,7 @@ export const YarnCard = ({ item, focused, onEdit }: YarnCardProps) => {
           <Button
             variant="quiet"
             size="sm"
-            iconEnd="chevron-droite"
+            iconEnd="chevron-right"
             aria-expanded={false}
             onClick={() => setOpen(true)}
           >
@@ -375,7 +375,7 @@ const ColorwaySheet = ({ colorway, stock, onClose }: ColorwaySheetProps) => {
         <Button
           variant="quiet"
           size="sm"
-          icon="fermer"
+          icon="close"
           aria-label={t("directory.detail.close", { name: colorway.name })}
           onClick={onClose}
         />

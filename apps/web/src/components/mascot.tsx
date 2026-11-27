@@ -4,7 +4,7 @@ import { useId } from "react";
 
 import styles from "./mascot.module.css";
 
-export type Mood = "idle" | "joie" | "reflexion" | "oups" | "dodo" | "focus";
+export type Mood = "idle" | "joy" | "thinking" | "oops" | "sleep" | "focus";
 
 const openEyes = (
   <>
@@ -17,13 +17,13 @@ const openEyes = (
 
 const EYES: Record<Mood, ReactNode> = {
   idle: openEyes,
-  joie: (
+  joy: (
     <>
       <path className={styles.line} d="M43 63 Q48 56 53 63" />
       <path className={styles.line} d="M67 63 Q72 56 77 63" />
     </>
   ),
-  reflexion: (
+  thinking: (
     <>
       <ellipse className={styles.fill} cx="50" cy="60" rx="4.2" ry="5.6" />
       <ellipse className={styles.fill} cx="74" cy="60" rx="4.2" ry="5.6" />
@@ -31,7 +31,7 @@ const EYES: Record<Mood, ReactNode> = {
       <circle className={styles.glint} cx="75.4" cy="57.6" r="1.5" />
     </>
   ),
-  oups: (
+  oops: (
     <>
       <ellipse className={styles.fill} cx="48" cy="63" rx="5" ry="5.6" />
       <ellipse className={styles.fill} cx="72" cy="63" rx="5" ry="5.6" />
@@ -39,7 +39,7 @@ const EYES: Record<Mood, ReactNode> = {
       <circle className={styles.glint} cx="70.2" cy="60.8" r="1.7" />
     </>
   ),
-  dodo: (
+  sleep: (
     <>
       <path className={styles.line} d="M43 62 Q48 66 53 62" />
       <path className={styles.line} d="M67 62 Q72 66 77 62" />
@@ -57,20 +57,20 @@ const EYES: Record<Mood, ReactNode> = {
 
 const MOUTHS: Record<Mood, ReactNode> = {
   idle: <path className={styles.line} d="M53 74 Q60 80 67 74" />,
-  joie: (
+  joy: (
     <>
       <path className={styles.fill} d="M51 72 Q60 87 69 72 Z" />
       <ellipse className={styles.cheek} cx="60" cy="79" rx="4" ry="2.4" />
     </>
   ),
-  reflexion: <path className={styles.line} d="M55 76 Q61 73.5 66 77" />,
-  oups: <path className={styles.line} d="M49 77 q2.75 -3 5.5 0 t5.5 0 t5.5 0 t5.5 0" />,
-  dodo: <path className={styles.line} d="M56 76 Q60 79 64 76" />,
+  thinking: <path className={styles.line} d="M55 76 Q61 73.5 66 77" />,
+  oops: <path className={styles.line} d="M49 77 q2.75 -3 5.5 0 t5.5 0 t5.5 0 t5.5 0" />,
+  sleep: <path className={styles.line} d="M56 76 Q60 79 64 76" />,
   focus: <path className={styles.line} d="M54 75 Q60 78.5 66 75" />,
 };
 
 const EXTRAS: Partial<Record<Mood, ReactNode>> = {
-  reflexion: (
+  thinking: (
     <>
       <path className={styles.line} d="M66 50 Q72 45.5 78 48.5" />
       <g className={styles.dots}>
@@ -80,13 +80,13 @@ const EXTRAS: Partial<Record<Mood, ReactNode>> = {
       </g>
     </>
   ),
-  oups: (
+  oops: (
     <>
       <path className={styles.line} d="M42 53 L52 50.5" />
       <path className={styles.line} d="M68 50.5 L78 53" />
     </>
   ),
-  dodo: (
+  sleep: (
     <g className={styles.zz}>
       <path className={styles.line} d="M88 31 h8 l-8 9 h8" />
       <path className={styles.line} d="M101 18 h5.5 l-5.5 6.5 h5.5" />
