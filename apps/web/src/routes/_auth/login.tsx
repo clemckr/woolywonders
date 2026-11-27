@@ -62,7 +62,7 @@ const LoginPage = () => {
           mascot={
             failed && (
               <Mascot
-                mood="oups"
+                mood="oops"
                 size={64}
                 label={t("auth.mascotOups")}
                 className={styles.mobileOnly}

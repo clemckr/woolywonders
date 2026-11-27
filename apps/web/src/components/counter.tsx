@@ -49,7 +49,7 @@ export const Counter = ({
           className={styles.button}
           aria-label={t("ui.counter.decrement", { step })}
         >
-          <Icon name="moins" size={20} />
+          <Icon name="minus" size={20} />
         </NumberField.Decrement>
         <span className={styles.value}>
           <NumberField.Input className={styles.input} aria-label={label} />

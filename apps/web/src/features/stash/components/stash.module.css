@@ -1,4 +1,4 @@
-/* Laines › Stock: a card per colorway, a shelf per dye lot. */
+/* Yarn › Stash: a card per colorway, a shelf per dye lot. */
 .page {
   display: flex;
   flex-direction: column;
@@ -239,7 +239,7 @@
   gap: var(--space-1);
 }
 
-.bain {
+.dyeLot {
   padding-left: var(--space-1);
   font: var(--type-caption);
   color: var(--ink-muted);

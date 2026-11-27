@@ -17,7 +17,7 @@ export const AccountMenu = () => {
     <Popover.Root>
       <Popover.Trigger className={styles.trigger} aria-label={t("nav.accountMenu")}>
         <span className={styles.avatar} aria-hidden="true">
-          {email.charAt(0).toUpperCase() || <Icon name="compte" size={20} />}
+          {email.charAt(0).toUpperCase() || <Icon name="account" size={20} />}
         </span>
         <span className={styles.email}>{email}</span>
       </Popover.Trigger>

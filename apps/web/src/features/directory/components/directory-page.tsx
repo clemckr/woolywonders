@@ -63,7 +63,7 @@ const Check = ({ label, count, checked, onToggle }: CheckProps) => (
   </label>
 );
 
-/** Laines › Répertoire: search, filters and the directory's yarns, each editable in place. */
+/** Yarn › Directory: search, filters and the directory's yarns, each editable in place. */
 export const DirectoryPage = ({
   focusedYarnId,
   importLink,
@@ -189,7 +189,7 @@ export const DirectoryPage = ({
   const addMenu = (
     <Menu.Root>
       <Menu.Trigger
-        render={<Button variant="primary" icon="plus" iconEnd="chevron-bas" />}
+        render={<Button variant="primary" icon="plus" iconEnd="chevron-down" />}
         nativeButton
       >
         {t("directory.add")}
@@ -199,13 +199,13 @@ export const DirectoryPage = ({
           <Menu.Popup className={styles.addPopup}>
             {importLink && (
               <Menu.LinkItem className={styles.addItem} render={importLink}>
-                <Icon name="catalogue" size={22} />
+                <Icon name="catalog" size={22} />
                 <span className={styles.addLabel}>{t("directory.addMenu.catalog")}</span>
                 <span className={styles.addHint}>{t("directory.addMenu.catalogHint")}</span>
               </Menu.LinkItem>
             )}
             <Menu.Item className={styles.addItem} onClick={() => edit("new")}>
-              <Icon name="a-la-main" size={22} />
+              <Icon name="manual" size={22} />
               <span className={styles.addLabel}>{t("directory.addMenu.manual")}</span>
               <span className={styles.addHint}>{t("directory.addMenu.manualHint")}</span>
             </Menu.Item>
@@ -224,11 +224,11 @@ export const DirectoryPage = ({
         action={
           <div className={styles.emptyActions}>
             {importLink && (
-              <Button variant="primary" icon="catalogue" render={importLink} nativeButton={false}>
+              <Button variant="primary" icon="catalog" render={importLink} nativeButton={false}>
                 {t("catalog.importButton")}
               </Button>
             )}
-            <Button icon="a-la-main" onClick={() => edit("new")}>
+            <Button icon="manual" onClick={() => edit("new")}>
               {t("directory.addMenu.manualLong")}
             </Button>
           </div>
@@ -257,7 +257,7 @@ export const DirectoryPage = ({
             {t("directory.searchLabel")}
           </label>
           <span className={styles.searchIcon}>
-            <Icon name="recherche" size={22} />
+            <Icon name="search" size={22} />
           </span>
           <input
             id={`${id}-search`}
@@ -275,7 +275,7 @@ export const DirectoryPage = ({
             <span className={styles.searchClear}>
               <Button
                 variant="quiet"
-                icon="fermer"
+                icon="close"
                 aria-label={t("directory.clearSearch")}
                 onClick={() => setQuery("")}
               />
@@ -284,7 +284,7 @@ export const DirectoryPage = ({
         </div>
         <Button
           className={styles.filterToggle}
-          icon="filtres"
+          icon="filters"
           aria-expanded={panelOpen}
           aria-controls={`${id}-filters`}
           onClick={() => setPanelOpen(!panelOpen)}
@@ -419,7 +419,7 @@ export const DirectoryPage = ({
                       onClick={chip.remove}
                     >
                       {chip.label}
-                      <Icon name="fermer" size={16} />
+                      <Icon name="close" size={16} />
                     </button>
                   ))}
                 </div>
@@ -464,7 +464,7 @@ export const DirectoryPage = ({
             <EmptyState
               className={styles.none}
               title={t("directory.noMatch.title")}
-              mood="reflexion"
+              mood="thinking"
               size={104}
               mascotLabel={t("directory.noMatch.mascot")}
               action={<Button onClick={clearAll}>{t("directory.noMatch.clear")}</Button>}
@@ -485,7 +485,7 @@ const LoadError = ({ onRetry }: { onRetry: () => void }) => {
       <EmptyState
         className={styles.none}
         title={t("directory.loadError.title")}
-        mood="oups"
+        mood="oops"
         size={104}
         mascotLabel={t("directory.loadError.mascot")}
         action={<Button onClick={onRetry}>{t("directory.loadError.retry")}</Button>}

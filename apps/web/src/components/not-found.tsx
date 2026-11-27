@@ -14,12 +14,7 @@ export const NotFound = () => {
       <div className={styles.content}>
         <p className={styles.code} aria-hidden="true">
           <span>4</span>
-          <Mascot
-            mood="reflexion"
-            size={172}
-            label={t("notFound.mascot")}
-            className={styles.zero}
-          />
+          <Mascot mood="thinking" size={172} label={t("notFound.mascot")} className={styles.zero} />
           <span>4</span>
         </p>
         <h1 className={styles.title}>{t("notFound.title")}</h1>

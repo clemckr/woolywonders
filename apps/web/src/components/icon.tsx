@@ -36,7 +36,7 @@ const custom = (children: ReactNode) => (props: SVGProps<SVGSVGElement>) => (
 );
 
 const ICONS = {
-  laine: custom(
+  yarn: custom(
     <>
       <circle cx="11" cy="11" r="7.5" />
       <path d="M4.6 8.2c3.6 1.6 8.8 1.8 13.2.2" />
@@ -52,30 +52,30 @@ const ICONS = {
     </>,
   ),
   pattern: FileText,
-  projet: Handbag,
+  project: Handbag,
   plus: Plus,
-  moins: Minus,
+  minus: Minus,
   check: Check,
-  alerte: TriangleAlert,
-  erreur: OctagonX,
+  warning: TriangleAlert,
+  error: OctagonX,
   info: Info,
-  coeur: Heart,
-  recherche: Search,
-  "chevron-gauche": ChevronLeft,
-  "chevron-droite": ChevronRight,
-  "chevron-bas": ChevronDown,
-  filtres: SlidersHorizontal,
-  catalogue: LibraryBig,
-  "a-la-main": PencilLine,
+  heart: Heart,
+  search: Search,
+  "chevron-left": ChevronLeft,
+  "chevron-right": ChevronRight,
+  "chevron-down": ChevronDown,
+  filters: SlidersHorizontal,
+  catalog: LibraryBig,
+  manual: PencilLine,
   focus: Eye,
-  stock: Package,
-  lecture: Play,
-  fermer: X,
-  monter: ArrowUp,
-  descendre: ArrowDown,
-  "remise-a-zero": RotateCcw,
-  compte: User,
-  deconnexion: LogOut,
+  stash: Package,
+  play: Play,
+  close: X,
+  "move-up": ArrowUp,
+  "move-down": ArrowDown,
+  reset: RotateCcw,
+  account: User,
+  "sign-out": LogOut,
 };
 
 export type IconName = keyof typeof ICONS;
@@ -83,7 +83,7 @@ export type IconName = keyof typeof ICONS;
 export interface IconProps {
   name: IconName;
   size?: number;
-  /** Fills the shape (e.g. `coeur` when in the wishlist). */
+  /** Fills the shape (e.g. `heart` when in the wishlist). */
   filled?: boolean;
   /** Accessible name; without it the icon is decorative. */
   title?: string;

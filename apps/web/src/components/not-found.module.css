@@ -14,7 +14,7 @@
   text-align: center;
 }
 
-/* « 4 Pelote 4 »: the mascot stands in for the zero, on the numerals' baseline. */
+/* “4 Pelote 4”: the mascot stands in for the zero, on the numerals' baseline. */
 .code {
   display: flex;
   align-items: center;

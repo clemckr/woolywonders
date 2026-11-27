@@ -58,7 +58,7 @@ export const FilImage = ({ colorway }: { colorway: ColorwayGroup["colorway"] }) 
   );
 };
 
-/** Laines › Stock: one card per colorway, its skeins on a shelf per dye lot. */
+/** Yarn › Stash: one card per colorway, its skeins on a shelf per dye lot. */
 export const StashPage = ({ search }: { search: Parameters<typeof useStash>[0] }) => {
   const { t, i18n } = useTranslation();
   const id = useId();
@@ -133,7 +133,7 @@ export const StashPage = ({ search }: { search: Parameters<typeof useStash>[0] }
             {t("stash.search")}
           </label>
           <span className={styles.searchIcon}>
-            <Icon name="recherche" size={22} />
+            <Icon name="search" size={22} />
           </span>
           <input
             id={`${id}-search`}
@@ -208,7 +208,7 @@ export const StashPage = ({ search }: { search: Parameters<typeof useStash>[0] }
               <div className={styles.shelves}>
                 {group.dyeLots.map((lot) => (
                   <div key={lot.key} className={styles.shelf}>
-                    <span className={styles.bain}>{format.dyeLot(lot.dyeLot)}</span>
+                    <span className={styles.dyeLot}>{format.dyeLot(lot.dyeLot)}</span>
                     <div className={styles.shelfRow}>
                       {lot.skeins.map((skein) => {
                         number += 1;
@@ -320,7 +320,7 @@ export const StashPage = ({ search }: { search: Parameters<typeof useStash>[0] }
                     <Button
                       variant="danger"
                       size="sm"
-                      icon="moins"
+                      icon="minus"
                       disabled={stash.removePending}
                       onClick={() => stash.removeSkein(selected.skein)}
                     >
@@ -329,7 +329,7 @@ export const StashPage = ({ search }: { search: Parameters<typeof useStash>[0] }
                     <Button
                       variant="quiet"
                       size="sm"
-                      icon="fermer"
+                      icon="close"
                       aria-label={t("stash.close")}
                       onClick={() => setPicked(undefined)}
                     />
@@ -368,7 +368,7 @@ export const StashPage = ({ search }: { search: Parameters<typeof useStash>[0] }
                     <Button
                       variant="quiet"
                       size="sm"
-                      icon="fermer"
+                      icon="close"
                       aria-label={t("stash.close")}
                       onClick={() => setLotFor(undefined)}
                     />
@@ -411,7 +411,7 @@ const LoadError = ({ onRetry }: { onRetry: () => void }) => {
       <EmptyState
         className={styles.none}
         title={t("stash.loadError.title")}
-        mood="oups"
+        mood="oops"
         size={104}
         mascotLabel={t("directory.loadError.mascot")}
         action={<Button onClick={onRetry}>{t("directory.loadError.retry")}</Button>}

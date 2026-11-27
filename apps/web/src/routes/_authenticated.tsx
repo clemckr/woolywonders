@@ -19,7 +19,7 @@ import styles from "./-app-layout.module.css";
 const SECTIONS = [
   {
     id: "laines",
-    icon: "laine",
+    icon: "yarn",
     hue: "laines",
     label: "nav.yarn",
     title: "nav.yarnTitle",
@@ -44,7 +44,7 @@ const SECTIONS = [
   },
   {
     id: "projets",
-    icon: "projet",
+    icon: "project",
     hue: "projets",
     label: "nav.projects",
     title: "nav.projectsTitle",
@@ -111,7 +111,7 @@ const AppLayout = () => {
           ))}
           <NavBarItem
             render={<Link to="/account" className={styles.accountTab} />}
-            icon="compte"
+            icon="account"
             label={t("nav.account")}
             active={account}
           />

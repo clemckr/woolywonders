@@ -267,7 +267,7 @@ export function useAddSkeins(options: {
 
   const values = useStore(form.store, (state) => state.values);
 
-  // "Nouveau bain pour Ecru." or the skeins already in that dye lot.
+  // "New dye lot for Ecru." or the skeins already in that dye lot.
   const dyeLotDescription = (() => {
     if (!choice) return undefined;
     const lot = dyeLotKey(toDyeLot(values.dyeLot));

@@ -71,7 +71,7 @@ export const Field = ({
       </div>
       {error ? (
         <BaseField.Error className={styles.error} match>
-          <Icon name="erreur" size={16} />
+          <Icon name="error" size={16} />
           {error}
         </BaseField.Error>
       ) : (

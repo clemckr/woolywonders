@@ -52,14 +52,14 @@ export const SharePattern = ({ pattern }: { pattern: PatternJson }) => {
             <Dialog.Close
               className={stash.dialogClose}
               aria-label={t("directory.form.close")}
-              render={<Button variant="quiet" icon="fermer" />}
+              render={<Button variant="quiet" icon="close" />}
             />
             <Dialog.Title className={stash.dialogTitle}>
               {t("patterns.share.title", pattern)}
             </Dialog.Title>
             {failure && (
               <div className={styles.alert} role="alert">
-                <Icon name="erreur" size={20} />
+                <Icon name="error" size={20} />
                 {failure}
               </div>
             )}
@@ -131,7 +131,7 @@ export const ShareLinkNotFoundPage = () => {
     <EmptyState
       className={stash.none}
       title={t("patterns.shareLink.notFound.title")}
-      mood="oups"
+      mood="oops"
       size={104}
       mascotLabel={t("directory.loadError.mascot")}
       action={

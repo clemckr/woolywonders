@@ -53,7 +53,7 @@ const ForgotPasswordPage = () => {
     <>
       <AuthTopBar>
         <Link to="/login" className={styles.back} aria-label={t("auth.back")}>
-          <Icon name="chevron-gauche" />
+          <Icon name="chevron-left" />
         </Link>
       </AuthTopBar>
       <div className={styles.body}>

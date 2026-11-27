@@ -126,7 +126,7 @@ const SearchBox = ({
     <label className={styles.srOnly} htmlFor={id}>
       {label}
     </label>
-    <Icon name="recherche" size={20} />
+    <Icon name="search" size={20} />
     <input
       id={id}
       type="search"
@@ -163,7 +163,7 @@ const Panel = ({
   </section>
 );
 
-/** Laines › Répertoire › Importer: catalog, yarn, colorways, then review, the selection kept across steps. */
+/** Yarn › Directory › Import: catalog, yarn, colorways, then review, the selection kept across steps. */
 export const ImportPage = ({ search }: { search: ImportSearch }) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -234,7 +234,7 @@ export const ImportPage = ({ search }: { search: ImportSearch }) => {
     return (
       <div className={styles.page}>
         <div className={`${styles.panel} ${styles.done}`}>
-          <Mascot mood="joie" size={112} label={t("catalog.doneMascot")} />
+          <Mascot mood="joy" size={112} label={t("catalog.doneMascot")} />
           <h2 className={styles.panelTitle}>{t("catalog.done", { count: imported })}</h2>
           <p className={styles.muted}>{t("catalog.doneText")}</p>
           <div className={styles.doneActions}>
@@ -258,7 +258,7 @@ export const ImportPage = ({ search }: { search: ImportSearch }) => {
     <div className={styles.page}>
       <header className={styles.top}>
         <Link to="/directory" className={styles.backLink}>
-          <Icon name="chevron-gauche" size={20} />
+          <Icon name="chevron-left" size={20} />
           {t("catalog.backToDirectory")}
         </Link>
       </header>
@@ -402,7 +402,7 @@ const CatalogStep = ({
                     }),
                   )}
                 />
-                <Icon name="chevron-droite" size={20} />
+                <Icon name="chevron-right" size={20} />
               </button>
             </li>
           ))}
@@ -490,7 +490,7 @@ const YarnStep = ({
                     <span>{t("catalog.colorwayCount", { count: item.colorwayCount })}</span>
                   )}
                 </span>
-                <Icon name="chevron-droite" size={20} />
+                <Icon name="chevron-right" size={20} />
               </button>
             </li>
           ))}
@@ -703,7 +703,7 @@ const ColorwayStep = ({
       <Bar count={selection.picks.length}>
         <Button
           variant="quiet"
-          icon="chevron-gauche"
+          icon="chevron-left"
           aria-label={t("catalog.back")}
           onClick={onBack}
         />
@@ -742,7 +742,7 @@ const ReviewStep = ({
     return (
       <Panel titleId={titleId} title={t("catalog.q4")}>
         <EmptyState
-          mood="reflexion"
+          mood="thinking"
           title={t("catalog.emptySelection")}
           mascotLabel={t("catalog.emptyMascot")}
           action={
@@ -762,7 +762,7 @@ const ReviewStep = ({
       </p>
       {failure && (
         <p className={styles.error} role="alert">
-          <Icon name="erreur" size={20} />
+          <Icon name="error" size={20} />
           {failure}
         </p>
       )}
@@ -794,7 +794,7 @@ const ReviewStep = ({
                       aria-label={t("catalog.remove", { name: pick.name })}
                       onClick={() => selection.remove(new Set<CatalogColorwayId>([pick.id]))}
                     >
-                      <Icon name="fermer" size={16} />
+                      <Icon name="close" size={16} />
                     </button>
                   </li>
                 ))}
@@ -806,7 +806,7 @@ const ReviewStep = ({
       <Bar count={selection.picks.length}>
         <Button
           variant="quiet"
-          icon="chevron-gauche"
+          icon="chevron-left"
           aria-label={t("catalog.back")}
           onClick={onBack}
         />

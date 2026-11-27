@@ -65,7 +65,7 @@ export const FollowPattern = ({ pattern }: { pattern: { id: PatternId; name: str
 
   return (
     <>
-      <Button icon="lecture" disabled={busy} aria-expanded={holding !== undefined} onClick={follow}>
+      <Button icon="play" disabled={busy} aria-expanded={holding !== undefined} onClick={follow}>
         {t("projects.detail.follow")}
       </Button>
       {failure && (

@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import styles from "./yarn-weight.module.css";
 
-/** A yarn weight as a strand of its thickness, its number and its name: « 4 · Moyen ». */
+/** A yarn weight as a strand of its thickness, its number and its name: “4 · Medium”. */
 export const YarnWeight = ({ weight }: { weight: typeof Weight.Type }) => {
   const { t } = useTranslation();
   const number = Weight.literals.indexOf(weight);

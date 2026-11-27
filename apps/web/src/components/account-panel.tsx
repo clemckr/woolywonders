@@ -76,7 +76,7 @@ export const AccountPanel = () => {
 
       <Button
         variant="quiet"
-        icon="deconnexion"
+        icon="sign-out"
         className={styles.signOut}
         disabled={signOut.isPending}
         onClick={() =>

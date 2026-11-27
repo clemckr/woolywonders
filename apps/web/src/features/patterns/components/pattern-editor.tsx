@@ -108,7 +108,7 @@ const Editor = ({ pattern }: { pattern: PatternJson }) => {
     <div className={styles.editor}>
       <div className={styles.bar}>
         <Link to="/patterns" className={styles.back}>
-          <Icon name="chevron-gauche" size={20} />
+          <Icon name="chevron-left" size={20} />
           {t("patterns.editor.back")}
         </Link>
         <output className={styles.status} data-dirty={dirty || undefined}>
@@ -154,7 +154,7 @@ const Editor = ({ pattern }: { pattern: PatternJson }) => {
       </div>
       {failure && (
         <div className={styles.alert} role="alert">
-          <Icon name="erreur" size={20} />
+          <Icon name="error" size={20} />
           {failure}
         </div>
       )}
@@ -258,7 +258,7 @@ const YarnFields = ({ yarns, onChange }: YarnFieldsProps) => {
             <Button
               variant="quiet"
               size="sm"
-              icon="fermer"
+              icon="close"
               aria-label={t("patterns.yarns.remove", { label })}
               onClick={() => onChange(yarns.filter((other) => other !== yarn))}
             />
@@ -368,7 +368,7 @@ const AliasFields = ({ aliases, analysis, onChange }: AliasFieldsProps) => {
             <Button
               variant="quiet"
               size="sm"
-              icon="fermer"
+              icon="close"
               aria-label={t("patterns.aliases.remove", { name })}
               onClick={() => onChange(aliases.filter((other) => other !== alias))}
             />
@@ -414,7 +414,7 @@ export const PatternNotFoundPage = () => {
     <EmptyState
       className={stash.none}
       title={t("patterns.notFound.title")}
-      mood="oups"
+      mood="oops"
       size={104}
       mascotLabel={t("directory.loadError.mascot")}
       action={

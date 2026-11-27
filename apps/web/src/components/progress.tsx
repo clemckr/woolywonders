@@ -55,7 +55,7 @@ export interface ProgressProps {
   tone?: Hue;
   size?: "sm" | "lg";
   label?: string;
-  /** Written value, e.g. « Rang 14 sur 32 ». Defaults to a percentage. */
+  /** Written value, e.g. “Row 14 of 32”. Defaults to a percentage. */
   valueText?: string;
   /** On a `night` background (Focus mode). */
   night?: boolean;

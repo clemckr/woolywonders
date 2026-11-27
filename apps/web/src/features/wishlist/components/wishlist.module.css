@@ -1,4 +1,4 @@
-/* Laines › Wishlist: a card per wish. Dialogs, search and toast share the Stock's styles. */
+/* Yarn › Wishlist: a card per wish. Dialogs, search and toast share the stash's styles. */
 .row {
   display: grid;
   grid-template-columns: 80px minmax(200px, 1fr) auto auto;
