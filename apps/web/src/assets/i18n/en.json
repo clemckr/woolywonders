@@ -327,7 +327,7 @@
       "dyeLot": "Dye lot",
       "dyeLotPlaceholder": "E.g. 4710",
       "count": "Number of skeins",
-      "countInvalid": "Between 1 and 99 skeins.",
+      "countInvalid": "A whole number between 1 and 99.",
       "remaining": "Remaining",
       "submit_one": "Add {{count}} skein",
       "submit_other": "Add {{count}} skeins",
@@ -407,7 +407,7 @@
     "added": "{{colorway}} added to wishlist.",
     "add": {
       "title": "Add a wish",
-      "quantityInvalid": "Between 1 and 999 skeins.",
+      "quantityInvalid": "A whole number between 1 and 999.",
       "submit_one": "Wish for {{count}} skein",
       "submit_other": "Wish for {{count}} skeins"
     },
