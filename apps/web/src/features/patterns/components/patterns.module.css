@@ -303,6 +303,8 @@
 .step {
   grid-template-columns: 92px minmax(0, 1fr) 64px 64px auto;
   min-height: 44px;
+  /* Room above the Step's field, so its focus ring clears the row's top border. */
+  padding-top: var(--space-1);
 
   &[data-active] {
     background: var(--primary-soft);
