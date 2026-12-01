@@ -374,7 +374,7 @@
     "lotNumber": "Dye lot number",
     "lotRequired": "Enter the dye lot number.",
     "lotExists": "This dye lot exists: add the skein to its shelf.",
-    "lotHint": "The number is on the label, next to the colorway. The dye lot starts with one full skein.",
+    "lotHint": "The number is on the label, next to the colorway. The added skeins are full.",
     "newLotTitle": "New dye lot of {{name}}",
     "addLot": "Add the dye lot",
     "close": "Close",

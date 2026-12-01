@@ -199,13 +199,20 @@ export function useStash(search: StashSearch) {
   };
 }
 
-// One full skein added straight to a dye lot, from the list.
+// Full skeins added straight to a dye lot, from the list: one by default.
 export function useQuickAdd(onAdded: (added: ReadonlyArray<SkeinJson>) => void) {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (input: { colorwayId: ColorwayId; dyeLot: Option.Option<string> }) =>
+    mutationFn: ({
+      count = 1,
+      ...input
+    }: {
+      colorwayId: ColorwayId;
+      dyeLot: Option.Option<string>;
+      count?: number;
+    }) =>
       runtime.runPromise(
-        StashService.use((stash) => stash.addSkeins({ ...input, remaining: 100, count: 1 })),
+        StashService.use((stash) => stash.addSkeins({ ...input, remaining: 100, count })),
       ),
     onSuccess: onAdded,
     onSettled: () => queryClient.invalidateQueries({ queryKey: ["skeins"] }),

@@ -21,7 +21,12 @@ import {
   useUnitFormat,
 } from "#/features/directory/hooks/use-yarn.ts";
 import { formatComposition } from "#/features/directory/lib/form-values.ts";
-import { useQuickAdd, useStash, useStashFormat } from "#/features/stash/hooks/use-skein.ts";
+import {
+  decodeCount,
+  useQuickAdd,
+  useStash,
+  useStashFormat,
+} from "#/features/stash/hooks/use-skein.ts";
 import { remainingValues } from "#/features/stash/lib/stash-groups.ts";
 
 import { AddSkeinsDialog, LevelButton, shadeOf } from "./add-skeins-dialog.tsx";
@@ -74,6 +79,7 @@ export const StashPage = ({ search }: { search: Parameters<typeof useStash>[0] }
   const [lotFor, setLotFor] = useState<ColorwayId>();
   const [lotValue, setLotValue] = useState("");
   const [lotError, setLotError] = useState<string>();
+  const [lotCount, setLotCount] = useState("1");
   const [adding, setAdding] = useState<"new">();
 
   const groups = stash.groups.filter(
@@ -110,7 +116,13 @@ export const StashPage = ({ search }: { search: Parameters<typeof useStash>[0] }
     const name = lotValue.trim();
     if (!name) return setLotError(t("stash.lotRequired"));
     if (group.dyeLots.some((lot) => lot.key === name)) return setLotError(t("stash.lotExists"));
-    quickAdd.mutate({ colorwayId: group.colorway.id, dyeLot: Option.some(name) });
+    const count = decodeCount(lotCount);
+    if (Option.isNone(count)) return;
+    quickAdd.mutate({
+      colorwayId: group.colorway.id,
+      dyeLot: Option.some(name),
+      count: count.value,
+    });
     setLotFor(undefined);
   };
 
@@ -275,6 +287,7 @@ export const StashPage = ({ search }: { search: Parameters<typeof useStash>[0] }
                     onClick={() => {
                       setLotFor(group.colorway.id);
                       setLotValue("");
+                      setLotCount("1");
                       setLotError(undefined);
                       setPicked(undefined);
                     }}
@@ -360,6 +373,16 @@ export const StashPage = ({ search }: { search: Parameters<typeof useStash>[0] }
                       setLotValue(event.target.value);
                       setLotError(undefined);
                     }}
+                  />
+                  <Field
+                    className={styles.lotField}
+                    label={t("stash.add.count")}
+                    inputMode="numeric"
+                    value={lotCount}
+                    error={
+                      Option.isNone(decodeCount(lotCount)) ? t("stash.add.countInvalid") : undefined
+                    }
+                    onChange={(event) => setLotCount(event.target.value)}
                   />
                   <div className={styles.editorActions}>
                     <Button type="submit" variant="secondary" size="sm" icon="plus">

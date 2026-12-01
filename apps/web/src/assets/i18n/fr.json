@@ -374,7 +374,7 @@
     "lotNumber": "Numéro de bain",
     "lotRequired": "Indique le numéro de bain.",
     "lotExists": "Ce bain existe déjà : ajoute la pelote sur son étagère.",
-    "lotHint": "Le numéro de bain est sur l’étiquette, à côté du coloris. Le bain commence avec une pelote pleine.",
+    "lotHint": "Le numéro de bain est sur l’étiquette, à côté du coloris. Les pelotes ajoutées sont pleines.",
     "newLotTitle": "Nouveau bain de {{name}}",
     "addLot": "Ajouter le bain",
     "close": "Fermer",
