@@ -52,10 +52,15 @@ export class StashService extends Context.Service<StashService>()(
           { concurrency: 2 },
         );
         const byId = new Map(yarns.map((row) => [row.yarn.id, row]));
-        return colorways.flatMap((colorway): Array<ColorwayChoice> => {
-          const row = byId.get(colorway.yarnId);
-          return row ? [{ colorway, yarnName: row.yarn.name, brandName: row.brandName }] : [];
-        });
+        // A to Z, like the directory; the API lists the newest first.
+        return colorways
+          .flatMap((colorway): Array<ColorwayChoice> => {
+            const row = byId.get(colorway.yarnId);
+            return row ? [{ colorway, yarnName: row.yarn.name, brandName: row.brandName }] : [];
+          })
+          .toSorted((a, b) =>
+            a.colorway.name.localeCompare(b.colorway.name, undefined, { numeric: true }),
+          );
       });
 
       const removeSkeins = (ids: ReadonlyArray<SkeinId>) =>
@@ -64,22 +69,13 @@ export class StashService extends Context.Service<StashService>()(
           discard: true,
         });
 
-      // Creates `count` identical skeins. A failure deletes the ones already
-      // created, so retrying does not add them twice.
-      const addSkeins = Effect.fnUntraced(function* (input: {
+      // Creates `count` identical skeins in one request: all of them or none.
+      const addSkeins = (input: {
         colorwayId: ColorwayId;
         dyeLot: Option.Option<string>;
         remaining: typeof Remaining.Type;
         count: number;
-      }) {
-        const { count, ...skein } = input;
-        const created: Array<SkeinJson> = [];
-        return yield* Effect.forEach(Array.from({ length: count }), () =>
-          api.skeins
-            .create({ payload: { ...skein, notes: Option.none() } })
-            .pipe(Effect.tap((saved) => Effect.sync(() => created.push(saved)))),
-        ).pipe(Effect.onError(() => removeSkeins(created.map(({ id }) => id)).pipe(Effect.ignore)));
-      });
+      }) => api.skeins.createMany({ payload: { ...input, notes: Option.none() } });
 
       const setRemaining = (skein: SkeinJson, remaining: typeof Remaining.Type) =>
         api.skeins.update({

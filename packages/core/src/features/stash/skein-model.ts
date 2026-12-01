@@ -31,6 +31,15 @@ export class Skein extends Model.Class<Skein>("Skein")({
   updatedAt: Model.DateTimeUpdateFromDate,
 }) {}
 
+export const MAX_SKEINS_PER_ADD = 99;
+
+// `count` identical skeins, created together: all of them or none.
+export const SkeinCreateMany = Schema.Struct({
+  ...Skein.jsonCreate.fields,
+  count: Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: MAX_SKEINS_PER_ADD })),
+});
+export type SkeinCreateMany = typeof SkeinCreateMany.Type;
+
 export class SkeinNotFound extends Schema.TaggedError<SkeinNotFound>()(
   "SkeinNotFound",
   { id: SkeinId },

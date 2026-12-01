@@ -149,7 +149,6 @@
         "deleteDescription": "Ses photos seront supprimées aussi. C’est définitif."
       }
     },
-    "lede": "Toutes tes marques, leurs fils et leurs coloris, que tu les aies en stock ou non.",
     "searchLabel": "Rechercher un fil, une marque ou un coloris",
     "searchPlaceholder": "Fil, marque, coloris ou couleur",
     "clearSearch": "Effacer la recherche",
@@ -328,7 +327,7 @@
       "dyeLot": "Bain",
       "dyeLotPlaceholder": "Ex. 4710",
       "count": "Nombre de pelotes",
-      "countInvalid": "Entre 1 et 99 pelotes.",
+      "countInvalid": "Un nombre entier entre 1 et 99.",
       "remaining": "Restant",
       "submit_one": "Ajouter {{count}} pelote",
       "submit_other": "Ajouter {{count}} pelotes",
@@ -375,7 +374,7 @@
     "lotNumber": "Numéro de bain",
     "lotRequired": "Indique le numéro de bain.",
     "lotExists": "Ce bain existe déjà : ajoute la pelote sur son étagère.",
-    "lotHint": "Le numéro de bain est sur l’étiquette, à côté du coloris. Le bain commence avec une pelote pleine.",
+    "lotHint": "Le numéro de bain est sur l’étiquette, à côté du coloris. Les pelotes ajoutées sont pleines.",
     "newLotTitle": "Nouveau bain de {{name}}",
     "addLot": "Ajouter le bain",
     "close": "Fermer",
@@ -408,7 +407,7 @@
     "added": "{{colorway}} ajouté à la wishlist.",
     "add": {
       "title": "Ajouter un souhait",
-      "quantityInvalid": "Entre 1 et 999 pelotes.",
+      "quantityInvalid": "Un nombre entier entre 1 et 999.",
       "submit_one": "Souhaiter {{count}} pelote",
       "submit_other": "Souhaiter {{count}} pelotes"
     },
@@ -416,8 +415,8 @@
       "title": "Je l’ai acheté",
       "dyeLotRequired": "Indique le bain : il sert à repérer les écarts de teinte.",
       "noDyeLot": "Rien n’est créé tant que le bain manque.",
-      "description_one": "Crée {{count}} pelote à 100 % dans ton stock, du bain {{dyeLot}}. Il quitte ensuite la wishlist.",
-      "description_other": "Crée {{count}} pelotes à 100 % dans ton stock, toutes du bain {{dyeLot}}. Elles quittent ensuite la wishlist.",
+      "description_one": "Crée {{count}} pelote à 100 % dans ton stock, du bain {{dyeLot}}. Elle est déduite du souhait.",
+      "description_other": "Crée {{count}} pelotes à 100 % dans ton stock, toutes du bain {{dyeLot}}. Elles sont déduites du souhait.",
       "submit_one": "Ajouter {{count}} pelote au stock",
       "submit_other": "Ajouter {{count}} pelotes au stock"
     },

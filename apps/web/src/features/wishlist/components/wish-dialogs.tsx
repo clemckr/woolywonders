@@ -1,4 +1,5 @@
 import { Dialog } from "@base-ui/react/dialog";
+import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 
 import type { SkeinJson } from "#/features/stash/services/stash-service.ts";
@@ -21,11 +22,17 @@ const Shell = ({
   children: React.ReactNode;
 }) => {
   const { t } = useTranslation();
+  const popup = useRef<HTMLDivElement>(null);
   return (
     <Dialog.Root open={open} onOpenChange={(next) => !next && onClose()}>
       <Dialog.Portal>
         <Dialog.Backdrop className={stash.backdrop} />
-        <Dialog.Popup className={stash.dialog}>
+        <Dialog.Popup
+          ref={popup}
+          className={stash.dialog}
+          // The first field, rather than the close button.
+          initialFocus={() => popup.current?.querySelector("input") ?? true}
+        >
           <Dialog.Close
             className={stash.dialogClose}
             aria-label={t("directory.form.close")}

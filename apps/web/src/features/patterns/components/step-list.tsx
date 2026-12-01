@@ -341,6 +341,10 @@ export const StepList = ({ draft, analysis, onChange }: StepListProps) => {
                   max={MAX_REPEAT}
                   value={line.repeat}
                   onFocus={() => setActive(line.id)}
+                  // Enter moves on to a new Step below, as it does from the Step's text.
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter") add(newStep(), index);
+                  }}
                   onChange={(event) =>
                     edit({ ...line, repeat: clampInt(event.target.value, 1, MAX_REPEAT) })
                   }

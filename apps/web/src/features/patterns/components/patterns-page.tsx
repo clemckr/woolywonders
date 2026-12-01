@@ -3,7 +3,7 @@ import type { PatternId } from "@woolywonders/core";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Link, useNavigate, useRouter } from "@tanstack/react-router";
 import { DateTime } from "effect";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Button } from "#/components/button.tsx";
@@ -19,6 +19,8 @@ import stash from "#/features/stash/components/stash.module.css";
 
 import styles from "./patterns.module.css";
 
+const NOTE_MS = 6000;
+
 /** Patterns: the user's Written Patterns and PDF Patterns, each opening on its own page. */
 export const PatternsPage = () => {
   const { t, i18n } = useTranslation();
@@ -29,6 +31,13 @@ export const PatternsPage = () => {
   // The Pattern whose deletion waits for a second click.
   const [confirming, setConfirming] = useState<PatternId>();
   const [message, setMessage] = useState<{ text: string; error?: boolean }>();
+
+  // A note, such as a deletion's, goes after a while; an error stays until the next try.
+  useEffect(() => {
+    if (!message || message.error) return;
+    const timer = setTimeout(() => setMessage(undefined), NOTE_MS);
+    return () => clearTimeout(timer);
+  }, [message]);
 
   const fail = (cause: unknown) => setMessage({ text: patternErrorText(t, cause), error: true });
   const open = ({ id }: { id: PatternId }) =>
@@ -107,7 +116,7 @@ export const PatternsPage = () => {
                 <Link
                   to="/patterns/$patternId"
                   params={{ patternId: pattern.id }}
-                  className={styles.link}
+                  className={`${styles.link} ${styles.stretch}`}
                 >
                   {pattern.name}
                 </Link>

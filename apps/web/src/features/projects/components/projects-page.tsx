@@ -3,7 +3,7 @@ import type { ProjectId } from "@woolywonders/core";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Link, useNavigate, useRouter } from "@tanstack/react-router";
 import { DateTime } from "effect";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Button } from "#/components/button.tsx";
@@ -18,6 +18,8 @@ import {
 } from "#/features/projects/hooks/use-project.ts";
 import stash from "#/features/stash/components/stash.module.css";
 
+const NOTE_MS = 6000;
+
 /** Projects: what the user is making, each with how many of its Patterns are done. */
 export const ProjectsPage = () => {
   const { t, i18n } = useTranslation();
@@ -27,6 +29,13 @@ export const ProjectsPage = () => {
   // The Project whose deletion waits for a second click.
   const [confirming, setConfirming] = useState<ProjectId>();
   const [message, setMessage] = useState<{ text: string; error?: boolean }>();
+
+  // A note, such as a deletion's, goes after a while; an error stays until the next try.
+  useEffect(() => {
+    if (!message || message.error) return;
+    const timer = setTimeout(() => setMessage(undefined), NOTE_MS);
+    return () => clearTimeout(timer);
+  }, [message]);
 
   const fail = (cause: unknown) =>
     setMessage({ text: t(`errors.${projectErrorKey(cause)}`), error: true });

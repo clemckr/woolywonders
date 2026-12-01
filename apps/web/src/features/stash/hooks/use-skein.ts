@@ -9,7 +9,7 @@ import {
   useSuspenseQuery,
 } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
-import { ColorwayId } from "@woolywonders/core";
+import { ColorwayId, MAX_SKEINS_PER_ADD } from "@woolywonders/core";
 import { Option, Schema } from "effect";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -199,20 +199,25 @@ export function useStash(search: StashSearch) {
   };
 }
 
-// One full skein added straight to a dye lot, from the list.
+// Full skeins added straight to a dye lot, from the list: one by default.
 export function useQuickAdd(onAdded: (added: ReadonlyArray<SkeinJson>) => void) {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (input: { colorwayId: ColorwayId; dyeLot: Option.Option<string> }) =>
+    mutationFn: ({
+      count = 1,
+      ...input
+    }: {
+      colorwayId: ColorwayId;
+      dyeLot: Option.Option<string>;
+      count?: number;
+    }) =>
       runtime.runPromise(
-        StashService.use((stash) => stash.addSkeins({ ...input, remaining: 100, count: 1 })),
+        StashService.use((stash) => stash.addSkeins({ ...input, remaining: 100, count })),
       ),
     onSuccess: onAdded,
     onSettled: () => queryClient.invalidateQueries({ queryKey: ["skeins"] }),
   });
 }
-
-export const MAX_SKEINS_PER_ADD = 99;
 
 export const decodeCount = Schema.decodeUnknownOption(
   Schema.FiniteFromString.check(

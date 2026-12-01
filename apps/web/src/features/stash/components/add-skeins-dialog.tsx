@@ -2,6 +2,7 @@ import type { Remaining } from "@woolywonders/core";
 
 import { Dialog } from "@base-ui/react/dialog";
 import { Option } from "effect";
+import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 
 import type { ColorwayChoice, SkeinJson } from "#/features/stash/services/stash-service.ts";
@@ -197,11 +198,17 @@ export const AddSkeinsDialog = ({
   onAdded: (added: ReadonlyArray<SkeinJson>) => void;
 }) => {
   const { t } = useTranslation();
+  const popup = useRef<HTMLDivElement>(null);
   return (
     <Dialog.Root open={target !== undefined} onOpenChange={(open) => !open && onClose()}>
       <Dialog.Portal>
         <Dialog.Backdrop className={styles.backdrop} />
-        <Dialog.Popup className={styles.dialog}>
+        <Dialog.Popup
+          ref={popup}
+          className={styles.dialog}
+          // The first field, rather than the close button.
+          initialFocus={() => popup.current?.querySelector("input") ?? true}
+        >
           <Dialog.Close
             className={styles.dialogClose}
             aria-label={t("directory.form.close")}

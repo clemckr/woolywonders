@@ -1,10 +1,17 @@
+import { Schema } from "effect";
 import { HttpApiEndpoint, HttpApiGroup, HttpApiSchema, OpenApi } from "effect/http-api";
 
 import { Authentication } from "#/core/auth/index.ts";
 import { ColorwayNotFound } from "#/features/directory/colorway-model.ts";
 import { Page, PageParams } from "#/shared/pagination.ts";
 
-import { Skein, SkeinId, SkeinLimitReached, SkeinNotFound } from "./skein-model.ts";
+import {
+  Skein,
+  SkeinCreateMany,
+  SkeinId,
+  SkeinLimitReached,
+  SkeinNotFound,
+} from "./skein-model.ts";
 
 export class SkeinApiGroup extends HttpApiGroup.make("skeins")
   .add(
@@ -20,6 +27,11 @@ export class SkeinApiGroup extends HttpApiGroup.make("skeins")
     HttpApiEndpoint.post("create", "/", {
       payload: Skein.jsonCreate,
       success: Skein.json.pipe(HttpApiSchema.status(201)),
+      error: [ColorwayNotFound, SkeinLimitReached],
+    }),
+    HttpApiEndpoint.post("createMany", "/batch", {
+      payload: SkeinCreateMany,
+      success: Schema.Array(Skein.json).pipe(HttpApiSchema.status(201)),
       error: [ColorwayNotFound, SkeinLimitReached],
     }),
     HttpApiEndpoint.put("update", "/:id", {
