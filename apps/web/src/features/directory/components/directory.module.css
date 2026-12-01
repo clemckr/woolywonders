@@ -1541,6 +1541,14 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-3);
+
+  /* On a phone a label longer than the screen wraps instead of pushing the page sideways. */
+  & > :is(a, button) {
+    max-width: 100%;
+    height: auto;
+    min-height: 44px;
+    white-space: normal;
+  }
 }
 
 /* Below sm, like the bottom nav: the filter toggle shrinks to its icon, leaving
