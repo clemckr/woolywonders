@@ -1027,8 +1027,11 @@
   }
 }
 
-/* Scrolls past about seven rows. The padding keeps focus rings inside the clip. */
+/* Scrolls past about seven rows. The padding keeps focus rings inside the clip.
+   Positioned, so its rows' absolute screen-reader labels scroll with it
+   instead of stretching the page below the editor. */
 .colorwayList {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
