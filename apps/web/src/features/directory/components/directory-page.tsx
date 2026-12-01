@@ -2,7 +2,12 @@ import type { BrandId, ColorFamily, Fiber, YarnId } from "@woolywonders/core";
 import type { ReactElement, ReactNode } from "react";
 
 import { Menu } from "@base-ui/react/menu";
-import { keepPreviousData, useInfiniteQuery, useSuspenseQuery } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useInfiniteQuery,
+  useQuery,
+  useSuspenseQuery,
+} from "@tanstack/react-query";
 import { useRouter } from "@tanstack/react-router";
 import { ColorFamily as Families, Fiber as Fibers, YarnWeight } from "@woolywonders/core";
 import { Option } from "effect";
@@ -18,6 +23,7 @@ import { Tabs } from "#/components/tabs.tsx";
 import { YarnWeight as Weight } from "#/components/yarn-weight.tsx";
 import {
   filteredYarnsQueryOptions,
+  yarnCountQueryOptions,
   yarnsQueryOptions,
 } from "#/features/directory/hooks/use-yarn.ts";
 import { colorFamilyColors } from "#/features/directory/lib/form-values.ts";
@@ -121,6 +127,22 @@ export const DirectoryPage = ({
     ),
   );
   const owned = everything.filter((item) => item.skeinCount > 0).length;
+  // The stock tabs count what the search and the other filters leave.
+  const { stock: _stock, ...scope } = filters;
+  const scoped = Object.keys(scope).length > 0;
+  const scopedAll = useQuery({
+    ...yarnCountQueryOptions(scope),
+    enabled: scoped,
+    placeholderData: keepPreviousData,
+  });
+  const scopedOwned = useQuery({
+    ...yarnCountQueryOptions({ ...scope, stock: "owned" }),
+    enabled: scoped,
+    placeholderData: keepPreviousData,
+  });
+  // Until the first scoped counts arrive, the whole directory's.
+  const tabAll = scoped ? (scopedAll.data ?? everyCount) : everyCount;
+  const tabOwned = scoped ? (scopedOwned.data ?? owned) : owned;
   // Fiber names are lowercase, to read well inside a composition.
   const fiberName = (fiber: typeof Fiber.Type) => {
     const name = t(`directory.fibers.${fiber}`);
@@ -298,9 +320,9 @@ export const DirectoryPage = ({
             className={styles.stockTabs}
             label={t("directory.stockLabel")}
             items={[
-              { id: "all", label: t("directory.stock.all"), count: everyCount },
-              { id: "owned", label: t("directory.stock.owned"), count: owned },
-              { id: "none", label: t("directory.stock.none"), count: everyCount - owned },
+              { id: "all", label: t("directory.stock.all"), count: tabAll },
+              { id: "owned", label: t("directory.stock.owned"), count: tabOwned },
+              { id: "none", label: t("directory.stock.none"), count: tabAll - tabOwned },
             ]}
             value={stock}
             onValueChange={(value) =>
