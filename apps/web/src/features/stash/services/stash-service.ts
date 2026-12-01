@@ -52,10 +52,15 @@ export class StashService extends Context.Service<StashService>()(
           { concurrency: 2 },
         );
         const byId = new Map(yarns.map((row) => [row.yarn.id, row]));
-        return colorways.flatMap((colorway): Array<ColorwayChoice> => {
-          const row = byId.get(colorway.yarnId);
-          return row ? [{ colorway, yarnName: row.yarn.name, brandName: row.brandName }] : [];
-        });
+        // A to Z, like the directory; the API lists the newest first.
+        return colorways
+          .flatMap((colorway): Array<ColorwayChoice> => {
+            const row = byId.get(colorway.yarnId);
+            return row ? [{ colorway, yarnName: row.yarn.name, brandName: row.brandName }] : [];
+          })
+          .toSorted((a, b) =>
+            a.colorway.name.localeCompare(b.colorway.name, undefined, { numeric: true }),
+          );
       });
 
       const removeSkeins = (ids: ReadonlyArray<SkeinId>) =>
