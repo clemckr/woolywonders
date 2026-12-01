@@ -165,7 +165,7 @@ export const WishlistPage = ({ search }: { search: WishlistSearch }) => {
                 </Button>
                 <Button
                   variant="quiet"
-                  icon="heart"
+                  icon="close"
                   aria-label={`${t("wishlist.remove")} · ${wish.colorway.name}`}
                   disabled={wishlist.removePending}
                   onClick={() => wishlist.remove(entry)}
