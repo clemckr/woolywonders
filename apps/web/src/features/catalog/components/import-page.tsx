@@ -53,12 +53,13 @@ const Highlight = ({ text, query }: { text: string; query: string }) => {
   const q = fold(query.trim());
   const at = q ? fold(text).indexOf(q) : -1;
   if (at < 0 || fold(text).length !== text.length) return text;
+  // One element, so a grid or flex parent lays the name out as one item.
   return (
-    <>
+    <span>
       {text.slice(0, at)}
       <mark>{text.slice(at, at + q.length)}</mark>
       {text.slice(at + q.length)}
-    </>
+    </span>
   );
 };
 
