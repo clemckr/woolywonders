@@ -324,6 +324,32 @@ layer(TestServerLayer, { timeout: "2 minutes" })("Yarn HTTP API", (it) => {
     }),
   );
 
+  it.effect("creates several identical skeins in one request, or none", () =>
+    Effect.gen(function* () {
+      const client = yield* signUp("batcher@example.com");
+      const colorway = yield* createColorway(client);
+      const payload = {
+        colorwayId: colorway.id,
+        remaining: 100,
+        dyeLot: Option.some("6014"),
+        notes: Option.none(),
+      } as const;
+
+      const created = yield* client.skeins.createMany({ payload: { ...payload, count: 3 } });
+      assert.strictEqual(created.length, 3);
+      assert.strictEqual(new Set(created.map(({ id }) => id)).size, 3);
+      assert.isTrue(created.every((skein) => Option.getOrNull(skein.dyeLot) === "6014"));
+      assert.strictEqual((yield* client.skeins.list(firstPage)).total, 3);
+
+      const other = yield* signUp("batch-thief@example.com");
+      const error = yield* other.skeins
+        .createMany({ payload: { ...payload, count: 2 } })
+        .pipe(Effect.flip);
+      assert.strictEqual(error._tag, "ColorwayNotFound");
+      assert.strictEqual((yield* other.skeins.list(firstPage)).total, 0);
+    }),
+  );
+
   it.effect("deletes a colorway's skeins with it", () =>
     Effect.gen(function* () {
       const client = yield* signUp("moths@example.com");

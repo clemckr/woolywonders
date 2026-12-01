@@ -35,6 +35,10 @@ export const SkeinHttpHandlersNoDeps = HttpApiBuilder.group(
         const user = yield* CurrentUser;
         return toJson(yield* skeins.create(user.id, payload));
       }),
+      createMany: Effect.fn(function* ({ payload }) {
+        const user = yield* CurrentUser;
+        return (yield* skeins.createMany(user.id, payload)).map((skein) => toJson(skein));
+      }),
       update: Effect.fn(function* ({ params, payload }) {
         const user = yield* CurrentUser;
         return toJson(yield* skeins.update(user.id, params.id, payload));

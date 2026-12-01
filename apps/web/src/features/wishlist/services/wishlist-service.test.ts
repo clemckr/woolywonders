@@ -43,14 +43,21 @@ const skein = Schema.encodeSync(Skein.json)({
   updatedAt: now,
 });
 
-// Buys `count` skeins of a wish for 4, returning the wish requests sent.
+// Buys `count` skeins of a wish for 4, returning the requests sent.
 const wishRequests = async (count: number) => {
   const sent: Array<string> = [];
   const fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
     const request = new Request(input, init);
     const { pathname } = new URL(request.url);
-    if (pathname.startsWith("/api/skeins")) return Response.json(skein, { status: 201 });
-    sent.push(`${request.method} ${pathname} ${request.body ? await request.text() : ""}`.trim());
+    const body = request.body ? JSON.parse(await request.text()) : undefined;
+    if (pathname === "/api/skeins/batch") {
+      sent.push(`${request.method} ${pathname} count=${body.count}`);
+      return Response.json(
+        Array.from({ length: body.count }, () => skein),
+        { status: 201 },
+      );
+    }
+    sent.push(`${request.method} ${pathname} ${body ? JSON.stringify(body) : ""}`.trim());
     return request.method === "DELETE"
       ? new Response(null, { status: 204 })
       : Response.json(Schema.encodeSync(Wish.json)({ ...wish, quantity: 1 }));
@@ -66,6 +73,12 @@ const wishRequests = async (count: number) => {
 };
 
 test("buying part of a wish lowers its quantity, buying all of it removes it", async () => {
-  expect(await wishRequests(3)).toEqual([`PUT /api/wishes/${wish.id} {"quantity":1}`]);
-  expect(await wishRequests(4)).toEqual([`DELETE /api/wishes/${wish.id}`]);
+  expect(await wishRequests(3)).toEqual([
+    "POST /api/skeins/batch count=3",
+    `PUT /api/wishes/${wish.id} {"quantity":1}`,
+  ]);
+  expect(await wishRequests(4)).toEqual([
+    "POST /api/skeins/batch count=4",
+    `DELETE /api/wishes/${wish.id}`,
+  ]);
 });

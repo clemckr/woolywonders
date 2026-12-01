@@ -9,7 +9,7 @@ import {
   useSuspenseQuery,
 } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
-import { ColorwayId } from "@woolywonders/core";
+import { ColorwayId, MAX_SKEINS_PER_ADD } from "@woolywonders/core";
 import { Option, Schema } from "effect";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -218,8 +218,6 @@ export function useQuickAdd(onAdded: (added: ReadonlyArray<SkeinJson>) => void) 
     onSettled: () => queryClient.invalidateQueries({ queryKey: ["skeins"] }),
   });
 }
-
-export const MAX_SKEINS_PER_ADD = 99;
 
 export const decodeCount = Schema.decodeUnknownOption(
   Schema.FiniteFromString.check(
