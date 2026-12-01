@@ -107,7 +107,7 @@ export const PatternsPage = () => {
                 <Link
                   to="/patterns/$patternId"
                   params={{ patternId: pattern.id }}
-                  className={styles.link}
+                  className={`${styles.link} ${styles.stretch}`}
                 >
                   {pattern.name}
                 </Link>
