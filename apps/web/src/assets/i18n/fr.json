@@ -415,8 +415,8 @@
       "title": "Je l’ai acheté",
       "dyeLotRequired": "Indique le bain : il sert à repérer les écarts de teinte.",
       "noDyeLot": "Rien n’est créé tant que le bain manque.",
-      "description_one": "Crée {{count}} pelote à 100 % dans ton stock, du bain {{dyeLot}}. Il quitte ensuite la wishlist.",
-      "description_other": "Crée {{count}} pelotes à 100 % dans ton stock, toutes du bain {{dyeLot}}. Elles quittent ensuite la wishlist.",
+      "description_one": "Crée {{count}} pelote à 100 % dans ton stock, du bain {{dyeLot}}. Elle est déduite du souhait.",
+      "description_other": "Crée {{count}} pelotes à 100 % dans ton stock, toutes du bain {{dyeLot}}. Elles sont déduites du souhait.",
       "submit_one": "Ajouter {{count}} pelote au stock",
       "submit_other": "Ajouter {{count}} pelotes au stock"
     },

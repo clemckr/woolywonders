@@ -47,8 +47,9 @@ export class WishlistService extends Context.Service<WishlistService>()(
       // Undoes a removal or a purchase. The wish comes back with a new id.
       const restoreWish = ({ colorwayId, quantity }: WishJson) => addWish({ colorwayId, quantity });
 
-      // Adds `count` full skeins of the wished colorway, then drops the wish.
-      // A failure deletes the skeins again, so retrying does not add them twice.
+      // Adds `count` full skeins of the wished colorway, then lowers the wish
+      // by as many, dropping it once all are bought. A failure deletes the
+      // skeins again, so retrying does not add them twice.
       const buy = Effect.fnUntraced(function* (input: {
         wish: WishJson;
         dyeLot: string;
@@ -60,17 +61,24 @@ export class WishlistService extends Context.Service<WishlistService>()(
           remaining: 100,
           count: input.count,
         });
-        yield* removeWish(input.wish).pipe(
+        const left = input.wish.quantity - input.count;
+        yield* (left > 0 ? setQuantity(input.wish, left) : removeWish(input.wish)).pipe(
           Effect.onError(() => stash.removeSkeins(added.map(({ id }) => id)).pipe(Effect.ignore)),
         );
         return added;
       });
 
+      // A partial purchase kept the wish, so only its quantity comes back.
       const undoBuy = (input: { wish: WishJson; added: ReadonlyArray<SkeinJson> }) =>
-        Effect.all([stash.removeSkeins(input.added.map(({ id }) => id)), restoreWish(input.wish)], {
-          concurrency: 2,
-          discard: true,
-        });
+        Effect.all(
+          [
+            stash.removeSkeins(input.added.map(({ id }) => id)),
+            input.added.length < input.wish.quantity
+              ? setQuantity(input.wish, input.wish.quantity)
+              : restoreWish(input.wish),
+          ],
+          { concurrency: 2, discard: true },
+        );
 
       return { listWishes, addWish, setQuantity, removeWish, restoreWish, buy, undoBuy };
     }),

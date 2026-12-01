@@ -415,8 +415,8 @@
       "title": "I bought it",
       "dyeLotRequired": "Enter the dye lot: it helps spot shade differences.",
       "noDyeLot": "Nothing is created until the dye lot is set.",
-      "description_one": "Creates {{count}} skein at 100 % in your stash, from dye lot {{dyeLot}}. The wish then disappears.",
-      "description_other": "Creates {{count}} skeins at 100 % in your stash, all from dye lot {{dyeLot}}. The wish then disappears.",
+      "description_one": "Creates {{count}} skein at 100 % in your stash, from dye lot {{dyeLot}}. It comes off the wish.",
+      "description_other": "Creates {{count}} skeins at 100 % in your stash, all from dye lot {{dyeLot}}. They come off the wish.",
       "submit_one": "Add {{count}} skein to stash",
       "submit_other": "Add {{count}} skeins to stash"
     },
