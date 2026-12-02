@@ -405,23 +405,6 @@ export const StashPage = ({ search }: { search: Parameters<typeof useStash>[0] }
 
       {groups.length === 0 && <p className={styles.none}>{t("stash.noResults")}</p>}
 
-      {stash.toast && (
-        <output className={styles.toast}>
-          <span>{stash.toast.message}</span>
-          {stash.toast.undo && (
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() => {
-                stash.toast?.undo?.();
-                stash.dismissToast();
-              }}
-            >
-              {t("common.undo")}
-            </Button>
-          )}
-        </output>
-      )}
       {dialog}
     </div>
   );

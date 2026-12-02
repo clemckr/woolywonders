@@ -15,6 +15,7 @@ import { useTranslation } from "react-i18next";
 import type { ColorwayChoice, SkeinJson } from "#/features/stash/services/stash-service.ts";
 import type { WishJson } from "#/features/wishlist/services/wishlist-service.ts";
 
+import { toast } from "#/components/toast.tsx";
 import { yarnsQueryOptions } from "#/features/directory/hooks/use-yarn.ts";
 import { decodeCount, useColorwayChoices } from "#/features/stash/hooks/use-skein.ts";
 import { WishlistService } from "#/features/wishlist/services/wishlist-service.ts";
@@ -40,16 +41,8 @@ export interface WishEntry {
   readonly brandName: string;
 }
 
-interface Toast {
-  readonly id: number;
-  readonly message: string;
-  readonly undo?: () => void;
-}
-
-const TOAST_MS = 6000;
-
 // The wishlist page: the wishes, the one shown in detail or being bought,
-// removals, and the toast that undoes them.
+// removals, and the toasts that undo them.
 export function useWishlist(search: WishlistSearch) {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -62,7 +55,6 @@ export function useWishlist(search: WishlistSearch) {
   // Kept once closed, so the sheet's content stays while it slides out.
   const [buying, setBuying] = useState<WishEntry>();
   const [buyingOpen, setBuyingOpen] = useState(false);
-  const [toast, setToast] = useState<Toast>();
 
   const yarnsById = new Map(yarns.map((each) => [each.yarn.id, each]));
   const entries = wishes.map((wish): WishEntry => {
@@ -72,12 +64,7 @@ export function useWishlist(search: WishlistSearch) {
   // Without a selection, the first wish.
   const selected = entries.find(({ wish }) => wish.id === search.wish) ?? entries[0];
 
-  const showToast = (message: string, undo?: () => void) => {
-    const id = Date.now();
-    setToast({ id, message, ...(undo && { undo }) });
-    setTimeout(() => setToast((current) => (current?.id === id ? undefined : current)), TOAST_MS);
-  };
-  const showError = () => showToast(t("errors.unknown"));
+  const showError = () => toast(t("errors.unknown"), { tone: "error" });
 
   const invalidate = () =>
     Promise.all([
@@ -129,23 +116,25 @@ export function useWishlist(search: WishlistSearch) {
     removeMutation.mutate(wish, {
       onSuccess: () => {
         deselect();
-        showToast(t("wishlist.removed", { colorway: wish.colorway.name }), () =>
-          restoreMutation.mutate(wish),
-        );
+        toast(t("wishlist.removed", { colorway: wish.colorway.name }), {
+          tone: "success",
+          undo: () => restoreMutation.mutate(wish),
+        });
       },
     });
 
   const onBought = ({ wish }: WishEntry, added: ReadonlyArray<SkeinJson>) => {
     setBuyingOpen(false);
     deselect();
-    showToast(t("stash.add.added", { count: added.length, colorway: wish.colorway.name }), () =>
-      undoBuyMutation.mutate({ wish, added }),
-    );
+    toast(t("stash.add.added", { count: added.length, colorway: wish.colorway.name }), {
+      tone: "success",
+      undo: () => undoBuyMutation.mutate({ wish, added }),
+    });
   };
 
   const onAdded = (wish: WishJson) => {
     void navigate({ to: "/wishlist", search: { wish: wish.id }, replace: true });
-    showToast(t("wishlist.added", { colorway: wish.colorway.name }));
+    toast(t("wishlist.added", { colorway: wish.colorway.name }), { tone: "success" });
   };
 
   return {
@@ -166,8 +155,6 @@ export function useWishlist(search: WishlistSearch) {
     removePending: removeMutation.isPending,
     onBought,
     onAdded,
-    toast,
-    dismissToast: () => setToast(undefined),
   };
 }
 

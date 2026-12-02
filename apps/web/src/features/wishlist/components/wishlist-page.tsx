@@ -178,23 +178,6 @@ export const WishlistPage = ({ search }: { search: WishlistSearch }) => {
 
       {entries.length === 0 && <p className={stash.none}>{t("wishlist.noResults")}</p>}
 
-      {wishlist.toast && (
-        <output className={stash.toast}>
-          <span>{wishlist.toast.message}</span>
-          {wishlist.toast.undo && (
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() => {
-                wishlist.toast?.undo?.();
-                wishlist.dismissToast();
-              }}
-            >
-              {t("common.undo")}
-            </Button>
-          )}
-        </output>
-      )}
       {dialogs}
     </div>
   );

@@ -17,6 +17,7 @@ import { useTranslation } from "react-i18next";
 import type { ColorwayGroup, DyeLotGroup } from "#/features/stash/lib/stash-groups.ts";
 import type { ColorwayChoice, SkeinJson } from "#/features/stash/services/stash-service.ts";
 
+import { toast } from "#/components/toast.tsx";
 import { yarnsQueryOptions } from "#/features/directory/hooks/use-yarn.ts";
 import {
   dyeLotKey,
@@ -57,16 +58,8 @@ export const colorwayChoicesQueryOptions = queryOptions({
     ),
 });
 
-export interface Toast {
-  readonly id: number;
-  readonly message: string;
-  readonly undo?: () => void;
-}
-
-const TOAST_MS = 6000;
-
 // The stash page: grouped and filtered skeins, the dye lot shown in detail,
-// remaining changes and removals, and the toast that undoes them.
+// remaining changes and removals, and the toasts that undo them.
 export function useStash(search: StashSearch) {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -78,7 +71,6 @@ export function useStash(search: StashSearch) {
   const [query, setQuery] = useState("");
   const [brandIds, setBrandIds] = useState<ReadonlySet<BrandId | undefined>>(new Set());
   const [recent, setRecent] = useState<StashSearch>({});
-  const [toast, setToast] = useState<Toast>();
 
   const all = groupStash(skeins, yarns);
   const groups = filterGroups(all, { query, brandIds });
@@ -118,12 +110,7 @@ export function useStash(search: StashSearch) {
       return next;
     });
 
-  const showToast = (message: string, undo?: () => void) => {
-    const id = Date.now();
-    setToast({ id, message, ...(undo && { undo }) });
-    setTimeout(() => setToast((current) => (current?.id === id ? undefined : current)), TOAST_MS);
-  };
-  const showError = () => showToast(t("errors.unknown"));
+  const showError = () => toast(t("errors.unknown"), { tone: "error" });
 
   const invalidate = () => queryClient.invalidateQueries({ queryKey: ["skeins"] });
 
@@ -159,7 +146,11 @@ export function useStash(search: StashSearch) {
 
   const removeSkein = (skein: SkeinJson) =>
     removeMutation.mutate([skein], {
-      onSuccess: () => showToast(t("stash.detail.removed"), () => restoreMutation.mutate([skein])),
+      onSuccess: () =>
+        toast(t("stash.detail.removed"), {
+          tone: "success",
+          undo: () => restoreMutation.mutate([skein]),
+        }),
     });
 
   // Shows the new skeins' dye lot, with a toast that deletes them again.
@@ -169,9 +160,10 @@ export function useStash(search: StashSearch) {
     const lot = { colorway: first.colorwayId, lot: dyeLotKey(first.dyeLot) };
     setRecent(lot);
     if (explicit) void navigate({ to: "/stash", search: lot });
-    showToast(t("stash.add.added", { count: added.length, colorway: first.colorway.name }), () =>
-      removeMutation.mutate(added),
-    );
+    toast(t("stash.add.added", { count: added.length, colorway: first.colorway.name }), {
+      tone: "success",
+      undo: () => removeMutation.mutate(added),
+    });
   };
 
   return {
@@ -194,8 +186,6 @@ export function useStash(search: StashSearch) {
     removeSkein,
     removePending: removeMutation.isPending,
     onAdded,
-    toast,
-    dismissToast: () => setToast(undefined),
   };
 }
 

@@ -640,34 +640,15 @@
 }
 
 .error {
-  margin: 0;
-  color: var(--danger);
-}
-
-/* ---------- Toast ---------- */
-.toast {
-  position: fixed;
-  z-index: 10;
-  left: 50%;
-  bottom: calc(var(--space-5) + env(safe-area-inset-bottom));
   display: flex;
+  gap: var(--space-2);
   align-items: center;
-  gap: var(--space-3);
-  width: max-content;
-  max-width: calc(100% - 32px);
-  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
-  font: var(--type-small);
-  background: var(--surface-raised);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-2);
-  transform: translateX(-50%);
-}
-
-@media (max-width: 47.99rem) {
-  /* Above the bottom navigation bar. */
-  .toast {
-    bottom: calc(104px + env(safe-area-inset-bottom));
-  }
+  background: var(--danger-soft);
+  color: var(--danger);
+  font: 600 14px/20px var(--font-sans);
 }
 
 /* ---------- Loading ---------- */

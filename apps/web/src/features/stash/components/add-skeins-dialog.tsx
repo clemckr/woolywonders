@@ -9,6 +9,7 @@ import type { ColorwayChoice, SkeinJson } from "#/features/stash/services/stash-
 
 import { Button } from "#/components/button.tsx";
 import { Field } from "#/components/field.tsx";
+import { Icon } from "#/components/icon.tsx";
 import { colorFamilyColors } from "#/features/directory/lib/form-values.ts";
 import { useAddSkeins, useStashFormat } from "#/features/stash/hooks/use-skein.ts";
 import { remainingValues } from "#/features/stash/lib/stash-groups.ts";
@@ -150,6 +151,7 @@ const AddForm = ({
       </add.form.Field>
       {add.error && (
         <p role="alert" className={styles.error}>
+          <Icon name="error" size={20} />
           {t("errors.unknown")}
         </p>
       )}

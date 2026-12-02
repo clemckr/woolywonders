@@ -8,6 +8,7 @@ import type { WishJson } from "#/features/wishlist/services/wishlist-service.ts"
 
 import { Button } from "#/components/button.tsx";
 import { Field } from "#/components/field.tsx";
+import { Icon } from "#/components/icon.tsx";
 import { Swatch } from "#/features/stash/components/add-skeins-dialog.tsx";
 import stash from "#/features/stash/components/stash.module.css";
 import { useAddWish, useBuyWish } from "#/features/wishlist/hooks/use-wish.ts";
@@ -127,6 +128,7 @@ const AddForm = ({ onAdded }: { onAdded: (wish: WishJson) => void }) => {
       </add.form.Field>
       {add.error && (
         <p role="alert" className={stash.error}>
+          <Icon name="error" size={20} />
           {t("errors.unknown")}
         </p>
       )}
@@ -219,6 +221,7 @@ const BuyForm = ({
       </buy.form.Field>
       {buy.error && (
         <p role="alert" className={stash.error}>
+          <Icon name="error" size={20} />
           {t("errors.unknown")}
         </p>
       )}
