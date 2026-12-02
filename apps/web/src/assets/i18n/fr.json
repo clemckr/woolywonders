@@ -168,9 +168,9 @@
     "removeFilter": "Retirer le filtre {{label}}",
     "chipColor": "Couleur · {{family}}",
     "results": "Fils du répertoire",
-    "saved": "« {{name}} » enregistré",
-    "deleted": "« {{name}} » supprimé",
-    "photoFailed": "« {{name}} » enregistré, mais une photo n’a pas été envoyée : {{reason}}",
+    "saved": "{{name}} enregistré",
+    "deleted": "{{name}} supprimé",
+    "photoFailed": "Enregistré, mais une photo n’a pas été envoyée : {{reason}}",
     "add": "Ajouter un fil",
     "more": "Voir plus de fils",
     "edit": "Modifier",
@@ -343,8 +343,8 @@
       "noLot": "Laisse vide pour des pelotes sans numéro de bain.",
       "existingLot_one": "{{count}} pelote déjà dans ce bain.",
       "existingLot_other": "{{count}} pelotes déjà dans ce bain.",
-      "added_one": "{{count}} pelote {{colorway}} ajoutée au stock.",
-      "added_other": "{{count}} pelotes {{colorway}} ajoutées au stock."
+      "added_one": "{{count}} pelote {{colorway}} ajoutée au stock",
+      "added_other": "{{count}} pelotes {{colorway}} ajoutées au stock"
     },
     "detail": {
       "hint": "Touche un cran pour régler ce qui reste. Au cran 10 %, tu peux déclarer la pelote épuisée.",
@@ -354,7 +354,7 @@
       "deleteDescription": "Cette pelote {{colorway}} ({{dyeLot}}) est épuisée. Elle sera retirée du stock ; cette action est définitive.",
       "delete": "Supprimer",
       "keep": "Garder",
-      "removed": "Pelote épuisée retirée du stock."
+      "removed": "Pelote retirée"
     },
     "empty": {
       "title": "Ton stock est vide",
@@ -409,8 +409,8 @@
     "toBuy_other": "{{count}} pelotes à acheter",
     "wished": "Souhaité",
     "remove": "Retirer de la wishlist",
-    "removed": "{{colorway}} retiré de la wishlist.",
-    "added": "{{colorway}} ajouté à la wishlist.",
+    "removed": "{{colorway}} retiré",
+    "added": "{{colorway}} ajouté à la wishlist",
     "add": {
       "title": "Ajouter un souhait",
       "quantityInvalid": "Un nombre entier entre 1 et 999.",

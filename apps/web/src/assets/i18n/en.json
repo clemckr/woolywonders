@@ -168,9 +168,9 @@
     "removeFilter": "Remove filter {{label}}",
     "chipColor": "Color · {{family}}",
     "results": "Directory yarns",
-    "saved": "“{{name}}” saved",
-    "deleted": "“{{name}}” deleted",
-    "photoFailed": "“{{name}}” saved, but a photo wasn’t uploaded: {{reason}}",
+    "saved": "{{name}} saved",
+    "deleted": "{{name}} deleted",
+    "photoFailed": "Saved, but a photo didn’t upload: {{reason}}",
     "add": "Add a yarn",
     "more": "Show more yarns",
     "edit": "Edit",
@@ -343,8 +343,8 @@
       "noLot": "Leave empty for skeins without a dye lot.",
       "existingLot_one": "{{count}} skein already in this dye lot.",
       "existingLot_other": "{{count}} skeins already in this dye lot.",
-      "added_one": "{{count}} {{colorway}} skein added to stash.",
-      "added_other": "{{count}} {{colorway}} skeins added to stash."
+      "added_one": "{{count}} {{colorway}} skein added to stash",
+      "added_other": "{{count}} {{colorway}} skeins added to stash"
     },
     "detail": {
       "hint": "Tap a notch to set how much remains. At 10 %, you can mark the skein as used up.",
@@ -354,7 +354,7 @@
       "deleteDescription": "This {{colorway}} skein ({{dyeLot}}) is used up. It will be removed from the stash; this cannot be undone.",
       "delete": "Delete",
       "keep": "Keep",
-      "removed": "Used-up skein removed from stash."
+      "removed": "Skein removed"
     },
     "empty": {
       "title": "Your stash is empty",
@@ -409,8 +409,8 @@
     "toBuy_other": "{{count}} skeins to buy",
     "wished": "Wished",
     "remove": "Remove from wishlist",
-    "removed": "{{colorway}} removed from wishlist.",
-    "added": "{{colorway}} added to wishlist.",
+    "removed": "{{colorway}} removed",
+    "added": "{{colorway}} added to wishlist",
     "add": {
       "title": "Add a wish",
       "quantityInvalid": "A whole number between 1 and 999.",
