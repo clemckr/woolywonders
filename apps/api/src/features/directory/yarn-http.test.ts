@@ -743,6 +743,25 @@ layer(TestServerLayer, { timeout: "2 minutes" })("Yarn HTTP API", (it) => {
 
       const full = yield* client.colorways.getById({ params });
       assert.strictEqual(full.photos.length, 3);
+
+      const reversed = full.photos.toReversed();
+      const reordered = yield* client.colorways.setPhotoOrder({
+        params,
+        payload: { photos: reversed.map((photo) => photo.id) },
+      });
+      assert.deepStrictEqual(reordered.photos, reversed);
+      // A list that is not exactly the photos changes nothing.
+      const [first] = reversed;
+      const unchanged = yield* client.colorways.setPhotoOrder({
+        params,
+        payload: { photos: [first.id, first.id, first.id] },
+      });
+      assert.deepStrictEqual(unchanged.photos, reversed);
+      yield* client.colorways.setPhotoOrder({
+        params,
+        payload: { photos: full.photos.map((photo) => photo.id) },
+      });
+
       const removed = yield* client.colorways.removePhoto({
         params: { id, photoId: full.photos[0].id },
       });
@@ -1326,7 +1345,7 @@ layer(TestServerLayer, { timeout: "2 minutes" })("Yarn HTTP API", (it) => {
     }),
   );
 
-  it.effect("rejects saving an unknown yarn or one without colorways", () =>
+  it.effect("rejects saving an unknown yarn, saves one without colorways", () =>
     Effect.gen(function* () {
       const email = "save-errors@example.com";
       const cookie = yield* signUpCookie(email);
@@ -1341,21 +1360,11 @@ layer(TestServerLayer, { timeout: "2 minutes" })("Yarn HTTP API", (it) => {
         .pipe(Effect.flip);
       assert.strictEqual(error._tag, "YarnNotFound");
 
-      const http = yield* HttpClient.HttpClient;
-      const response = yield* http.execute(
-        HttpClientRequest.post("/api/yarns/full").pipe(
-          HttpClientRequest.setHeader("cookie", cookie),
-          HttpClientRequest.bodyJsonUnsafe({
-            brandName: "Drops",
-            name: "Merino Extra Fine",
-            hookSizeMm: 2.25,
-            weight: "superFine",
-            colorways: [],
-          }),
-        ),
-      );
-      assert.strictEqual(response.status, 400);
       assert.strictEqual((yield* client.yarns.list(firstPage)).total, 0);
+
+      const bare = yield* client.yarns.createFull({ payload: fullMerino("Drops", []) });
+      assert.deepStrictEqual(bare.colorways, []);
+      assert.strictEqual((yield* client.yarns.list(firstPage)).total, 1);
     }),
   );
 

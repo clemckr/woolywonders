@@ -55,7 +55,7 @@ export const YarnListItem = Schema.Struct({
 export const FullYarnPayload = Schema.Struct({
   brandName: BrandName,
   ...Struct.omit(Yarn.jsonUpdate.fields, ["brandId"]),
-  colorways: Schema.NonEmptyArray(
+  colorways: Schema.Array(
     Schema.Struct({ id: Schema.optionalKey(ColorwayId), ...Colorway.jsonUpdate.fields }),
   ),
 });

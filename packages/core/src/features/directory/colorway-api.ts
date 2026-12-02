@@ -76,6 +76,12 @@ export class ColorwayApiGroup extends HttpApiGroup.make("colorways")
       success: Colorway.json,
       error: ColorwayNotFound,
     }),
+    HttpApiEndpoint.put("setPhotoOrder", "/:id/photo-order", {
+      params: { id: ColorwayId },
+      payload: Schema.Struct({ photos: Schema.Array(PhotoId) }),
+      success: Colorway.json,
+      error: ColorwayNotFound,
+    }),
   )
   .middleware(Authentication)
   .prefix("/colorways")
