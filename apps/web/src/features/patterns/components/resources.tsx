@@ -15,6 +15,7 @@ import { useTranslation } from "react-i18next";
 import type { PatternJson } from "#/features/patterns/services/pattern-service.ts";
 
 import { Button } from "#/components/button.tsx";
+import { ConfirmDelete } from "#/components/confirm-delete.tsx";
 import { Field } from "#/components/field.tsx";
 import { Icon } from "#/components/icon.tsx";
 import { patternErrorText, useResourceChange } from "#/features/patterns/hooks/use-pattern.ts";
@@ -50,7 +51,6 @@ export const Resources = ({
   const picker = useRef<HTMLInputElement>(null);
   const [failure, setFailure] = useState<string>();
   // The Resource whose deletion waits for a second click.
-  const [confirming, setConfirming] = useState<ResourceId>();
   const [renaming, setRenaming] = useState<{ id: ResourceId; title: string }>();
   const [link, setLink] = useState({ url: "", title: "" });
   const [urlRefused, setUrlRefused] = useState(false);
@@ -58,7 +58,6 @@ export const Resources = ({
 
   const run = (work: Parameters<typeof change.mutate>[0], onSuccess?: () => void) => {
     setFailure(undefined);
-    setConfirming(undefined);
     change.mutate(work, {
       ...(onSuccess && { onSuccess }),
       onError: (cause) => setFailure(patternErrorText(t, cause)),
@@ -109,7 +108,6 @@ export const Resources = ({
   const addFile = (file: File) => {
     setSending(true);
     setFailure(undefined);
-    setConfirming(undefined);
     change.mutate(
       (patterns) => patterns.addFile(id, file).pipe(Effect.map((added) => [...resources, added])),
       {
@@ -181,9 +179,6 @@ export const Resources = ({
                 </div>
                 {!readOnly && (
                   <div className={styles.act}>
-                    {confirming === resource.id && (
-                      <span>{t("patterns.resources.removeWarning")}</span>
-                    )}
                     <Button
                       variant="quiet"
                       size="sm"
@@ -214,28 +209,21 @@ export const Resources = ({
                       disabled={index === resources.length - 1 || busy}
                       onClick={() => move(index, 1)}
                     />
-                    <Button
-                      variant={confirming === resource.id ? "danger" : "quiet"}
-                      size="sm"
+                    <ConfirmDelete
+                      label={t("patterns.delete")}
+                      labelNamed={t("patterns.deleteNamed", { name })}
+                      confirmLabel={t("patterns.deleteConfirm")}
+                      confirmLabelNamed={t("patterns.deleteConfirmNamed", { name })}
+                      warning={t("patterns.resources.removeWarning")}
                       disabled={busy}
-                      aria-label={
-                        confirming === resource.id
-                          ? t("patterns.deleteConfirmNamed", { name })
-                          : t("patterns.deleteNamed", { name })
-                      }
-                      onClick={() => {
-                        if (confirming !== resource.id) return setConfirming(resource.id);
+                      onConfirm={() =>
                         run((patterns) =>
                           patterns
                             .removeResource(id, resource.id)
                             .pipe(Effect.as(resources.filter((other) => other.id !== resource.id))),
-                        );
-                      }}
-                    >
-                      {confirming === resource.id
-                        ? t("patterns.deleteConfirm")
-                        : t("patterns.delete")}
-                    </Button>
+                        )
+                      }
+                    />
                   </div>
                 )}
               </li>

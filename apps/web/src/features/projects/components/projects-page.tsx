@@ -1,5 +1,3 @@
-import type { ProjectId } from "@woolywonders/core";
-
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Link, useNavigate, useRouter } from "@tanstack/react-router";
 import { DateTime } from "effect";
@@ -7,6 +5,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Button } from "#/components/button.tsx";
+import { ConfirmDelete } from "#/components/confirm-delete.tsx";
 import { EmptyState } from "#/components/empty-state.tsx";
 import { Icon } from "#/components/icon.tsx";
 import { Tag } from "#/components/tag.tsx";
@@ -27,7 +26,6 @@ export const ProjectsPage = () => {
   const { data: projects } = useSuspenseQuery(projectsQueryOptions);
   const { create, remove } = useProjectMutations();
   // The Project whose deletion waits for a second click.
-  const [confirming, setConfirming] = useState<ProjectId>();
   const [message, setMessage] = useState<{ text: string; error?: boolean }>();
 
   // A note, such as a deletion's, goes after a while; an error stays until the next try.
@@ -126,26 +124,20 @@ export const ProjectsPage = () => {
               {project.patternCount > 0 && project.doneCount === project.patternCount && (
                 <Tag tone="success">{t("projects.detail.done")}</Tag>
               )}
-              {confirming === project.id && <span>{t("projects.deleteWarning")}</span>}
-              <Button
-                variant={confirming === project.id ? "danger" : "quiet"}
-                size="sm"
+              <ConfirmDelete
+                label={t("patterns.delete")}
+                labelNamed={t("patterns.deleteNamed", project)}
+                confirmLabel={t("patterns.deleteConfirm")}
+                confirmLabelNamed={t("patterns.deleteConfirmNamed", project)}
+                warning={t("projects.deleteWarning")}
                 disabled={remove.isPending}
-                aria-label={
-                  confirming === project.id
-                    ? t("patterns.deleteConfirmNamed", project)
-                    : t("patterns.deleteNamed", project)
-                }
-                onClick={() => {
-                  if (confirming !== project.id) return setConfirming(project.id);
+                onConfirm={() =>
                   remove.mutate(project.id, {
                     onSuccess: () => setMessage({ text: t("patterns.deleted", project) }),
                     onError: fail,
-                  });
-                }}
-              >
-                {confirming === project.id ? t("patterns.deleteConfirm") : t("patterns.delete")}
-              </Button>
+                  })
+                }
+              />
             </div>
           </li>
         ))}

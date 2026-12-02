@@ -114,10 +114,13 @@ test("the owner creates the link, copies it, revokes it, and shares again with a
     .toBeVisible();
   expect(copy).toHaveBeenCalledWith(`${location.origin}/shared/${first}`);
 
-  // Revoking takes a second click.
-  await dialog.getByRole("button", { name: i18n.t("patterns.share.revoke"), exact: true }).click();
+  // Revoking asks first; Cancel keeps the link.
+  const revoke = dialog.getByRole("button", { name: i18n.t("patterns.share.revoke"), exact: true });
+  await revoke.click();
+  await screen.getByRole("button", { name: i18n.t("directory.form.cancel"), exact: true }).click();
+  await revoke.click();
   expect(sent).not.toContain(`DELETE /api/patterns/${id}/share`);
-  await dialog.getByRole("button", { name: i18n.t("patterns.share.revokeConfirm") }).click();
+  await screen.getByRole("button", { name: i18n.t("patterns.share.revokeConfirm") }).click();
   await expect.element(link).not.toBeInTheDocument();
   await expect
     .element(screen.getByText(i18n.t("patterns.share.shared"), { exact: true }))

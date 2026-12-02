@@ -19,6 +19,7 @@ import type { AliasDraft, PatternDraft, YarnDraft } from "#/features/patterns/li
 import type { PatternJson } from "#/features/patterns/services/pattern-service.ts";
 
 import { Button } from "#/components/button.tsx";
+import { ConfirmDelete } from "#/components/confirm-delete.tsx";
 import { EmptyState } from "#/components/empty-state.tsx";
 import { Field } from "#/components/field.tsx";
 import { Icon } from "#/components/icon.tsx";
@@ -69,7 +70,6 @@ const Editor = ({ pattern }: { pattern: PatternJson }) => {
   const { update, remove } = usePatternMutations();
   const isPdf = pattern.kind === "pdf";
   // Deleting waits for a second click.
-  const [confirming, setConfirming] = useState(false);
   const [saved, setSaved] = useState(() => draftOf(pattern));
   const [draft, setDraft] = useState(saved);
   const [failure, setFailure] = useState<string>();
@@ -121,30 +121,22 @@ const Editor = ({ pattern }: { pattern: PatternJson }) => {
         {Option.isSome(pattern.shareToken) && (
           <Tag tone="patterns">{t("patterns.share.shared")}</Tag>
         )}
-        {confirming && (
-          <span className={styles.hint}>
-            {t(isPdf ? "patterns.deleteWarningPdf" : "patterns.deleteWarning")}
-          </span>
-        )}
-        <Button
-          variant={confirming ? "danger" : "quiet"}
+        <ConfirmDelete
+          size="md"
+          label={t("patterns.delete")}
+          labelNamed={t("patterns.deleteNamed", pattern)}
+          confirmLabel={t("patterns.deleteConfirm")}
+          confirmLabelNamed={t("patterns.deleteConfirmNamed", pattern)}
+          warning={t(isPdf ? "patterns.deleteWarningPdf" : "patterns.deleteWarning")}
           disabled={remove.isPending}
-          aria-label={
-            confirming
-              ? t("patterns.deleteConfirmNamed", pattern)
-              : t("patterns.deleteNamed", pattern)
-          }
-          onClick={() => {
-            if (!confirming) return setConfirming(true);
+          onConfirm={() =>
             remove.mutate(id, {
               // Unsaved changes to a deleted Pattern are not worth asking about.
               onSuccess: () => void navigate({ to: "/patterns", ignoreBlocker: true }),
               onError: (cause) => setFailure(patternErrorText(t, cause)),
-            });
-          }}
-        >
-          {confirming ? t("patterns.deleteConfirm") : t("patterns.delete")}
-        </Button>
+            })
+          }
+        />
         <SharePattern pattern={pattern} />
         {/* A PDF Pattern is read, not followed. */}
         {!isPdf && <FollowPattern pattern={pattern} />}

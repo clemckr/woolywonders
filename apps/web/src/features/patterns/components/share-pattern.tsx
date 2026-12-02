@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import type { PatternJson } from "#/features/patterns/services/pattern-service.ts";
 
 import { Button } from "#/components/button.tsx";
+import { ConfirmDelete } from "#/components/confirm-delete.tsx";
 import { EmptyState } from "#/components/empty-state.tsx";
 import { Field } from "#/components/field.tsx";
 import { Icon } from "#/components/icon.tsx";
@@ -24,7 +25,6 @@ export const SharePattern = ({ pattern }: { pattern: PatternJson }) => {
   const { share, unshare } = usePatternMutations();
   const [open, setOpen] = useState(false);
   // Revoking waits for a second click.
-  const [confirming, setConfirming] = useState(false);
   const [copied, setCopied] = useState(false);
   const [failure, setFailure] = useState<string>();
   const fail = (cause: unknown) => setFailure(patternErrorText(t, cause));
@@ -41,7 +41,6 @@ export const SharePattern = ({ pattern }: { pattern: PatternJson }) => {
         open={open}
         onOpenChange={(next) => {
           setOpen(next);
-          setConfirming(false);
           setCopied(false);
           setFailure(undefined);
         }}
@@ -84,23 +83,21 @@ export const SharePattern = ({ pattern }: { pattern: PatternJson }) => {
                   value={link.value}
                   onFocus={(event) => event.currentTarget.select()}
                 />
-                {confirming && <p className={styles.hint}>{t("patterns.share.revokeWarning")}</p>}
                 <div className={stash.dialogActions}>
-                  <Button
-                    variant={confirming ? "danger" : "quiet"}
+                  <ConfirmDelete
+                    size="md"
+                    label={t("patterns.share.revoke")}
+                    confirmLabel={t("patterns.share.revokeConfirm")}
+                    warning={t("patterns.share.revokeWarning")}
                     disabled={busy}
-                    onClick={() => {
-                      if (!confirming) return setConfirming(true);
+                    onConfirm={() => {
                       setFailure(undefined);
                       unshare.mutate(pattern.id, {
                         onSuccess: () => setCopied(false),
                         onError: fail,
-                        onSettled: () => setConfirming(false),
                       });
                     }}
-                  >
-                    {confirming ? t("patterns.share.revokeConfirm") : t("patterns.share.revoke")}
-                  </Button>
+                  />
                   <Button
                     variant="primary"
                     {...(copied && { icon: "check" })}

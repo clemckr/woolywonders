@@ -9,6 +9,7 @@ import { useTranslation } from "react-i18next";
 import type { ColorwayDraft } from "#/features/directory/lib/yarn-draft.ts";
 
 import { Button } from "#/components/button.tsx";
+import { ConfirmDelete } from "#/components/confirm-delete.tsx";
 import { Field } from "#/components/field.tsx";
 import { Icon } from "#/components/icon.tsx";
 import { colorwaysQueryOptions, useYarnMutations } from "#/features/directory/hooks/use-yarn.ts";
@@ -68,7 +69,6 @@ const LoadedColorwayEditor = ({ item, colorwayId, stock = 0, onClose }: Colorway
   const [invalid, setInvalid] = useState(false);
   const [failure, setFailure] = useState<string>();
   const [message, setMessage] = useState("");
-  const [confirmDelete, setConfirmDelete] = useState(false);
 
   const isNew = !draft.id;
   const name = draft.name.trim() || t("directory.editor.thisColorway");
@@ -79,7 +79,6 @@ const LoadedColorwayEditor = ({ item, colorwayId, stock = 0, onClose }: Colorway
 
   const patch = (changes: Partial<ColorwayDraft>) => {
     setDraft((current) => ({ ...current, ...changes }));
-    setConfirmDelete(false);
   };
   const add = (files: ReadonlyArray<File>) => {
     const { cover, photos, ignored } = addPhotos(draft, files);
@@ -124,10 +123,6 @@ const LoadedColorwayEditor = ({ item, colorwayId, stock = 0, onClose }: Colorway
     );
 
   const remove = () => {
-    if (!confirmDelete) {
-      setConfirmDelete(true);
-      return;
-    }
     save(
       yarn.colorways.filter((colorway) => colorway.key !== draft.key),
       { message: t("directory.deleted", { name: draft.name }) },
@@ -299,23 +294,17 @@ const LoadedColorwayEditor = ({ item, colorwayId, stock = 0, onClose }: Colorway
       <div className={styles.editFoot}>
         {!isNew && (
           <div className={styles.editFootStart}>
-            <Button
-              variant={confirmDelete ? "danger" : "quiet"}
-              size="sm"
-              disabled={saveForm.isPending}
-              onClick={remove}
-            >
-              {confirmDelete
-                ? t("directory.editor.deleteConfirm")
-                : t("directory.colorwayEditor.delete")}
-            </Button>
-            {confirmDelete && (
-              <span>
-                {stock > 0
+            <ConfirmDelete
+              label={t("directory.colorwayEditor.delete")}
+              confirmLabel={t("directory.editor.deleteConfirm")}
+              warning={
+                stock > 0
                   ? t("directory.colorwayEditor.deleteWarningStock", { count: stock })
-                  : t("directory.colorwayEditor.deleteWarning")}
-              </span>
-            )}
+                  : t("directory.colorwayEditor.deleteWarning")
+              }
+              disabled={saveForm.isPending}
+              onConfirm={remove}
+            />
           </div>
         )}
         <div className={styles.editFootEnd}>

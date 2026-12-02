@@ -11,6 +11,7 @@ import { useTranslation } from "react-i18next";
 import type { DraftError, PhotoDraft, YarnDraft } from "#/features/directory/lib/yarn-draft.ts";
 
 import { Button } from "#/components/button.tsx";
+import { ConfirmDelete } from "#/components/confirm-delete.tsx";
 import { Field } from "#/components/field.tsx";
 import { Icon } from "#/components/icon.tsx";
 import {
@@ -147,7 +148,6 @@ const YarnForm = ({ item, initial, onClose }: YarnFormProps) => {
   const [draft, setDraft] = useState(initial);
   const [errors, setErrors] = useState<ReadonlyArray<DraftError>>([]);
   const [failure, setFailure] = useState<string>();
-  const [confirmDelete, setConfirmDelete] = useState(false);
   const [coverMessage, setCoverMessage] = useState("");
   const fiberNames = t("directory.fibers", { returnObjects: true });
   const pending = saveForm.isPending || remove.isPending;
@@ -155,7 +155,6 @@ const YarnForm = ({ item, initial, onClose }: YarnFormProps) => {
   const patch = (changes: Partial<YarnDraft>, ...fixed: ReadonlyArray<DraftError>) => {
     setDraft((current) => ({ ...current, ...changes }));
     setErrors((current) => current.filter((error) => !fixed.includes(error)));
-    setConfirmDelete(false);
   };
   const error = (field: DraftError, message: string) =>
     errors.includes(field) ? message : undefined;
@@ -214,10 +213,6 @@ const YarnForm = ({ item, initial, onClose }: YarnFormProps) => {
 
   const deleteYarn = () => {
     if (!item) return;
-    if (!confirmDelete) {
-      setConfirmDelete(true);
-      return;
-    }
     remove.mutate(item.yarn.id, {
       onSuccess: () => onClose({ message: t("directory.deleted", { name: item.yarn.name }) }),
       onError: (cause) => setFailure(t(`errors.${errorKey(cause)}`)),
@@ -361,17 +356,13 @@ const YarnForm = ({ item, initial, onClose }: YarnFormProps) => {
       <div className={styles.editFoot}>
         {item && (
           <div className={styles.editFootStart}>
-            <Button
-              variant={confirmDelete ? "danger" : "quiet"}
-              size="sm"
+            <ConfirmDelete
+              label={t("directory.editor.delete")}
+              confirmLabel={t("directory.editor.deleteConfirm")}
+              warning={t("directory.editor.deleteWarning", { count: item.colorwayCount })}
               disabled={pending}
-              onClick={deleteYarn}
-            >
-              {confirmDelete ? t("directory.editor.deleteConfirm") : t("directory.editor.delete")}
-            </Button>
-            {confirmDelete && (
-              <span>{t("directory.editor.deleteWarning", { count: item.colorwayCount })}</span>
-            )}
+              onConfirm={deleteYarn}
+            />
           </div>
         )}
         <div className={styles.editFootEnd}>
