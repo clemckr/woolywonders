@@ -20,6 +20,7 @@ import { Button } from "#/components/button.tsx";
 import { EmptyState } from "#/components/empty-state.tsx";
 import { Icon } from "#/components/icon.tsx";
 import { Tabs } from "#/components/tabs.tsx";
+import { toast } from "#/components/toast.tsx";
 import { YarnWeight as Weight } from "#/components/yarn-weight.tsx";
 import {
   filteredYarnsQueryOptions,
@@ -85,6 +86,7 @@ export const DirectoryPage = ({
   const [picked, setPicked] = useState(noFilters);
   const [panelOpen, setPanelOpen] = useState(false);
   const [editing, setEditing] = useState<YarnId | "new">();
+  // A save or deletion shows as a toast; an error stays inline until the next action.
   const [outcome, setOutcome] = useState<Outcome>();
 
   const q = query.trim();
@@ -200,7 +202,8 @@ export const DirectoryPage = ({
   };
   const close = (result?: Outcome) => {
     setEditing(undefined);
-    setOutcome(result);
+    if (result?.error) setOutcome(result);
+    else if (result) toast(result.message, { tone: "success" });
   };
   const onlyBrand =
     picked.brandId.length === 1
@@ -418,15 +421,13 @@ export const DirectoryPage = ({
           aria-label={t("directory.results")}
           aria-busy={results.isPlaceholderData}
         >
-          {/* Always mounted, so screen readers announce saves and deletions. */}
+          {/* Always mounted, so screen readers announce errors. */}
           <output className={styles.srOnly}>{outcome?.message}</output>
-          {(outcome || chips.length > 0) && (
+          {(outcome?.error || chips.length > 0) && (
             <div className={styles.summaryBlock}>
-              {outcome && (
-                <p
-                  className={outcome.error ? styles.statusError : styles.status}
-                  aria-hidden="true"
-                >
+              {outcome?.error && (
+                <p className={styles.alert} aria-hidden="true">
+                  <Icon name="error" size={20} />
                   {outcome.message}
                 </p>
               )}
@@ -460,11 +461,13 @@ export const DirectoryPage = ({
                   item={item}
                   focused={item.yarn.id === focusedYarnId}
                   onEdit={() => edit(item.yarn.id)}
+                  onOutcome={setOutcome}
                 />
               ),
             )}
             {results.isFetchNextPageError && (
-              <p className={styles.statusError} role="alert">
+              <p className={styles.alert} role="alert">
+                <Icon name="error" size={20} />
                 {t("directory.moreError")}
               </p>
             )}

@@ -1,18 +1,14 @@
 import type { YarnListItem } from "@woolywonders/core";
 import type { ReactNode } from "react";
 
+import { Autocomplete } from "@base-ui/react/autocomplete";
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
-import { ColorFamily, YarnWeight } from "@woolywonders/core";
+import { YarnWeight } from "@woolywonders/core";
 import { Option, Predicate } from "effect";
-import { Suspense, useEffect, useId, useRef, useState } from "react";
+import { Suspense, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import type {
-  ColorwayDraft,
-  DraftError,
-  PhotoDraft,
-  YarnDraft,
-} from "#/features/directory/lib/yarn-draft.ts";
+import type { DraftError, PhotoDraft, YarnDraft } from "#/features/directory/lib/yarn-draft.ts";
 
 import { Button } from "#/components/button.tsx";
 import { Field } from "#/components/field.tsx";
@@ -25,18 +21,38 @@ import {
 import {
   addPhotos,
   exactColorOf,
-  MAX_PHOTOS_PER_COLORWAY,
-  newColorwayDraft,
   newYarnDraft,
-  swatchColor,
   toSaveInput,
   yarnDraftOf,
 } from "#/features/directory/lib/yarn-draft.ts";
 
 import styles from "./directory.module.css";
-import { CameraIcon } from "./yarn-card.tsx";
 
 type Item = typeof YarnListItem.Type;
+
+/** A titled group of fields: its title and hint in a column beside them. */
+export const FormSection = ({
+  title,
+  hint,
+  children,
+}: {
+  title: ReactNode;
+  hint?: ReactNode;
+  children: ReactNode;
+}) => {
+  const id = useId();
+  return (
+    <fieldset className={styles.section} aria-labelledby={id}>
+      <div className={styles.sectionHead}>
+        <p id={id} className={styles.sectionTitle}>
+          {title}
+        </p>
+        {hint && <p className={styles.sectionHint}>{hint}</p>}
+      </div>
+      <div className={styles.sectionBody}>{children}</div>
+    </fieldset>
+  );
+};
 
 /** What the summary line says once the form closes. */
 export interface Outcome {
@@ -55,7 +71,7 @@ const API_ERRORS = [
   "TooManyRequests",
 ] as const;
 
-const errorKey = (error: unknown) =>
+export const errorKey = (error: unknown) =>
   API_ERRORS.find((tag) => Predicate.isTagged(error, tag)) ?? "unknown";
 
 const filesOf = (list: FileList | null) => Array.from(list ?? []);
@@ -126,13 +142,11 @@ interface YarnFormProps {
 
 const YarnForm = ({ item, initial, onClose }: YarnFormProps) => {
   const { t } = useTranslation();
-  const id = useId();
   const { data: brands } = useQuery(brandsQueryOptions);
   const { saveForm, remove } = useYarnMutations();
   const [draft, setDraft] = useState(initial);
   const [errors, setErrors] = useState<ReadonlyArray<DraftError>>([]);
   const [failure, setFailure] = useState<string>();
-  const [openKey, setOpenKey] = useState<string>();
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [coverMessage, setCoverMessage] = useState("");
   const fiberNames = t("directory.fibers", { returnObjects: true });
@@ -143,21 +157,27 @@ const YarnForm = ({ item, initial, onClose }: YarnFormProps) => {
     setErrors((current) => current.filter((error) => !fixed.includes(error)));
     setConfirmDelete(false);
   };
-  const patchColorway = (key: string, changes: Partial<ColorwayDraft>) =>
-    patch(
-      {
-        colorways: draft.colorways.map((colorway) =>
-          colorway.key === key ? { ...colorway, ...changes } : colorway,
-        ),
-      },
-      "colorwaysIncomplete",
-    );
   const error = (field: DraftError, message: string) =>
     errors.includes(field) ? message : undefined;
   const onText =
     (key: keyof YarnDraft, ...fixed: ReadonlyArray<DraftError>) =>
     (event: { target: { value: string } }) =>
       patch({ [key]: event.target.value }, ...fixed);
+  // A number input reports "" for text it can't parse, e.g. "12abc" in Firefox:
+  // remember it, or an optional field would quietly save as empty. `onInput`,
+  // since pasting such text into an empty field changes no value.
+  const [unparsed, setUnparsed] = useState<ReadonlyArray<DraftError>>([]);
+  const numberField = (key: "lengthMeters" | "weightGrams" | "hookSizeMm") => ({
+    onChange: onText(key, key),
+    onInput: (event: { currentTarget: { validity: ValidityState } }) => {
+      const bad = event.currentTarget.validity.badInput;
+      setUnparsed((current) => [
+        ...current.filter((other) => other !== key),
+        ...(bad ? [key] : []),
+      ]);
+      setErrors((current) => current.filter((other) => other !== key));
+    },
+  });
 
   const addYarnPhoto = (files: ReadonlyArray<File>) => {
     const { cover, ignored } = addPhotos({ cover: draft.cover, photos: [] }, files, 1);
@@ -168,8 +188,8 @@ const YarnForm = ({ item, initial, onClose }: YarnFormProps) => {
   const submit = () => {
     setFailure(undefined);
     const input = toSaveInput(draft, fiberNames);
-    if (input._tag === "Invalid") {
-      setErrors(input.errors);
+    if (input._tag === "Invalid" || unparsed.length > 0) {
+      setErrors([...(input._tag === "Invalid" ? input.errors : []), ...unparsed]);
       return;
     }
     saveForm.mutate(
@@ -219,13 +239,6 @@ const YarnForm = ({ item, initial, onClose }: YarnFormProps) => {
       }}
     >
       <h3 className={styles.editTitle}>{title}</h3>
-      <datalist id={`${id}-brands`}>
-        {brands?.items.map((brand) => (
-          <option key={brand.id} value={brand.name}>
-            {brand.name}
-          </option>
-        ))}
-      </datalist>
 
       <div className={styles.editIdentity}>
         <fieldset className={styles.editPhoto}>
@@ -243,21 +256,18 @@ const YarnForm = ({ item, initial, onClose }: YarnFormProps) => {
               cover
               title={t("directory.editor.photoAdd")}
               subtitle={t("directory.editor.photoAddSub")}
-              icon={<CameraIcon size={28} />}
+              icon={<Icon name="camera" size={28} />}
               onFiles={addYarnPhoto}
             />
           )}
           {coverMessage && <output className={styles.photoMessage}>{coverMessage}</output>}
         </fieldset>
         <div className={styles.editFields}>
-          <Field
-            label={t("directory.form.yarn.brand")}
-            hint={t("directory.editor.brandHint")}
-            list={`${id}-brands`}
-            autoComplete="off"
+          <BrandField
+            brands={brands?.items.map((brand) => brand.name) ?? []}
             value={draft.brandName}
             error={error("brandName", t("directory.editor.brandRequired"))}
-            onChange={onText("brandName", "brandName")}
+            onChange={(brandName) => patch({ brandName }, "brandName")}
           />
           <Field
             label={t("directory.form.yarn.name")}
@@ -275,105 +285,76 @@ const YarnForm = ({ item, initial, onClose }: YarnFormProps) => {
         </div>
       </div>
 
-      <div className={styles.editSpecs}>
-        <Field
-          label={t("directory.editor.weightClass")}
-          value={draft.weight}
-          onChange={(event) => {
-            const weight = YarnWeight.literals.find((w) => w === event.target.value);
-            if (weight) patch({ weight });
-          }}
-          render={
-            <select>
-              {YarnWeight.literals.map((weight, index) => (
-                <option key={weight} value={weight}>
-                  {index} · {t(`directory.weights.${weight}`)}
-                </option>
-              ))}
-            </select>
-          }
-        />
-        <Field
-          label={t("directory.editor.lengthPerSkein")}
-          suffix="m"
-          inputMode="decimal"
-          value={draft.lengthMeters}
-          error={error("lengthMeters", t("directory.editor.lengthInvalid"))}
-          onChange={onText("lengthMeters", "lengthMeters")}
-        />
-        <Field
-          label={t("directory.editor.skeinWeight")}
-          suffix="g"
-          inputMode="decimal"
-          value={draft.weightGrams}
-          error={error("weightGrams", t("directory.editor.gramsInvalid"))}
-          onChange={onText("weightGrams", "weightGrams")}
-        />
-        <Field
-          label={t("directory.editor.hook")}
-          suffix="mm"
-          inputMode="decimal"
-          value={draft.hookSizeMm}
-          error={error("hookSizeMm", t("directory.editor.hookInvalid"))}
-          onChange={onText("hookSizeMm", "hookSizeMm")}
-        />
-      </div>
-
-      <Field
-        multiline
-        label={t("directory.editor.notes")}
-        hint={t("directory.editor.notesHint")}
-        value={draft.notes}
-        onChange={onText("notes")}
-      />
-
-      <fieldset className={styles.fieldset}>
-        <legend>
-          {t("directory.colorways")} <span className={styles.num}>({draft.colorways.length})</span>
-        </legend>
-        <p className={styles.hint}>{t("directory.editor.colorwaysHint")}</p>
-        <div className={styles.colorwayList}>
-          {draft.colorways.map((colorway) => (
-            <ColorwayRow
-              key={colorway.key}
-              colorway={colorway}
-              open={openKey === colorway.key}
-              invalid={errors.includes("colorwaysIncomplete")}
-              onToggle={() => setOpenKey(openKey === colorway.key ? undefined : colorway.key)}
-              onChange={(changes) => patchColorway(colorway.key, changes)}
-              onRemove={() =>
-                patch(
-                  { colorways: draft.colorways.filter((other) => other.key !== colorway.key) },
-                  "colorwaysIncomplete",
-                )
-              }
-            />
-          ))}
-        </div>
-        <div>
-          <Button
-            size="sm"
-            icon="plus"
-            onClick={() => {
-              const colorway = newColorwayDraft();
-              patch({ colorways: [...draft.colorways, colorway] }, "colorwaysRequired");
-              setOpenKey(colorway.key);
+      <FormSection title={t("directory.editor.onLabel")} hint={t("directory.editor.onLabelHint")}>
+        <div className={styles.editSpecs}>
+          <Field
+            className={styles.specWide}
+            label={t("directory.editor.weightClass")}
+            value={draft.weight}
+            onChange={(event) => {
+              const weight = YarnWeight.literals.find((w) => w === event.target.value);
+              if (weight) patch({ weight });
             }}
-          >
-            {t("directory.editor.addColorway")}
-          </Button>
+            render={
+              <select>
+                {YarnWeight.literals.map((weight, index) => (
+                  <option key={weight} value={weight}>
+                    {index} · {t(`directory.weights.${weight}`)}
+                  </option>
+                ))}
+              </select>
+            }
+          />
+          <Field
+            label={t("directory.editor.lengthPerSkein")}
+            suffix="m"
+            type="number"
+            inputMode="decimal"
+            min={0}
+            step="any"
+            value={draft.lengthMeters}
+            error={error("lengthMeters", t("directory.editor.lengthInvalid"))}
+            {...numberField("lengthMeters")}
+          />
+          <Field
+            label={t("directory.editor.skeinWeight")}
+            suffix="g"
+            type="number"
+            inputMode="decimal"
+            min={0}
+            step="any"
+            value={draft.weightGrams}
+            error={error("weightGrams", t("directory.editor.gramsInvalid"))}
+            {...numberField("weightGrams")}
+          />
+          <Field
+            label={t("directory.editor.hook")}
+            suffix="mm"
+            type="number"
+            inputMode="decimal"
+            min={0.5}
+            max={40}
+            step={0.25}
+            value={draft.hookSizeMm}
+            error={error("hookSizeMm", t("directory.editor.hookInvalid"))}
+            {...numberField("hookSizeMm")}
+          />
         </div>
-      </fieldset>
+      </FormSection>
 
-      {(errors.includes("colorwaysRequired") ||
-        errors.includes("colorwaysIncomplete") ||
-        failure) && (
+      <FormSection title={t("directory.editor.notes")} hint={t("directory.editor.notesHint")}>
+        <Field
+          multiline
+          label={<span className={styles.srOnly}>{t("directory.editor.notes")}</span>}
+          value={draft.notes}
+          onChange={onText("notes")}
+        />
+      </FormSection>
+
+      {failure && (
         <div className={styles.alert} role="alert">
           <Icon name="error" size={20} />
-          {failure ??
-            (errors.includes("colorwaysRequired")
-              ? t("directory.editor.colorwayRequired")
-              : t("directory.editor.colorwayIncomplete"))}
+          {failure}
         </div>
       )}
 
@@ -406,205 +387,98 @@ const YarnForm = ({ item, initial, onClose }: YarnFormProps) => {
   );
 };
 
-interface ColorwayRowProps {
-  colorway: ColorwayDraft;
-  open: boolean;
-  /** Marks the row's empty name or family, after a save attempt. */
-  invalid: boolean;
-  onToggle: () => void;
-  onChange: (changes: Partial<ColorwayDraft>) => void;
-  onRemove: () => void;
-}
-
-const ColorwayRow = ({
-  colorway,
-  open,
-  invalid,
-  onToggle,
+// A brand by name: one of the user's, or a new one. Opens on click with every
+// brand, the typed name narrowing it once it's no longer a whole brand's.
+const BrandField = ({
+  brands,
+  value,
+  error,
   onChange,
-  onRemove,
-}: ColorwayRowProps) => {
+}: {
+  brands: ReadonlyArray<string>;
+  value: string;
+  error: string | undefined;
+  onChange: (name: string) => void;
+}) => {
   const { t } = useTranslation();
-  const id = useId();
-  const [message, setMessage] = useState("");
-  const ref = useRef<HTMLDivElement>(null);
-  // The list scrolls, so an opened row, e.g. one just added, may be out of view.
-  useEffect(() => {
-    if (open) ref.current?.scrollIntoView({ block: "nearest" });
-  }, [open]);
-  const label = colorway.name.trim() || t("directory.editor.thisColorway");
-  const photoCount = (colorway.cover ? 1 : 0) + colorway.photos.length;
-  const slotsLeft = MAX_PHOTOS_PER_COLORWAY - 1 - colorway.photos.length;
-  const extras = [
-    photoCount > 0 ? t("directory.photoCount", { count: photoCount }) : "",
-    colorway.notes.trim() ? t("directory.editor.notesShort") : "",
-  ]
-    .filter(Boolean)
-    .join(", ");
-  const exactColor = exactColorOf(colorway.exactColor);
-  const hexValid = colorway.exactColor.trim() === "" || Option.isSome(exactColor);
-
-  const add = (files: ReadonlyArray<File>) => {
-    const { cover, photos, ignored } = addPhotos(colorway, files);
-    onChange({ cover, photos });
-    setMessage(ignored > 0 ? t("directory.editor.ignored", { count: ignored }) : "");
-  };
-
+  const query = value.trim().toLowerCase();
+  const exact = brands.some((brand) => brand.toLowerCase() === query);
   return (
-    <div
-      ref={ref}
-      className={open ? `${styles.colorwayItem} ${styles.colorwayItemOpen}` : styles.colorwayItem}
+    <Autocomplete.Root
+      items={brands}
+      value={value}
+      onValueChange={onChange}
+      openOnInputClick
+      filter={(brand: string) => exact || brand.toLowerCase().includes(query)}
     >
-      <div className={styles.colorwayRow}>
-        <label className={styles.swatch} style={{ background: swatchColor(colorway) }}>
-          <span className={styles.srOnly}>{t("directory.editor.tint", { name: label })}</span>
-          <input
-            type="color"
-            value={Option.getOrElse(exactColor, () => "#b8afc0")}
-            onChange={(event) => onChange({ exactColor: event.target.value })}
-          />
-        </label>
-        <label className={styles.srOnly} htmlFor={`${id}-name`}>
-          {t("directory.editor.colorwayName")}
-        </label>
-        <input
-          id={`${id}-name`}
-          className={`${styles.rowInput} ${styles.rowName}`}
-          placeholder={t("directory.editor.colorwayName")}
-          value={colorway.name}
-          aria-invalid={invalid && !colorway.name.trim()}
-          onChange={(event) => onChange({ name: event.target.value })}
-        />
-        <label className={styles.srOnly} htmlFor={`${id}-family`}>
-          {t("directory.editor.family", { name: label })}
-        </label>
-        <select
-          id={`${id}-family`}
-          className={`${styles.rowInput} ${styles.rowFamily}`}
-          value={colorway.colorFamily}
-          aria-invalid={invalid && !colorway.colorFamily}
-          onChange={(event) =>
-            onChange({
-              colorFamily:
-                ColorFamily.literals.find((family) => family === event.target.value) ?? "",
-            })
-          }
-        >
-          <option value="">{t("directory.editor.familyPlaceholder")}</option>
-          {ColorFamily.literals.map((family) => (
-            <option key={family} value={family}>
-              {t(`directory.colorFamilies.${family}`)}
-            </option>
-          ))}
-        </select>
-        <span className={styles.rowMore}>
-          <Button
-            variant="quiet"
-            size="sm"
-            iconEnd={open ? "minus" : "plus"}
-            aria-expanded={open}
-            onClick={onToggle}
-          >
-            {open
-              ? t("directory.editor.hide")
-              : extras
-                ? t("directory.editor.detailsWith", { extras })
-                : t("directory.editor.details")}
-          </Button>
-        </span>
-        <span className={styles.rowRemove}>
-          <Button
-            variant="quiet"
-            size="sm"
-            icon="close"
-            aria-label={t("directory.editor.removeColorway", { name: label })}
-            onClick={onRemove}
-          />
-        </span>
-      </div>
+      <Field
+        label={t("directory.form.yarn.brand")}
+        hint={t("directory.editor.brandHint")}
+        autoComplete="off"
+        error={error}
+        render={<Autocomplete.Input />}
+      />
+      <Autocomplete.Portal>
+        <Autocomplete.Positioner className={styles.addPositioner} sideOffset={8} align="start">
+          <Autocomplete.Popup className={`${styles.addPopup} ${styles.brandPopup}`}>
+            <Autocomplete.List>
+              {(brand: string) => (
+                <Autocomplete.Item key={brand} value={brand} className={styles.brandItem}>
+                  {brand}
+                </Autocomplete.Item>
+              )}
+            </Autocomplete.List>
+          </Autocomplete.Popup>
+        </Autocomplete.Positioner>
+      </Autocomplete.Portal>
+    </Autocomplete.Root>
+  );
+};
 
-      {open && (
-        <div className={`${styles.colorwayDetail} ${styles.reveal}`}>
-          <Field
-            className={styles.hexField}
-            label={t("directory.form.colorway.exactColor")}
-            hint={t("directory.editor.exactColorHint")}
-            value={colorway.exactColor}
-            error={hexValid ? undefined : t("directory.form.colorway.exactColorInvalid")}
-            onChange={(event) => onChange({ exactColor: event.target.value })}
-          />
-          <fieldset className={styles.fieldset}>
-            <legend>
-              {t("directory.editor.photos")}{" "}
-              <span className={styles.num}>
-                ({photoCount}/{MAX_PHOTOS_PER_COLORWAY})
-              </span>
-            </legend>
-            <p className={styles.hint}>{t("directory.editor.photosHint")}</p>
-            <div className={styles.photosGrid}>
-              <div className={`${styles.slot} ${styles.slotCover}`}>
-                {colorway.cover ? (
-                  <PhotoSlot
-                    photo={colorway.cover}
-                    alt={t("directory.detail.mainPhoto")}
-                    badge={t("directory.editor.main")}
-                    removeLabel={t("directory.editor.mainRemove")}
-                    onRemove={() => onChange({ cover: undefined })}
-                    onReplace={(files) =>
-                      onChange({ cover: addPhotos({ photos: [] }, files, 1).cover })
-                    }
-                  />
-                ) : (
-                  <DropZone
-                    cover
-                    multiple
-                    title={t("directory.editor.mainAdd")}
-                    subtitle={t("directory.editor.mainAddSub")}
-                    icon={<CameraIcon size={32} />}
-                    onFiles={add}
-                  />
-                )}
-              </div>
-              <div className={styles.photoExtras}>
-                {colorway.photos.map((photo, index) => (
-                  <div key={photo.url} className={styles.slot}>
-                    <PhotoSlot
-                      photo={photo}
-                      alt={t("directory.editor.photoAlt", { number: index + 2 })}
-                      removeLabel={t("directory.editor.photoRemoveN", { number: index + 2 })}
-                      onRemove={() =>
-                        onChange({ photos: colorway.photos.filter((other) => other !== photo) })
-                      }
-                    />
-                  </div>
-                ))}
-                {slotsLeft > 0 ? (
-                  <DropZone
-                    multiple
-                    title={t("directory.editor.photoMore")}
-                    subtitle={t("directory.editor.slotsLeft", { count: slotsLeft })}
-                    icon={<Icon name="plus" size={22} />}
-                    onFiles={add}
-                  />
-                ) : (
-                  <div className={`${styles.drop} ${styles.dropFull}`}>
-                    <span className={styles.dropTitle}>{t("directory.editor.full")}</span>
-                    <span className={styles.dropSub}>{t("directory.editor.fullSub")}</span>
-                  </div>
-                )}
-              </div>
-            </div>
-            {message && <output className={styles.photoMessage}>{message}</output>}
-          </fieldset>
-          <Field
-            multiline
-            label={t("directory.editor.colorwayNotes")}
-            hint={t("directory.editor.colorwayNotesHint")}
-            value={colorway.notes}
-            onChange={(event) => onChange({ notes: event.target.value })}
-          />
-        </div>
-      )}
+/** The exact color: a native picker beside its hex code; an empty code means none. */
+export const ColorPicker = ({
+  value,
+  fallback,
+  onChange,
+}: {
+  value: string;
+  /** What the chip shows while none is set: the family's color. */
+  fallback: string;
+  onChange: (hex: string) => void;
+}) => {
+  const { t } = useTranslation();
+  const [touched, setTouched] = useState(false);
+  const exact = exactColorOf(value);
+  const invalid = touched && value.trim() !== "" && Option.isNone(exact);
+  return (
+    <div className={styles.picker}>
+      <label
+        className={`${styles.swatch} ${styles.pickerChip}`}
+        style={{ background: Option.getOrElse(exact, () => fallback) }}
+      >
+        <span className={styles.srOnly}>{t("directory.form.colorway.exactColorPick")}</span>
+        <input
+          type="color"
+          value={Option.getOrElse(exact, () => "#b8afc0")}
+          onChange={(event) => onChange(event.target.value)}
+        />
+      </label>
+      <Field
+        className={styles.pickerField}
+        label={t("directory.form.colorway.exactColor")}
+        value={value}
+        hint={t("directory.form.colorway.exactColorDescription")}
+        placeholder={t("directory.form.colorway.exactColorPlaceholder")}
+        autoComplete="off"
+        spellCheck={false}
+        maxLength={7}
+        error={invalid ? t("directory.form.colorway.exactColorInvalid") : undefined}
+        onChange={(event) => {
+          setTouched(false);
+          onChange(event.target.value);
+        }}
+        onBlur={() => setTouched(true)}
+      />
     </div>
   );
 };
@@ -637,7 +511,7 @@ interface DropZoneProps {
   onFiles: (files: ReadonlyArray<File>) => void;
 }
 
-const DropZone = ({
+export const DropZone = ({
   title,
   subtitle,
   icon,
@@ -675,9 +549,21 @@ interface PhotoSlotProps {
   onRemove: () => void;
   /** Offers “Replace” when given. */
   onReplace?: (files: ReadonlyArray<File>) => void;
+  /** Offers to move the photo to an earlier or later place; a missing way is disabled. */
+  move?:
+    | { number: number; back?: (() => void) | undefined; forward?: (() => void) | undefined }
+    | undefined;
 }
 
-const PhotoSlot = ({ photo, alt, badge, removeLabel, onRemove, onReplace }: PhotoSlotProps) => {
+export const PhotoSlot = ({
+  photo,
+  alt,
+  badge,
+  removeLabel,
+  onRemove,
+  onReplace,
+  move,
+}: PhotoSlotProps) => {
   const { t } = useTranslation();
   const picker = useFilePicker(false, onReplace ?? (() => undefined));
   return (
@@ -685,20 +571,39 @@ const PhotoSlot = ({ photo, alt, badge, removeLabel, onRemove, onReplace }: Phot
       <div className={styles.slotFrame}>
         <img src={photo.url} alt={alt} />
         {badge && <span className={styles.slotBadge}>{badge}</span>}
-      </div>
-      <div className={styles.slotActions}>
-        {onReplace && (
-          <Button size="sm" onClick={picker.open}>
-            {t("directory.editor.replace")}
-          </Button>
-        )}
-        <Button
-          variant="quiet"
-          size="sm"
-          icon="close"
+        <button
+          type="button"
+          className={styles.slotRemove}
           aria-label={removeLabel}
           onClick={onRemove}
-        />
+        >
+          <Icon name="close" size={16} />
+        </button>
+        {onReplace && (
+          <button type="button" className={styles.slotReplace} onClick={picker.open}>
+            {t("directory.editor.replace")}
+          </button>
+        )}
+        {move && (
+          <div className={styles.slotMove}>
+            <button
+              type="button"
+              aria-label={t("directory.editor.photoEarlier", { number: move.number })}
+              disabled={!move.back}
+              onClick={move.back}
+            >
+              <Icon name="chevron-left" size={16} />
+            </button>
+            <button
+              type="button"
+              aria-label={t("directory.editor.photoLater", { number: move.number })}
+              disabled={!move.forward}
+              onClick={move.forward}
+            >
+              <Icon name="chevron-right" size={16} />
+            </button>
+          </div>
+        )}
       </div>
       {onReplace && picker.input}
     </>

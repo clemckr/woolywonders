@@ -3,6 +3,7 @@ import type { ReactNode, SVGProps } from "react";
 import {
   ArrowDown,
   ArrowUp,
+  Camera,
   Check,
   ChevronDown,
   ChevronLeft,
@@ -53,6 +54,7 @@ const ICONS = {
   ),
   pattern: FileText,
   project: Handbag,
+  camera: Camera,
   plus: Plus,
   minus: Minus,
   check: Check,

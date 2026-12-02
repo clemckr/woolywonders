@@ -118,6 +118,28 @@
   }
 }
 
+.brandPopup {
+  width: var(--anchor-width);
+  max-height: min(280px, var(--available-height));
+  overflow-y: auto;
+
+  &[data-empty] {
+    display: none;
+  }
+}
+
+.brandItem {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  font: var(--type-body);
+  cursor: pointer;
+  outline: 0;
+
+  &[data-highlighted] {
+    background: var(--primary-soft);
+  }
+}
+
 .addItem {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -319,17 +341,6 @@
   gap: var(--space-3);
 }
 
-.status,
-.statusError {
-  margin: 0;
-  font: 600 15px/20px var(--font-sans);
-  color: var(--success);
-}
-
-.statusError {
-  color: var(--danger);
-}
-
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -477,18 +488,12 @@
   pointer-events: none;
 
   & .tileSwatch {
-    border-radius: 0;
-  }
-
-  & .boneHeading {
-    width: 70%;
-    height: 16px;
+    box-shadow: none;
   }
 
   & .boneText {
-    width: 45%;
+    width: 70%;
     height: 12px;
-    margin-top: var(--space-1);
   }
 }
 
@@ -496,12 +501,12 @@
   align-self: center;
 }
 
-/* ---------- Yarn card ---------- */
+/* ---------- Yarn card: one line of identity, then its swatches ---------- */
 .yarn {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  padding: 20px var(--space-5);
+  padding: var(--space-4) 20px 20px;
   background: var(--surface-raised);
   border-radius: var(--radius-lg);
   box-shadow:
@@ -517,31 +522,35 @@
 }
 
 .yarnHead {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "photo title actions"
+    "photo specs actions";
+  gap: var(--space-1) var(--space-4);
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3) var(--space-5);
 }
 
-.identity {
-  display: flex;
-  flex: 1 1 280px;
-  gap: 20px;
-  align-items: center;
+.yarnTitle {
+  grid-area: title;
+  align-self: end;
   min-width: 0;
 }
 
 .yarnName {
   margin: 0;
-  font: 650 20px/26px var(--font-sans);
+  font: 650 18px/24px var(--font-sans);
   color: var(--ink);
+  text-wrap: balance;
 }
 
 .yarnFiber {
   margin: 2px 0 0;
-  font: 400 15px/20px var(--font-sans);
+  overflow: hidden;
+  font: 400 14px/20px var(--font-sans);
   color: var(--ink-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .yarnBrand {
@@ -550,18 +559,19 @@
 }
 
 .yarnActions {
+  grid-area: actions;
   display: flex;
-  flex-wrap: wrap;
   gap: var(--space-2);
   align-items: center;
   justify-content: flex-end;
 }
 
 .photo {
+  grid-area: photo;
   flex: none;
   box-sizing: border-box;
-  width: 112px;
-  height: 112px;
+  width: 56px;
+  height: 56px;
   object-fit: cover;
   border-radius: var(--radius-md);
   outline: 1px solid var(--swatch-edge);
@@ -570,97 +580,51 @@
 
 .photoEmpty {
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--space-1);
   color: var(--ink);
 }
 
-.photoLabel {
-  font: 600 12px/14px var(--font-narrow);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
+/* Weight · length / grams · hook, read at a glance like a label's band. */
 .specs {
+  grid-area: specs;
+  align-self: start;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3) var(--space-7);
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
   margin: 0;
-  padding: var(--space-3) 20px;
-  border-radius: var(--radius-md);
-  background: var(--band);
+  color: var(--ink-muted);
+
+  & > div {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  & > div + div::before {
+    content: "";
+    width: 3px;
+    height: 3px;
+    border-radius: var(--radius-pill);
+    background: currentColor;
+  }
 
   & dd {
     margin: 0;
-    font: 400 17px/24px var(--font-sans);
-    color: var(--ink);
+    font: 400 15px/20px var(--font-sans);
+    white-space: nowrap;
   }
 
   & dd.num {
     font-family: var(--font-narrow);
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 600;
+    color: var(--ink);
   }
-}
-
-.notes {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  margin: 0;
-  font: 400 15px/22px var(--font-sans);
-  color: var(--ink);
-  white-space: pre-line;
-
-  & svg {
-    flex: none;
-    margin-top: 2px;
-    color: var(--ink-muted);
-  }
-}
-
-.notesClamp > span {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
 /* ---------- Colorways ---------- */
-.paletteLine {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  align-items: center;
-}
-
-/* One row: chips that wrap fall outside the height and are hidden whole.
-   The padding keeps the chips' 3px ring inside the clip. */
-.palette {
-  --chip: 44px;
-
-  display: flex;
-  flex: 1 1 240px;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  box-sizing: border-box;
-  height: calc(var(--chip) + 6px);
-  min-width: 0;
-  padding: 3px;
-  overflow: hidden;
-
-  & span {
-    width: var(--chip);
-    height: var(--chip);
-    border-radius: var(--radius-sm);
-    box-shadow:
-      0 0 0 2px var(--surface-raised),
-      0 0 0 3px var(--swatch-edge);
-  }
-}
-
 .dot {
   display: inline-block;
   flex: none;
@@ -670,23 +634,6 @@
   box-shadow: inset 0 0 0 1px var(--swatch-edge);
 }
 
-.swatches {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
-.swatchesHead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-
-  & .label {
-    margin: 0;
-  }
-}
-
 .hint {
   margin: 0;
   max-width: 64ch;
@@ -694,54 +641,148 @@
   color: var(--ink-muted);
 }
 
-.swatchGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
-  grid-auto-flow: row dense;
-  gap: var(--space-3);
+/* The colorways' disclosure: a ruled line between the yarn and its swatches. */
+.colorwaysToggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  min-height: 56px;
+  margin: 0 -8px;
+  padding: var(--space-2) 8px;
+  border: 0;
+  border-top: 1px solid var(--card-line);
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  font: 600 16px/24px var(--font-sans);
+  text-align: start;
+  cursor: pointer;
 }
 
+/* Collapsed, the line is the card's last row: center it between rule and edge. */
+.yarn:has(> .colorwaysToggle[aria-expanded="false"]) {
+  padding-bottom: 0;
+}
+
+.colorwaysToggle:hover > svg {
+  color: var(--ink);
+}
+
+.colorwaysToggle > svg {
+  flex: none;
+  color: var(--ink-muted);
+  transition: transform 200ms var(--ease-out);
+}
+
+.colorwaysToggle[aria-expanded="false"] > svg {
+  transform: rotate(-90deg);
+}
+
+.colorwaysToggle:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* The yarn's shades as one band, like the edge of a shade card. */
+.shadeStrip {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  max-width: 320px;
+  height: 12px;
+  margin-left: var(--space-2);
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  box-shadow: inset 0 0 0 1px var(--swatch-edge);
+}
+
+.shadeStrip > span {
+  flex: 1;
+  min-width: 2px;
+}
+
+.swatchGrid[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .colorwaysToggle > svg {
+    transition: none;
+  }
+}
+
+.swatchGrid {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  /* The open sheet spans a row; later swatches fill the one above it. */
+  grid-auto-flow: row dense;
+  gap: var(--space-3) 10px;
+}
+
+/* A swatch and its name, like a shade card's chip. */
 .tile {
   display: flex;
   flex-direction: column;
+  gap: 6px;
   min-width: 0;
   padding: 0;
-  overflow: hidden;
   font: inherit;
   color: var(--ink);
   text-align: left;
-  background: var(--surface-raised);
+  background: none;
   border: 0;
   border-radius: var(--radius-md);
-  box-shadow: inset 0 0 0 1px var(--card-line);
   cursor: pointer;
 
-  &:hover {
+  &:hover .tileSwatch {
     box-shadow:
-      inset 0 0 0 1px var(--ink-muted),
-      var(--shadow-1);
+      inset 0 0 0 1px var(--swatch-edge),
+      0 2px 8px rgb(0 0 0 / 0.18);
+    transform: translateY(-1px);
   }
 
   &:focus-visible {
     outline: 2px solid var(--focus-ring);
-    outline-offset: 2px;
+    outline-offset: 3px;
   }
-}
-
-.tileHit {
-  box-shadow: inset 0 0 0 2px var(--primary);
-}
-
-.tile[aria-pressed="true"] {
-  outline: 3px solid var(--ink);
-  outline-offset: 2px;
 }
 
 .tileSwatch {
   position: relative;
-  display: block;
-  aspect-ratio: 4 / 3;
-  box-shadow: inset 0 -1px 0 var(--swatch-edge);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 0 0 1px var(--swatch-edge);
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tileHit .tileSwatch {
+  box-shadow:
+    inset 0 0 0 1px var(--swatch-edge),
+    0 0 0 2px var(--surface-raised),
+    0 0 0 4px var(--primary);
+}
+
+.tile[aria-pressed="true"] .tileSwatch {
+  box-shadow:
+    inset 0 0 0 1px var(--swatch-edge),
+    0 0 0 2px var(--surface-raised),
+    0 0 0 4px var(--ink);
+}
+
+.tile[aria-pressed="true"] .tileName {
+  font-weight: 650;
 }
 
 .tileImg {
@@ -752,58 +793,50 @@
   object-fit: cover;
 }
 
-.tileHex {
-  position: absolute;
-  left: var(--space-2);
-  bottom: var(--space-2);
-  width: 22px;
-  height: 22px;
-  border-radius: var(--radius-pill);
-  box-shadow: 0 0 0 2px var(--surface-raised);
-}
-
 .tileStock {
   position: absolute;
-  right: 6px;
-  top: 6px;
+  right: 4px;
+  top: 4px;
   display: inline-flex;
   align-items: center;
-  gap: 2px;
-  height: 22px;
-  padding: 0 var(--space-2);
+  gap: 1px;
+  height: 20px;
+  padding: 0 6px 0 4px;
   border-radius: var(--radius-pill);
   background: var(--surface-raised);
   color: var(--success);
   font: 650 12px/16px var(--font-sans);
 }
 
-.tileBody {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-  padding: var(--space-2) 10px 10px;
-}
-
 .tileName {
   overflow: hidden;
-  font: 650 15px/20px var(--font-sans);
+  padding: 0 2px;
+  font: 500 13px/18px var(--font-sans);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.tileMeta {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font: 400 13px/16px var(--font-sans);
+.tileAdd {
   color: var(--ink-muted);
-}
 
-.tileIcon {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
+  & .tileSwatch {
+    background: transparent;
+    box-shadow: none;
+    outline: 1.5px dashed var(--ink-muted);
+    outline-offset: -1.5px;
+  }
+
+  &:hover,
+  &[aria-pressed="true"] {
+    color: var(--ink);
+  }
+
+  &:hover .tileSwatch,
+  &[aria-pressed="true"] .tileSwatch {
+    background: var(--band);
+    box-shadow: none;
+    transform: none;
+  }
 }
 
 /* A colorway's sheet, a full row of the grid under its tile. */
@@ -956,6 +989,41 @@
   z-index: 1;
 }
 
+.detailEdit {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.colorwayForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+
+  /* The sheet is narrow: titles sit above their fields. */
+  & .section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.colorwayFormHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.formSwatch {
+  flex: none;
+  width: 48px;
+  height: 48px;
+}
+
+.colorwayFormFields {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
 /* ---------- Edit in place ---------- */
 .edit {
   display: flex;
@@ -994,35 +1062,80 @@
   min-width: 0;
 }
 
+/* Form sections: title and hint in a column, the fields beside them. */
+.section {
+  display: grid;
+  grid-template-columns: 188px minmax(0, 1fr);
+  gap: var(--space-3) var(--space-6);
+  margin: 0;
+  padding: var(--space-5) 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  min-width: 0;
+}
+
+.sectionHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  align-content: start;
+}
+
+.sectionTitle {
+  margin: 0;
+  font: var(--type-heading);
+  color: var(--ink);
+
+  & .num {
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+}
+
+.sectionHint {
+  margin: 0;
+  font: var(--type-small);
+  color: var(--ink-muted);
+  text-wrap: pretty;
+}
+
+.sectionBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
 .editSpecs {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
-  gap: var(--space-4) var(--space-5);
-  padding: var(--space-4) 20px;
-  border-radius: var(--radius-md);
-  background: var(--band);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.specWide {
+  grid-column: 1 / -1;
 }
 
 .fieldset {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-3);
   min-width: 0;
   margin: 0;
-  padding: 20px;
+  padding: 0;
   border: 0;
-  border-radius: var(--radius-md);
-  background: var(--band);
 
   & legend {
     float: left;
     width: 100%;
     padding: 0;
-    font: 650 15px/20px var(--font-sans);
+    margin-bottom: var(--space-3);
+    font: var(--type-control);
     color: var(--ink);
   }
 
   & legend .num {
+    font-weight: 500;
     color: var(--ink-muted);
   }
 }
@@ -1034,27 +1147,27 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
   max-height: 480px;
-  margin: calc(-1 * var(--space-1));
-  padding: var(--space-1);
   overflow-y: auto;
   overscroll-behavior: contain;
-  scroll-padding-block: var(--space-1);
+  background: var(--surface-raised);
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 
 .colorwayItem {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  padding: var(--space-2);
-  border-radius: var(--radius-md);
-  background: var(--surface-raised);
-  box-shadow: inset 0 0 0 1px var(--card-line);
+  padding: var(--space-3);
+
+  & + & {
+    border-top: 1px solid var(--line);
+  }
 }
 
 .colorwayItemOpen {
-  box-shadow: inset 0 0 0 2px var(--primary);
+  background: var(--band);
 }
 
 .colorwayRow {
@@ -1147,10 +1260,6 @@
   padding: var(--space-1) var(--space-1) var(--space-2);
 }
 
-.hexField {
-  max-width: 320px;
-}
-
 .photosGrid {
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr);
@@ -1201,11 +1310,114 @@
   font: 650 12px/16px var(--font-sans);
 }
 
-.slotActions {
+/* Actions sit on the photo: remove in the corner, replace along the bottom. */
+.slotRemove,
+.slotReplace {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  background: var(--surface-raised);
+  border: 0;
+  box-shadow: var(--shadow-1);
+  cursor: pointer;
+  transition: background-color var(--duration-control) var(--ease-out);
+
+  &:hover {
+    background: var(--primary-soft);
+    color: var(--primary-ink);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+.slotRemove {
+  top: var(--space-2);
+  right: var(--space-2);
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: var(--radius-pill);
+
+  /* Larger hit area than the visible circle. */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+  }
+}
+
+.slotReplace {
+  right: var(--space-2);
+  bottom: var(--space-2);
+  height: 32px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  font: var(--type-control);
+}
+
+/* Move earlier / later, along the photo's bottom-left. */
+.slotMove {
+  position: absolute;
+  left: var(--space-2);
+  bottom: var(--space-2);
   display: flex;
   gap: var(--space-1);
-  align-items: center;
-  justify-content: space-between;
+
+  & button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    color: var(--ink);
+    background: var(--surface-raised);
+    border: 0;
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-1);
+    cursor: pointer;
+    transition: background-color var(--duration-control) var(--ease-out);
+
+    &:hover:not(:disabled) {
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+}
+
+.picker {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+/* Sits level with the input, under the field's label. */
+.pickerChip {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  margin-top: 28px;
+}
+
+.pickerField {
+  flex: 1;
+  min-width: 0;
 }
 
 .drop {
@@ -1254,13 +1466,6 @@
 
 .dropSub {
   font: 400 13px/16px var(--font-sans);
-}
-
-.dropFull {
-  cursor: default;
-  border-style: solid;
-  border-color: var(--line);
-  background: transparent;
 }
 
 .photoMessage {
@@ -1340,10 +1545,6 @@
   .editIdentity {
     grid-template-columns: 160px minmax(0, 1fr);
     gap: var(--space-4) 20px;
-  }
-
-  .specs {
-    gap: var(--space-3) 40px;
   }
 }
 
@@ -1435,41 +1636,35 @@
     padding: var(--space-4);
   }
 
-  .identity {
-    flex-basis: 100%;
-    gap: var(--space-3);
+  .yarnName {
+    font-size: 17px;
+    line-height: 22px;
   }
 
-  .yarnName {
-    font-size: 19px;
-    line-height: 24px;
+  .yarnHead {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "photo title actions"
+      "specs specs specs";
+  }
+
+  .yarnFiber {
+    white-space: normal;
   }
 
   .yarnActions {
-    width: 100%;
-    justify-content: space-between;
-  }
-
-  .photo {
-    width: 80px;
-    height: 80px;
-  }
-
-  .specs {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-3) var(--space-4);
-    padding: var(--space-3) 14px;
-  }
-
-  .palette {
-    --chip: 36px;
-
-    gap: 10px;
+    flex-direction: column-reverse;
+    align-items: flex-end;
+    gap: var(--space-1);
   }
 
   .swatchGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+    gap: var(--space-3) var(--space-2);
+  }
+
+  .colorwayFormFields {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .detail {
@@ -1490,16 +1685,13 @@
     width: 152px;
   }
 
-  .editSpecs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .section {
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-4);
-    margin: 0 calc(-1 * var(--space-1));
-    padding: 14px;
   }
 
-  .fieldset {
-    margin: 0 calc(-1 * var(--space-1));
-    padding: var(--space-4);
+  .editSpecs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .colorwayRow {

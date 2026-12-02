@@ -58,6 +58,22 @@ export interface YarnDraft {
   readonly colorways: ReadonlyArray<ColorwayDraft>;
 }
 
+// `photos` with the one at `index` moved by `delta` places.
+export const movePhoto = (photos: ReadonlyArray<PhotoDraft>, index: number, delta: -1 | 1) => {
+  const next = [...photos];
+  const target = index + delta;
+  const [moved] = next.splice(index, 1);
+  if (moved && target >= 0 && target <= next.length) next.splice(target, 0, moved);
+  else if (moved) next.splice(index, 0, moved);
+  return next;
+};
+
+// The photos can be reordered only when all of them are the colorway's own:
+// a catalog colorway's are shown, not stored, until it has its own.
+export const canReorderPhotos = (colorway: Pick<ColorwayDraft, "photos" | "savedPhotoIds">) =>
+  colorway.photos.length > 1 &&
+  colorway.photos.every((photo) => !photo.id || colorway.savedPhotoIds.includes(photo.id));
+
 export const MAX_PHOTOS_PER_COLORWAY = 4;
 
 let keys = 0;
@@ -84,12 +100,16 @@ export const newYarnDraft = (brandName: string): YarnDraft => ({
   hookSizeMm: "4",
   notes: "",
   savedCover: false,
-  colorways: [newColorwayDraft()],
+  colorways: [],
 });
 
 // Photos that come from a linked catalog entry can't be removed from here.
 const ownCover = (photo: Option.Option<string>, fromCatalog: boolean) =>
   Option.isSome(photo) && !fromCatalog;
+
+// A number input only takes "3.5", never a localized "3,5".
+const numberText = (value: Option.Option<number>) =>
+  Option.match(value, { onNone: () => "", onSome: String });
 
 export const yarnDraftOf = (
   item: typeof YarnListItem.Type,
@@ -98,8 +118,6 @@ export const yarnDraftOf = (
   locale: string | undefined,
 ): YarnDraft => {
   const { yarn } = item;
-  const number = (value: Option.Option<number>) =>
-    Option.match(value, { onNone: () => "", onSome: (n) => n.toLocaleString(locale) });
   return {
     brandName: item.brandName,
     name: yarn.name,
@@ -108,9 +126,9 @@ export const yarnDraftOf = (
       onSome: (fibers) => formatComposition(fibers, fiberNames, locale),
     }),
     weight: yarn.weight,
-    lengthMeters: number(yarn.lengthMeters),
-    weightGrams: number(yarn.weightGrams),
-    hookSizeMm: yarn.hookSizeMm.toLocaleString(locale),
+    lengthMeters: numberText(yarn.lengthMeters),
+    weightGrams: numberText(yarn.weightGrams),
+    hookSizeMm: String(yarn.hookSizeMm),
     notes: Option.getOrElse(yarn.notes, () => ""),
     cover: Option.match(yarn.coverPhoto, { onNone: () => undefined, onSome: (url) => ({ url }) }),
     savedCover: ownCover(yarn.coverPhoto, yarn.coverPhotoFromCatalog),
@@ -160,7 +178,6 @@ export type DraftError =
   | "lengthMeters"
   | "weightGrams"
   | "hookSizeMm"
-  | "colorwaysRequired"
   | "colorwaysIncomplete";
 
 // `undefined` keeps a cover, `null` removes it, a `File` replaces it.
@@ -205,12 +222,10 @@ export const toSaveInput = (draft: YarnDraft, fiberNames: FiberNames) => {
       notes: optionalText(colorway.notes),
     });
   });
-  const [first, ...rest] = colorways.flatMap((colorway) => Option.toArray(colorway));
-  if (!first) errors.push("colorwaysRequired");
-  else if (rest.length + 1 < colorways.length) errors.push("colorwaysIncomplete");
+  const complete = colorways.flatMap((colorway) => Option.toArray(colorway));
+  if (complete.length < colorways.length) errors.push("colorwaysIncomplete");
 
-  if (errors.length > 0 || !first || Option.isNone(hookSizeMm))
-    return { _tag: "Invalid", errors } as const;
+  if (errors.length > 0 || Option.isNone(hookSizeMm)) return { _tag: "Invalid", errors } as const;
 
   const payload: typeof FullYarnPayload.Type = {
     brandName: draft.brandName.trim(),
@@ -221,7 +236,7 @@ export const toSaveInput = (draft: YarnDraft, fiberNames: FiberNames) => {
     weightGrams,
     hookSizeMm: hookSizeMm.value,
     notes: optionalText(draft.notes),
-    colorways: [first, ...rest],
+    colorways: complete,
   };
   return {
     _tag: "Valid",
@@ -233,6 +248,11 @@ export const toSaveInput = (draft: YarnDraft, fiberNames: FiberNames) => {
         (id) => !colorway.photos.some((photo) => photo.id === id),
       ),
       newPhotos: colorway.photos.flatMap((photo) => (photo.file ? [photo.file] : [])),
+      // Saved photos by id, new ones by their file, in the form's order.
+      photoOrder: colorway.photos.flatMap((photo) => {
+        const entry = photo.file ?? photo.id;
+        return entry ? [entry] : [];
+      }),
     })),
   } as const;
 };

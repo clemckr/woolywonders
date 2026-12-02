@@ -3,7 +3,7 @@ import { Option, Schema } from "effect";
 
 import fr from "#/assets/i18n/fr.json";
 
-import { addPhotos, newColorwayDraft, newYarnDraft, toSaveInput } from "./yarn-draft.ts";
+import { addPhotos, movePhoto, newColorwayDraft, newYarnDraft, toSaveInput } from "./yarn-draft.ts";
 
 const fiberNames = fr.directory.fibers;
 const photoId = () => Schema.decodeSync(PhotoId)(crypto.randomUUID());
@@ -54,7 +54,8 @@ test("names every invalid field", () => {
     "colorwaysIncomplete",
   ]);
   expect(toSaveInput({ ...valid, colorways: [] }, fiberNames)).toMatchObject({
-    errors: ["colorwaysRequired"],
+    _tag: "Valid",
+    payload: { colorways: [] },
   });
 });
 
@@ -82,8 +83,16 @@ test("photo changes: removed saved photos, removed cover, new files", () => {
   assert(result._tag === "Valid");
   expect(result.cover).toBe(null);
   expect(result.colorways).toEqual([
-    { cover: null, removedPhotoIds: [removed], newPhotos: [photo] },
+    { cover: null, removedPhotoIds: [removed], newPhotos: [photo], photoOrder: [kept, photo] },
   ]);
+});
+
+test("moves a photo one place, and not past either end", () => {
+  const [a, b, c] = ["a", "b", "c"].map((url) => ({ url }));
+  expect(movePhoto([a, b, c], 0, 1)).toEqual([b, a, c]);
+  expect(movePhoto([a, b, c], 2, -1)).toEqual([a, c, b]);
+  expect(movePhoto([a, b, c], 0, -1)).toEqual([a, b, c]);
+  expect(movePhoto([a, b, c], 2, 1)).toEqual([a, b, c]);
 });
 
 test("adding photos fills the cover first and stops at four", () => {

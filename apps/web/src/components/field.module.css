@@ -52,6 +52,22 @@
   }
 }
 
+/* Numbers: the unit says the rest, so no spinner arrows; digits line up. */
+input[type="number"].input {
+  font-variant-numeric: tabular-nums;
+  appearance: textfield;
+
+  &::-webkit-inner-spin-button,
+  &::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+}
+
+.control:has(.suffix) .input {
+  padding-right: 52px;
+}
+
 select.input {
   padding-right: 44px;
   background-image:
