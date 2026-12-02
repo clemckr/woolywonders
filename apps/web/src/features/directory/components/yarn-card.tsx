@@ -2,7 +2,7 @@ import type { Colorway, YarnListItem } from "@woolywonders/core";
 
 import { useQuery } from "@tanstack/react-query";
 import { Option } from "effect";
-import { useEffect, useId, useRef, useState } from "react";
+import { Fragment, useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Button } from "#/components/button.tsx";
@@ -263,51 +263,53 @@ const Swatches = ({ id, hidden, reveal, item, onOutcome }: SwatchesProps) => {
         const selected = open !== "new" && open?.id === colorway.id;
         const stock = skeinCount(colorway);
         const hit = item.matchedColorwayIds.includes(colorway.id);
-        return [
-          <button
-            key={colorway.id}
-            type="button"
-            className={hit ? `${styles.tile} ${styles.tileHit}` : styles.tile}
-            aria-pressed={selected}
-            aria-label={
-              stock > 0
-                ? t("directory.tileLabelStock", { name: colorway.name, count: stock })
-                : colorway.name
-            }
-            onClick={() => setOpen(selected ? undefined : { id: colorway.id, editing: false })}
-          >
-            <span className={styles.tileSwatch} style={{ background: shadeOf(colorway) }}>
-              {Option.isSome(colorway.coverPhoto) && (
-                <img className={styles.tileImg} src={colorway.coverPhoto.value} alt="" />
-              )}
-              {stock > 0 && (
-                <span className={`${styles.tileStock} ${styles.num}`} aria-hidden="true">
-                  <Icon name="check" size={12} />
-                  {stock}
-                </span>
-              )}
-            </span>
-            <span className={styles.tileName}>{colorway.name}</span>
-          </button>,
-          selected &&
-            (open.editing ? (
-              <ColorwayEditor
-                key={`${colorway.id}-edit`}
-                item={item}
-                colorwayId={colorway.id}
-                stock={stock}
-                onClose={close}
-              />
-            ) : (
-              <ColorwaySheet
-                key={`${colorway.id}-sheet`}
-                colorway={colorway}
-                stock={stock}
-                onEdit={() => setOpen({ id: colorway.id, editing: true })}
-                onClose={() => setOpen(undefined)}
-              />
-            )),
-        ];
+        // Keyed by colorway, so an open editor stays mounted when a save re-sorts the tiles.
+        return (
+          <Fragment key={colorway.id}>
+            <button
+              type="button"
+              className={hit ? `${styles.tile} ${styles.tileHit}` : styles.tile}
+              aria-pressed={selected}
+              aria-label={
+                stock > 0
+                  ? t("directory.tileLabelStock", { name: colorway.name, count: stock })
+                  : colorway.name
+              }
+              onClick={() => setOpen(selected ? undefined : { id: colorway.id, editing: false })}
+            >
+              <span className={styles.tileSwatch} style={{ background: shadeOf(colorway) }}>
+                {Option.isSome(colorway.coverPhoto) && (
+                  <img className={styles.tileImg} src={colorway.coverPhoto.value} alt="" />
+                )}
+                {stock > 0 && (
+                  <span className={`${styles.tileStock} ${styles.num}`} aria-hidden="true">
+                    <Icon name="check" size={12} />
+                    {stock}
+                  </span>
+                )}
+              </span>
+              <span className={styles.tileName}>{colorway.name}</span>
+            </button>
+            {selected &&
+              (open.editing ? (
+                <ColorwayEditor
+                  key={`${colorway.id}-edit`}
+                  item={item}
+                  colorwayId={colorway.id}
+                  stock={stock}
+                  onClose={close}
+                />
+              ) : (
+                <ColorwaySheet
+                  key={`${colorway.id}-sheet`}
+                  colorway={colorway}
+                  stock={stock}
+                  onEdit={() => setOpen({ id: colorway.id, editing: true })}
+                  onClose={() => setOpen(undefined)}
+                />
+              ))}
+          </Fragment>
+        );
       })}
       {colorways && (
         <button
