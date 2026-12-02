@@ -4,6 +4,8 @@ import { Popover } from "@base-ui/react/popover";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import type { IconName } from "#/components/icon.tsx";
+
 import { Button } from "#/components/button.tsx";
 
 import styles from "./confirm-delete.module.css";
@@ -19,6 +21,8 @@ export interface ConfirmDeleteProps {
   /** What is lost, shown above Cancel / Confirm. */
   warning: ReactNode;
   size?: "sm" | "md";
+  /** Shows only this icon on the trigger, `label` becoming its accessible name. */
+  icon?: IconName;
   disabled?: boolean;
   onConfirm: () => void;
 }
@@ -34,6 +38,7 @@ export const ConfirmDelete = ({
   confirmLabelNamed,
   warning,
   size = "sm",
+  icon,
   disabled,
   onConfirm,
 }: ConfirmDeleteProps) => {
@@ -43,11 +48,11 @@ export const ConfirmDelete = ({
   return (
     <Popover.Root open={open} onOpenChange={setOpen}>
       <Popover.Trigger
-        render={<Button variant="quiet" size={size} className={styles.trigger} />}
+        render={<Button variant="quiet" size={size} icon={icon} className={styles.trigger} />}
         disabled={disabled}
-        aria-label={labelNamed}
+        aria-label={labelNamed ?? (icon ? label : undefined)}
       >
-        {label}
+        {icon ? undefined : label}
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Positioner className={styles.positioner} side="bottom" align="end" sideOffset={8}>

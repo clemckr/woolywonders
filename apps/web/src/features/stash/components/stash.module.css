@@ -128,7 +128,7 @@
 .fil {
   display: grid;
   grid-template-columns: 80px minmax(180px, 240px) minmax(0, 1fr) auto;
-  grid-template-areas: "img id shelf total" ". ed ed ed";
+  grid-template-areas: "img id shelf total";
   gap: var(--space-4) var(--space-5);
   padding: var(--space-4) var(--space-5);
   background: var(--surface-raised);
@@ -213,6 +213,11 @@
   text-align: right;
 }
 
+/* Under the yarn's details, its text lined up with theirs. */
+.removeAll {
+  margin: var(--space-2) 0 0 calc(var(--space-3) * -1);
+}
+
 .eq {
   font: var(--type-stat);
   font-variant-numeric: tabular-nums;
@@ -227,6 +232,8 @@
 /* ---------- Shelves: a row of skeins per dye lot ---------- */
 .shelves {
   grid-area: shelf;
+  /* Not stretched to the card's row, or its flex-end pushes the lots down. */
+  align-self: start;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
@@ -239,10 +246,51 @@
   gap: var(--space-1);
 }
 
+/* The dye lot's name opens its editor: rename, merge or remove the lot. */
 .dyeLot {
-  padding-left: var(--space-1);
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  /* As tall as its input, so the skeins don't move when it turns into one. */
+  min-height: 32px;
+  padding: 0 var(--space-2) 0 var(--space-1);
+  margin-left: calc(var(--space-1) * -1);
   font: var(--type-caption);
   color: var(--ink-muted);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    background-color 0.16s var(--ease-out),
+    color 0.16s var(--ease-out);
+
+  svg {
+    opacity: 0;
+    transition: opacity 0.16s var(--ease-out);
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--ink);
+    background: var(--surface-sunken);
+
+    svg {
+      opacity: 1;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  @media (hover: none) {
+    svg {
+      opacity: 1;
+    }
+  }
 }
 
 .shelfRow {
@@ -250,6 +298,51 @@
   flex-wrap: wrap;
   align-items: flex-end;
   gap: var(--space-3);
+}
+
+/* A shelf with an editor open takes the whole width; its skeins become a grid
+   so the editor sits under the selected skein's row, the rest of that row
+   packed before it. */
+.shelf[data-editing] {
+  flex-basis: 100%;
+}
+
+.shelf[data-editing] .shelfRow {
+  display: grid;
+  /* Columns stretch, so the editor spans the whole shelf. */
+  grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+  grid-auto-flow: dense;
+  justify-items: start;
+}
+
+/* The dye lot's name, turned into an input in place, with Save and Remove. */
+.lotEdit {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-left: calc(var(--space-1) * -1);
+}
+
+.lotInput {
+  box-sizing: border-box;
+  width: 12ch;
+  height: 32px;
+  padding: 0 var(--space-2);
+  font: var(--type-caption);
+  color: var(--ink);
+  background: var(--surface-sunken);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  outline: 0;
+
+  &::placeholder {
+    color: var(--ink-muted);
+  }
+
+  &:focus-visible {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px var(--focus-ring);
+  }
 }
 
 .shelfNew {
@@ -345,14 +438,23 @@
 
 /* ---------- Editing a skein or adding a dye lot ---------- */
 .editor {
-  grid-area: ed;
+  position: relative;
+  flex-basis: 100%;
+  grid-column: 1 / -1;
+  box-sizing: border-box;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3) var(--space-5);
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-3) calc(var(--space-4) + 32px) var(--space-3) var(--space-4);
   background: var(--surface-sunken);
   border-radius: var(--radius-md);
+}
+
+.editorClose {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
 }
 
 .editorQ {
@@ -402,7 +504,7 @@
 @media (max-width: 47.99rem) {
   .fil {
     grid-template-columns: 64px minmax(0, 1fr);
-    grid-template-areas: "img id" "total total" "shelf shelf" "ed ed";
+    grid-template-areas: "img id" "total total" "shelf shelf";
     gap: var(--space-4);
     padding: var(--space-4);
   }
@@ -427,6 +529,10 @@
 
   .ball {
     width: 52px;
+  }
+
+  .shelf[data-editing] .shelfRow {
+    grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
   }
 
   .editor .levels,

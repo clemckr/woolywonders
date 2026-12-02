@@ -391,7 +391,22 @@
     "editorTitle": "Il reste combien sur la pelote {{number}} ?",
     "editorNote": "{{lot}} · à 0 %, la pelote quitte ton stock.",
     "remove": "Retirer la pelote",
-    "levels": "Ce qui reste sur la pelote"
+    "levels": "Ce qui reste sur la pelote",
+    "editLotLabel": "Modifier {{name}}",
+    "editLotHint": "Corrige le numéro de l’étiquette, ou laisse vide pour « sans bain ». Le numéro d’un autre bain fusionne les deux.",
+    "saveLot": "Enregistrer",
+    "removeLot": "Retirer le bain",
+    "removeLotWarning_one": "{{lot}} : sa pelote quitte ton stock.",
+    "removeLotWarning_other": "{{lot}} : ses {{count}} pelotes quittent ton stock.",
+    "removedLot": "{{lot}} retiré",
+    "removeAll": "Retirer du stock",
+    "removeAllLabel": "Retirer {{name}} du stock",
+    "removeAllConfirm_one": "Retirer {{count}} pelote",
+    "removeAllConfirm_other": "Retirer {{count}} pelotes",
+    "removeAllWarning_one": "La pelote {{name}} quitte ton stock. Le coloris reste dans ton répertoire.",
+    "removeAllWarning_other": "Les {{count}} pelotes {{name}} quittent ton stock. Le coloris reste dans ton répertoire.",
+    "removedAll_one": "{{count}} pelote {{name}} retirée",
+    "removedAll_other": "{{count}} pelotes {{name}} retirées"
   },
   "wishlist": {
     "quantityLabel": "Pelotes souhaitées, {{name}}",

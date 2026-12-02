@@ -144,14 +144,19 @@ export function useStash(search: StashSearch) {
     onSettled: invalidate,
   });
 
-  const removeSkein = (skein: SkeinJson) =>
-    removeMutation.mutate([skein], {
+  // A skein, a dye lot or a whole colorway, with a toast that brings them back.
+  const removeSkeins = (removed: ReadonlyArray<SkeinJson>, message: string) =>
+    removeMutation.mutate(removed, {
       onSuccess: () =>
-        toast(t("stash.detail.removed"), {
-          tone: "success",
-          undo: () => restoreMutation.mutate([skein]),
-        }),
+        toast(message, { tone: "success", undo: () => restoreMutation.mutate(removed) }),
     });
+
+  const dyeLotMutation = useMutation({
+    mutationFn: (input: { skeins: ReadonlyArray<SkeinJson>; dyeLot: Option.Option<string> }) =>
+      runtime.runPromise(StashService.use((stash) => stash.setDyeLot(input.skeins, input.dyeLot))),
+    onError: showError,
+    onSettled: invalidate,
+  });
 
   // Shows the new skeins' dye lot, with a toast that deletes them again.
   const onAdded = (added: ReadonlyArray<SkeinJson>) => {
@@ -183,7 +188,11 @@ export function useStash(search: StashSearch) {
       group.colorway.id === recent.colorway && dyeLot.key === recent.lot,
     setRemaining: (skein: SkeinJson, remaining: RemainingValue) =>
       remainingMutation.mutate({ skein, remaining }),
-    removeSkein,
+    removeSkein: (skein: SkeinJson) => removeSkeins([skein], t("stash.detail.removed")),
+    removeSkeins,
+    renameDyeLot: (lot: DyeLotGroup, dyeLot: Option.Option<string>, onSuccess: () => void) =>
+      dyeLotMutation.mutate({ skeins: lot.skeins, dyeLot }, { onSuccess }),
+    renamePending: dyeLotMutation.isPending,
     removePending: removeMutation.isPending,
     onAdded,
   };
@@ -216,7 +225,7 @@ export const decodeCount = Schema.decodeUnknownOption(
   ),
 );
 
-const toDyeLot = (value: string) => Option.liftPredicate(value.trim(), (lot) => lot !== "");
+export const toDyeLot = (value: string) => Option.liftPredicate(value.trim(), (lot) => lot !== "");
 
 // The add form: a colorway, unless given, then the skeins' dye lot, count and remaining.
 export function useAddSkeins(options: {

@@ -83,10 +83,22 @@ export class StashService extends Context.Service<StashService>()(
           payload: { remaining, dyeLot: skein.dyeLot, notes: skein.notes },
         });
 
+      // Moves skeins to another dye lot, or none: renames or merges a lot.
+      const setDyeLot = (skeins: ReadonlyArray<SkeinJson>, dyeLot: Option.Option<string>) =>
+        Effect.forEach(
+          skeins,
+          ({ id, remaining, notes }) =>
+            api.skeins.update({ params: { id }, payload: { remaining, dyeLot, notes } }),
+          { concurrency: 4, discard: true },
+        );
+
       // Undoes a removal. The skeins come back with new ids.
       const restoreSkeins = (skeins: ReadonlyArray<SkeinJson>) =>
-        Effect.forEach(skeins, ({ colorwayId, remaining, dyeLot, notes }) =>
-          api.skeins.create({ payload: { colorwayId, remaining, dyeLot, notes } }),
+        Effect.forEach(
+          skeins,
+          ({ colorwayId, remaining, dyeLot, notes }) =>
+            api.skeins.create({ payload: { colorwayId, remaining, dyeLot, notes } }),
+          { concurrency: 4 },
         );
 
       return {
@@ -94,6 +106,7 @@ export class StashService extends Context.Service<StashService>()(
         listColorwayChoices,
         addSkeins,
         setRemaining,
+        setDyeLot,
         removeSkeins,
         restoreSkeins,
       };

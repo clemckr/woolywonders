@@ -391,7 +391,22 @@
     "editorTitle": "How much is left on skein {{number}}?",
     "editorNote": "{{lot}} · at 0 %, the skein leaves your stash.",
     "remove": "Remove the skein",
-    "levels": "What is left on the skein"
+    "levels": "What is left on the skein",
+    "editLotLabel": "Edit {{name}}",
+    "editLotHint": "Fix the number on the label, or leave it empty for no dye lot. Another lot’s number merges the two.",
+    "saveLot": "Save",
+    "removeLot": "Remove the dye lot",
+    "removeLotWarning_one": "{{lot}}: its skein leaves your stash.",
+    "removeLotWarning_other": "{{lot}}: its {{count}} skeins leave your stash.",
+    "removedLot": "{{lot}} removed",
+    "removeAll": "Remove from stash",
+    "removeAllLabel": "Remove {{name}} from stash",
+    "removeAllConfirm_one": "Remove {{count}} skein",
+    "removeAllConfirm_other": "Remove {{count}} skeins",
+    "removeAllWarning_one": "The {{count}} {{name}} skein leaves your stash. The colorway stays in your directory.",
+    "removeAllWarning_other": "All {{count}} {{name}} skeins leave your stash. The colorway stays in your directory.",
+    "removedAll_one": "{{count}} {{name}} skein removed",
+    "removedAll_other": "{{count}} {{name}} skeins removed"
   },
   "wishlist": {
     "quantityLabel": "Skeins wished, {{name}}",
