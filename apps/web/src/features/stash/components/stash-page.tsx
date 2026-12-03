@@ -103,8 +103,11 @@ export const StashPage = ({ search }: { search: Parameters<typeof useStash>[0] }
   const [adding, setAdding] = useState<"new">();
 
   const yarnById = new Map(yarns.map((item) => [item.yarn.id, item]));
-  const facetsOf = (group: ColorwayGroup) =>
-    yarnFacets(yarnById.get(group.colorway.yarnId), [group.colorway.colorFamily]);
+  const facetsOf = (group: ColorwayGroup) => ({
+    ...yarnFacets(yarnById.get(group.colorway.yarnId), [group.colorway.colorFamily]),
+    inStock: group.skeinCount,
+    remaining: group.dyeLots.flatMap((lot) => lot.skeins.map((skein) => skein.remaining)),
+  });
   // The tabs count what the search and the filters leave.
   const scoped = stash.groups.filter((group) => matches(filters, facetsOf(group)));
   const groups = scoped.filter(

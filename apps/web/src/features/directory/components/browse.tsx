@@ -25,6 +25,9 @@ export interface Faceted {
   readonly weight: WeightName | undefined;
   readonly colorFamilies: ReadonlyArray<Family>;
   readonly fibers: ReadonlyArray<FiberName>;
+  /** Stash only: how many skeins are in stock, and each one's remaining percentage. */
+  readonly inStock?: number;
+  readonly remaining?: ReadonlyArray<number>;
 }
 
 export interface Picked {
@@ -32,9 +35,18 @@ export interface Picked {
   readonly weight: ReadonlyArray<WeightName>;
   readonly colorFamily: ReadonlyArray<Family>;
   readonly fiber: ReadonlyArray<FiberName>;
+  readonly inStock: ReadonlyArray<number>;
+  readonly remaining: ReadonlyArray<number>;
 }
 
-export const noFilters: Picked = { brandId: [], weight: [], colorFamily: [], fiber: [] };
+export const noFilters: Picked = {
+  brandId: [],
+  weight: [],
+  colorFamily: [],
+  fiber: [],
+  inStock: [],
+  remaining: [],
+};
 
 /** A yarn's facets; a colorway narrows the color families to its own. */
 export const yarnFacets = (
@@ -63,7 +75,9 @@ export const matches = (picked: Picked, item: Faceted) =>
   anyOf(picked.brandId, item.brandId ? [item.brandId] : []) &&
   anyOf(picked.weight, item.weight ? [item.weight] : []) &&
   anyOf(picked.colorFamily, item.colorFamilies) &&
-  anyOf(picked.fiber, item.fibers);
+  anyOf(picked.fiber, item.fibers) &&
+  anyOf(picked.inStock, item.inStock === undefined ? [] : [item.inStock]) &&
+  anyOf(picked.remaining, item.remaining ?? []);
 
 const toggled = <A,>(list: ReadonlyArray<A>, value: A) =>
   list.includes(value) ? list.filter((other) => other !== value) : [...list, value];
@@ -155,6 +169,15 @@ export const Browse = ({
   const weightCounts = tally(facets.flatMap((item) => (item.weight ? [item.weight] : [])));
   const familyCounts = tally(facets.flatMap((item) => item.colorFamilies));
   const fiberCounts = tally(facets.flatMap((item) => item.fibers));
+  const inStockCounts = tally(
+    facets.flatMap((item) => (item.inStock === undefined ? [] : [item.inStock])),
+  );
+  const inStocks = [...inStockCounts.keys()].toSorted((a, b) => a - b);
+  // A colorway counts once per percentage, however many of its skeins share it.
+  const remainingCounts = tally(facets.flatMap((item) => [...new Set(item.remaining)]));
+  const remainings = [...remainingCounts.keys()].toSorted((a, b) => b - a);
+  const percent = new Intl.NumberFormat(i18n.resolvedLanguage, { style: "percent" });
+  const remainingName = (value: number) => percent.format(value / 100);
 
   // Fiber names are lowercase, to read well inside a composition.
   const fiberName = (fiber: FiberName) => {
@@ -195,10 +218,23 @@ export const Browse = ({
         label: t("directory.chipColor", { family: familyName(family) }),
         remove: () => setPicked((p) => ({ ...p, colorFamily: toggled(p.colorFamily, family) })),
       })),
+    ...inStocks
+      .filter((count) => picked.inStock.includes(count))
+      .map((count) => ({
+        key: `inStock-${count}`,
+        label: t("directory.chipInStock", { count }),
+        remove: () => setPicked((p) => ({ ...p, inStock: toggled(p.inStock, count) })),
+      })),
+    ...remainings
+      .filter((value) => picked.remaining.includes(value))
+      .map((value) => ({
+        key: `remaining-${value}`,
+        label: t("directory.chipRemaining", { percent: remainingName(value) }),
+        remove: () => setPicked((p) => ({ ...p, remaining: toggled(p.remaining, value) })),
+      })),
     ...chips,
   ];
-  const pickedCount =
-    picked.brandId.length + picked.weight.length + picked.colorFamily.length + picked.fiber.length;
+  const pickedCount = Object.values(picked).reduce((sum, list) => sum + list.length, 0);
   const filtering = query.trim() !== "" || allChips.length > 0;
 
   return (
@@ -330,6 +366,36 @@ export const Browse = ({
                 />
               ))}
           </fieldset>
+          {inStocks.length > 0 && (
+            <fieldset className={styles.group}>
+              <legend>{t("directory.filterInStock")}</legend>
+              {inStocks.map((count) => (
+                <Check
+                  key={count}
+                  label={t("directory.inStockSkeins", { count })}
+                  count={inStockCounts.get(count)}
+                  checked={picked.inStock.includes(count)}
+                  onToggle={() => setPicked((p) => ({ ...p, inStock: toggled(p.inStock, count) }))}
+                />
+              ))}
+            </fieldset>
+          )}
+          {remainings.length > 0 && (
+            <fieldset className={styles.group}>
+              <legend>{t("directory.filterRemaining")}</legend>
+              {remainings.map((value) => (
+                <Check
+                  key={value}
+                  label={remainingName(value)}
+                  count={remainingCounts.get(value)}
+                  checked={picked.remaining.includes(value)}
+                  onToggle={() =>
+                    setPicked((p) => ({ ...p, remaining: toggled(p.remaining, value) }))
+                  }
+                />
+              ))}
+            </fieldset>
+          )}
         </section>
       </div>
 
