@@ -1,0 +1,433 @@
+/* Directory, Stash and Wishlist: tally and action, then a sticky toolbar.
+   Wide (≥80rem): filters beside the results. Compact: filters in a panel behind
+   a button, pinned under the toolbar. Phone (<48rem): one column. */
+.page {
+  --card-line: light-dark(
+    color-mix(in srgb, var(--ink) 9%, transparent),
+    color-mix(in srgb, var(--ink) 13%, transparent)
+  );
+  --swatch-edge: light-dark(rgb(34 22 45 / 0.2), rgb(255 255 255 / 0.22));
+  /* The sticky toolbar's height: its padding, the search field, the tabs' line. */
+  --tools-height: calc(52px + 48px + 3 * var(--space-3));
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.num {
+  font-family: var(--font-narrow);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* ---------- Head: the tally, then the page's one primary action ---------- */
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.sum {
+  margin: 0;
+  font: var(--type-small);
+  color: var(--ink-muted);
+
+  b {
+    font: 700 16px/20px var(--font-narrow);
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+}
+
+/* ---------- Toolbar, pinned while the results scroll ---------- */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-block: calc(-1 * var(--space-3));
+  padding-block: var(--space-3);
+  background: var(--surface);
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+  align-items: center;
+}
+
+/* Search and the filter toggle share a line; the tabs always take the next. */
+.search {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.searchIcon {
+  position: absolute;
+  left: var(--space-4);
+  top: 15px;
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+.searchInput {
+  box-sizing: border-box;
+  width: 100%;
+  height: 52px;
+  padding: 0 52px 0 48px;
+  font: var(--type-body);
+  color: var(--ink);
+  background: var(--surface-raised);
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-1);
+
+  &::placeholder {
+    color: var(--ink-faint);
+  }
+
+  &:hover {
+    border-color: var(--ink-muted);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+    border-color: var(--primary);
+  }
+
+  &::-webkit-search-cancel-button {
+    display: none;
+  }
+}
+
+.searchClear {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+}
+
+/* Its own line, the tabs keeping their natural width. */
+.tabsRow {
+  display: flex;
+  flex-basis: 100%;
+  min-width: 0;
+}
+
+.filterToggle[aria-expanded="true"] {
+  background: var(--primary-soft);
+  color: var(--primary-ink);
+}
+
+/* ---------- Filters ---------- */
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.filtersHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 32px;
+
+  & h2 {
+    margin: 0;
+    font: var(--type-heading);
+  }
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  & legend {
+    padding: 0 0 var(--space-2);
+    font: 650 15px/20px var(--font-sans);
+    color: var(--ink);
+  }
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 40px;
+  margin: 0 calc(-1 * var(--space-2));
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  font: 400 15px/20px var(--font-sans);
+  color: var(--ink);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--surface-sunken);
+  }
+
+  & input {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--primary);
+  }
+}
+
+.dot {
+  display: inline-block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-right: 12px;
+  vertical-align: middle;
+  border-radius: var(--radius-pill);
+  box-shadow: inset 0 0 0 1px var(--swatch-edge);
+}
+
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.count {
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+/* ---------- Results, after the active filters ---------- */
+.results {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+  transition: opacity var(--duration-control) var(--ease-out);
+}
+
+/* Older results while new ones load. The delay keeps fast responses from flickering. */
+.results[aria-busy="true"] {
+  opacity: 0.55;
+  transition-delay: 200ms;
+}
+
+.summaryBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 var(--space-2) 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--primary-soft);
+  color: var(--primary-ink);
+  font: 600 14px/20px var(--font-sans);
+  cursor: pointer;
+
+  &:hover {
+    background: color-mix(in srgb, var(--primary) 18%, var(--primary-soft));
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+.none {
+  margin-top: var(--space-6);
+}
+
+/* ---------- Compact: filters in a panel behind the Filtres button ---------- */
+@media (width < 80rem) {
+  /* Own scroll past a long list of options, so the pinned panel never
+     hides the whole screen. */
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5) var(--space-6);
+    box-sizing: border-box;
+    max-height: min(60dvh, 480px);
+    padding: 20px var(--space-5);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--surface-raised);
+    border-radius: var(--radius-lg);
+    box-shadow:
+      inset 0 0 0 1px var(--card-line),
+      var(--shadow-1);
+    animation: reveal 280ms var(--ease-out);
+
+    &:not([data-open]) {
+      display: none;
+    }
+  }
+
+  .filtersHead {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Wide: filters beside the results, both in view ---------- */
+@media (width >= 80rem) {
+  .page {
+    --tools-height: calc(52px + 2 * var(--space-3));
+
+    display: grid;
+    grid-template-columns: minmax(232px, 264px) minmax(0, 1fr);
+    gap: var(--space-5) 40px;
+    align-items: start;
+  }
+
+  .head,
+  .tools {
+    grid-column: 1 / -1;
+  }
+
+  /* Its children join the page's grid: the toolbar on top, the filters in a column. */
+  .top {
+    display: contents;
+  }
+
+  /* No filter toggle here: the tabs join the search's line. */
+  .search {
+    flex-basis: 340px;
+  }
+
+  .tabsRow {
+    flex-basis: auto;
+  }
+
+  .filterToggle {
+    display: none;
+  }
+
+  .tools {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    margin-block: calc(-1 * var(--space-3));
+    padding-block: var(--space-3);
+    background: var(--surface);
+  }
+
+  /* Own scroll when taller than the screen. Its height leaves room for the
+     layout's bottom padding (--space-8), or at the end of the page the list
+     would push it up under the toolbar. The inline padding keeps the
+     options' hover background inside the clip. */
+  .filters {
+    grid-column: 1;
+    position: sticky;
+    top: calc(var(--tools-height) + var(--space-4));
+    box-sizing: border-box;
+    max-height: calc(100dvh - var(--tools-height) - var(--space-4) - var(--space-8));
+    margin-inline: calc(-1 * var(--space-2));
+    padding-inline: var(--space-2);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .results {
+    grid-column: 2;
+  }
+}
+
+/* ---------- Phone: one column ---------- */
+@media (width < 48rem) {
+  .page {
+    gap: 20px;
+  }
+
+  .filterToggle {
+    height: 52px;
+  }
+
+  .results {
+    gap: 40px;
+  }
+
+  /* The head stays pinned above the scrolling options. */
+  .filters {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 0 var(--space-4) var(--space-4);
+  }
+
+  .filtersHead {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding-top: var(--space-4);
+    padding-bottom: var(--space-2);
+    background: var(--surface-raised);
+  }
+}
+
+/* Below sm, like the bottom nav: the filter toggle shrinks to its icon, leaving
+   the search room; the label stays for screen readers. */
+@media (width < 40rem) {
+  .filterToggle {
+    width: 52px;
+    padding: 0;
+
+    & > span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filters {
+    animation: none;
+  }
+}

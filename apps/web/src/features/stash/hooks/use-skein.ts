@@ -173,6 +173,7 @@ export function useStash(search: StashSearch) {
 
   return {
     isEmpty: skeins.length === 0,
+    all,
     groups,
     skeinCount: groups.reduce((total, group) => total + group.skeinCount, 0),
     query,

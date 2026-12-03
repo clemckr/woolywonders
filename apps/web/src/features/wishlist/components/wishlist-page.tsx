@@ -1,16 +1,22 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useRouter } from "@tanstack/react-router";
 import { Option } from "effect";
-import { useId, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import type { WishlistSearch } from "#/features/wishlist/hooks/use-wish.ts";
+import type { WishEntry, WishlistSearch } from "#/features/wishlist/hooks/use-wish.ts";
 
 import { Button } from "#/components/button.tsx";
 import { Counter } from "#/components/counter.tsx";
 import { EmptyState } from "#/components/empty-state.tsx";
-import { Icon } from "#/components/icon.tsx";
 import { YarnWeight } from "#/components/yarn-weight.tsx";
+import {
+  Browse,
+  matches,
+  NoMatch,
+  noFilters,
+  yarnFacets,
+} from "#/features/directory/components/browse.tsx";
 import {
   yarnsQueryOptions,
   useFiberNames,
@@ -30,7 +36,6 @@ import styles from "./wishlist.module.css";
 /** Yarn › Wishlist: one card per wished colorway, bought into the stash in one tap. */
 export const WishlistPage = ({ search }: { search: WishlistSearch }) => {
   const { t, i18n } = useTranslation();
-  const id = useId();
   const unit = useUnitFormat();
   const fiberNames = useFiberNames();
   const wishlist = useWishlist(search);
@@ -38,14 +43,23 @@ export const WishlistPage = ({ search }: { search: WishlistSearch }) => {
     data: { items: yarns },
   } = useSuspenseQuery(yarnsQueryOptions);
   const [query, setQuery] = useState("");
+  const [filters, setFilters] = useState(noFilters);
   const [adding, setAdding] = useState(false);
 
+  const yarnById = new Map(yarns.map((item) => [item.yarn.id, item]));
+  const facetsOf = ({ wish }: WishEntry) =>
+    yarnFacets(yarnById.get(wish.colorway.yarnId), [wish.colorway.colorFamily]);
   const term = query.trim().toLocaleLowerCase();
-  const entries = wishlist.entries.filter(({ wish, yarnName, brandName }) =>
-    [wish.colorway.name, yarnName, brandName].some((name) =>
-      name.toLocaleLowerCase().includes(term),
-    ),
+  const entries = wishlist.entries.filter(
+    (entry) =>
+      [entry.wish.colorway.name, entry.yarnName, entry.brandName].some((name) =>
+        name.toLocaleLowerCase().includes(term),
+      ) && matches(filters, facetsOf(entry)),
   );
+  const clearAll = () => {
+    setQuery("");
+    setFilters(noFilters);
+  };
 
   const addButton = (
     <Button variant="primary" icon="plus" onClick={() => setAdding(true)}>
@@ -80,42 +94,31 @@ export const WishlistPage = ({ search }: { search: WishlistSearch }) => {
     );
 
   return (
-    <div className={stash.page}>
-      <div className={stash.head}>
-        <p className={stash.sum}>
+    <Browse
+      summary={
+        <>
           <b>{wishlist.entries.length}</b>{" "}
           {t("wishlist.count", { count: wishlist.entries.length }).replace(/^\d+\s*/, "")}
           {" · "}
           <b>{wishlist.skeinCount}</b>{" "}
           {t("wishlist.toBuy", { count: wishlist.skeinCount }).replace(/^\d+\s*/, "")}
-        </p>
-        {addButton}
-      </div>
-
-      <div className={stash.controls}>
-        <div className={stash.search}>
-          <label className={stash.srOnly} htmlFor={`${id}-search`}>
-            {t("wishlist.search")}
-          </label>
-          <span className={stash.searchIcon}>
-            <Icon name="search" size={22} />
-          </span>
-          <input
-            id={`${id}-search`}
-            className={stash.searchInput}
-            type="search"
-            autoComplete="off"
-            placeholder={t("wishlist.search")}
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-          />
-        </div>
-      </div>
-
-      <div className={stash.list}>
+        </>
+      }
+      action={addButton}
+      searchLabel={t("wishlist.search")}
+      searchPlaceholder={t("wishlist.search")}
+      query={query}
+      onQueryChange={setQuery}
+      facets={wishlist.entries.map(facetsOf)}
+      picked={filters}
+      onPickedChange={setFilters}
+      onClearAll={clearAll}
+      resultsLabel={t("wishlist.title")}
+    >
+      <div className={`${stash.list} ${styles.list}`}>
         {entries.map((entry) => {
           const { wish } = entry;
-          const yarn = yarns.find((item) => item.yarn.id === wish.colorway.yarnId)?.yarn;
+          const yarn = yarnById.get(wish.colorway.yarnId)?.yarn;
           return (
             <article
               key={wish.id}
@@ -164,6 +167,7 @@ export const WishlistPage = ({ search }: { search: WishlistSearch }) => {
                   {t("wishlist.buy.title")}
                 </Button>
                 <Button
+                  className={styles.remove}
                   variant="quiet"
                   icon="close"
                   aria-label={`${t("wishlist.remove")} · ${wish.colorway.name}`}
@@ -176,10 +180,10 @@ export const WishlistPage = ({ search }: { search: WishlistSearch }) => {
         })}
       </div>
 
-      {entries.length === 0 && <p className={stash.none}>{t("wishlist.noResults")}</p>}
+      {entries.length === 0 && <NoMatch title={t("wishlist.noResults")} onClear={clearAll} />}
 
       {dialogs}
-    </div>
+    </Browse>
   );
 };
 
