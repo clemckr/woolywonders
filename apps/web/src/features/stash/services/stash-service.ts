@@ -1,4 +1,11 @@
-import type { Colorway, ColorwayId, Page, Remaining, Skein, SkeinId } from "@woolywonders/core";
+import type {
+  Colorway,
+  Page,
+  Remaining,
+  Skein,
+  SkeinCreateMany,
+  SkeinId,
+} from "@woolywonders/core";
 
 import { MAX_PAGE_LIMIT } from "@woolywonders/core";
 import { Context, Effect, Layer, Option } from "effect";
@@ -69,13 +76,9 @@ export class StashService extends Context.Service<StashService>()(
           discard: true,
         });
 
-      // Creates `count` identical skeins in one request: all of them or none.
-      const addSkeins = (input: {
-        colorwayId: ColorwayId;
-        dyeLot: Option.Option<string>;
-        remaining: typeof Remaining.Type;
-        count: number;
-      }) => api.skeins.createMany({ payload: { ...input, notes: Option.none() } });
+      // Creates `count` skeins of each dye lot in one request: all of them or none.
+      const addSkeins = (input: Omit<SkeinCreateMany, "notes">) =>
+        api.skeins.createMany({ payload: { ...input, notes: Option.none() } });
 
       const setRemaining = (skein: SkeinJson, remaining: typeof Remaining.Type) =>
         api.skeins.update({

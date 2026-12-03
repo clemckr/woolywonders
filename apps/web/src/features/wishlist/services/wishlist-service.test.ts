@@ -51,9 +51,10 @@ const wishRequests = async (count: number) => {
     const { pathname } = new URL(request.url);
     const body = request.body ? JSON.parse(await request.text()) : undefined;
     if (pathname === "/api/skeins/batch") {
-      sent.push(`${request.method} ${pathname} count=${body.count}`);
+      const [lot] = body.lots;
+      sent.push(`${request.method} ${pathname} lots=${body.lots.length} count=${lot.count}`);
       return Response.json(
-        Array.from({ length: body.count }, () => skein),
+        Array.from({ length: lot.count }, () => skein),
         { status: 201 },
       );
     }
@@ -74,11 +75,11 @@ const wishRequests = async (count: number) => {
 
 test("buying part of a wish lowers its quantity, buying all of it removes it", async () => {
   expect(await wishRequests(3)).toEqual([
-    "POST /api/skeins/batch count=3",
+    "POST /api/skeins/batch lots=1 count=3",
     `PUT /api/wishes/${wish.id} {"quantity":1}`,
   ]);
   expect(await wishRequests(4)).toEqual([
-    "POST /api/skeins/batch count=4",
+    "POST /api/skeins/batch lots=1 count=4",
     `DELETE /api/wishes/${wish.id}`,
   ]);
 });

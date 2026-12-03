@@ -57,9 +57,8 @@ export class WishlistService extends Context.Service<WishlistService>()(
       }) {
         const added = yield* stash.addSkeins({
           colorwayId: input.wish.colorwayId,
-          dyeLot: Option.some(input.dyeLot),
           remaining: 100,
-          count: input.count,
+          lots: [{ dyeLot: Option.some(input.dyeLot), count: input.count }],
         });
         const left = input.wish.quantity - input.count;
         yield* (left > 0 ? setQuantity(input.wish, left) : removeWish(input.wish)).pipe(

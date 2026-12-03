@@ -38,7 +38,7 @@
 
 .value {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: center;
   min-width: 64px;
 }

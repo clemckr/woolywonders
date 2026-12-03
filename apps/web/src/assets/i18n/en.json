@@ -344,7 +344,12 @@
       "existingLot_one": "{{count}} skein already in this dye lot.",
       "existingLot_other": "{{count}} skeins already in this dye lot.",
       "added_one": "{{count}} {{colorway}} skein added to stash",
-      "added_other": "{{count}} {{colorway}} skeins added to stash"
+      "added_other": "{{count}} {{colorway}} skeins added to stash",
+      "dyeLots": "Dye lots",
+      "addLot": "Add another dye lot",
+      "removeLot": "Remove dye lot {{number}}",
+      "sameLot": "Same dye lot as above: the skeins are added together.",
+      "lotCount": "Skeins"
     },
     "detail": {
       "hint": "Tap a notch to set how much remains. At 10 %, you can mark the skein as used up.",

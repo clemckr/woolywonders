@@ -344,7 +344,12 @@
       "existingLot_one": "{{count}} pelote déjà dans ce bain.",
       "existingLot_other": "{{count}} pelotes déjà dans ce bain.",
       "added_one": "{{count}} pelote {{colorway}} ajoutée au stock",
-      "added_other": "{{count}} pelotes {{colorway}} ajoutées au stock"
+      "added_other": "{{count}} pelotes {{colorway}} ajoutées au stock",
+      "dyeLots": "Bains",
+      "addLot": "Ajouter un autre bain",
+      "removeLot": "Retirer le bain {{number}}",
+      "sameLot": "Même bain qu’au-dessus : les pelotes s’additionnent.",
+      "lotCount": "Pelotes"
     },
     "detail": {
       "hint": "Touche un cran pour régler ce qui reste. Au cran 10 %, tu peux déclarer la pelote épuisée.",

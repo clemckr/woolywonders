@@ -3,7 +3,7 @@ import type { ColorwayId, SkeinId } from "@woolywonders/core";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useRouter } from "@tanstack/react-router";
 import { Option } from "effect";
-import { Fragment, useState } from "react";
+import { Fragment, useLayoutEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import type { ColorwayGroup } from "#/features/stash/lib/stash-groups.ts";
@@ -45,6 +45,8 @@ import styles from "./stash.module.css";
 type Tab = "all" | "open" | "low";
 
 // Under one full skein left.
+// Shelves are bottom-aligned, so the bottom edge identifies a line.
+const bottom = (el: HTMLElement) => el.offsetTop + el.offsetHeight;
 const isLow = (group: ColorwayGroup) => group.total < 100;
 const isOpen = (group: ColorwayGroup) => group.total < group.skeinCount * 100;
 
@@ -89,6 +91,9 @@ export const StashPage = ({ search }: { search: Parameters<typeof useStash>[0] }
   const [tab, setTab] = useState<Tab>("all");
   const [filters, setFilters] = useState(noFilters);
   const [picked, setPicked] = useState<SkeinId>();
+  // Key of the dye lot the editor opens after: the last one on the selected lot's line,
+  // so no lot moves when the editor opens. Measured in the DOM, where lines are known.
+  const [editorAfter, setEditorAfter] = useState<string>();
   const [lotFor, setLotFor] = useState<ColorwayId>();
   // The dye lot being renamed or removed, by colorway and key.
   const [lotEdit, setLotEdit] = useState<{ colorway: ColorwayId; key: string }>();
@@ -105,6 +110,33 @@ export const StashPage = ({ search }: { search: Parameters<typeof useStash>[0] }
   const groups = scoped.filter(
     (group) => tab === "all" || (tab === "open" ? isOpen(group) : isLow(group)),
   );
+  useLayoutEffect(() => {
+    const measure = () => {
+      const selectedShelf = document.querySelector<HTMLElement>("[data-selected-lot]");
+      const parent = selectedShelf?.parentElement;
+      if (!selectedShelf || !parent) return setEditorAfter(undefined);
+      const editor = parent.querySelector<HTMLElement>("[data-lot-editor]");
+      if (editor) editor.style.display = "none";
+      let last = selectedShelf;
+      for (
+        let el = selectedShelf.nextElementSibling;
+        el instanceof HTMLElement;
+        el = el.nextElementSibling
+      ) {
+        if (el.dataset.lotKey === undefined) continue;
+        if (bottom(el) !== bottom(selectedShelf)) break;
+        last = el;
+      }
+      if (editor) editor.style.display = "";
+      setEditorAfter(last.dataset.lotKey);
+    };
+    measure();
+    const parent = document.querySelector("[data-selected-lot]")?.parentElement;
+    if (!parent) return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(parent);
+    return () => observer.disconnect();
+  });
   const clearAll = () => {
     stash.setQuery("");
     setTab("all");
@@ -277,178 +309,191 @@ export const StashPage = ({ search }: { search: Parameters<typeof useStash>[0] }
 
                 <div className={styles.shelves}>
                   {group.dyeLots.map((lot) => (
-                    <div
-                      key={lot.key}
-                      className={styles.shelf}
-                      data-editing={lot.skeins.some((skein) => skein.id === picked) || undefined}
-                    >
-                      {editedLot === lot ? (
-                        <form
-                          className={styles.lotEdit}
-                          onSubmit={(event) => {
-                            event.preventDefault();
-                            submitRename(lot);
-                          }}
-                        >
-                          <input
-                            className={styles.lotInput}
-                            aria-label={t("stash.lotNumber")}
-                            title={t("stash.editLotHint")}
-                            placeholder={t("stash.noDyeLot")}
-                            ref={focusOnMount}
-                            onKeyDown={(event) => {
-                              if (event.key === "Escape") setLotEdit(undefined);
+                    <Fragment key={lot.key}>
+                      <div
+                        className={styles.shelf}
+                        data-lot-key={lot.key}
+                        data-selected-lot={
+                          lot.skeins.some((skein) => skein.id === picked) || undefined
+                        }
+                      >
+                        {editedLot === lot ? (
+                          <form
+                            className={styles.lotEdit}
+                            onSubmit={(event) => {
+                              event.preventDefault();
+                              submitRename(lot);
                             }}
-                            autoComplete="off"
-                            value={lotValue}
-                            onChange={(event) => setLotValue(event.target.value)}
-                          />
-                          <Button
-                            type="submit"
-                            variant="quiet"
-                            size="sm"
-                            icon="check"
-                            aria-label={t("stash.saveLot")}
-                            disabled={stash.renamePending}
-                          />
-                          <ConfirmDelete
-                            icon="delete"
-                            label={t("stash.removeLot")}
-                            confirmLabel={t("stash.removeAllConfirm", { count: lot.skeins.length })}
-                            warning={t("stash.removeLotWarning", {
-                              count: lot.skeins.length,
-                              lot: format.dyeLot(lot.dyeLot),
+                          >
+                            <input
+                              className={styles.lotInput}
+                              aria-label={t("stash.lotNumber")}
+                              title={t("stash.editLotHint")}
+                              placeholder={t("stash.noDyeLot")}
+                              ref={focusOnMount}
+                              onKeyDown={(event) => {
+                                if (event.key === "Escape") setLotEdit(undefined);
+                              }}
+                              autoComplete="off"
+                              value={lotValue}
+                              onChange={(event) => setLotValue(event.target.value)}
+                            />
+                            <Button
+                              type="submit"
+                              variant="quiet"
+                              size="sm"
+                              icon="check"
+                              aria-label={t("stash.saveLot")}
+                              disabled={stash.renamePending}
+                            />
+                            <ConfirmDelete
+                              icon="delete"
+                              label={t("stash.removeLot")}
+                              confirmLabel={t("stash.removeAllConfirm", {
+                                count: lot.skeins.length,
+                              })}
+                              warning={t("stash.removeLotWarning", {
+                                count: lot.skeins.length,
+                                lot: format.dyeLot(lot.dyeLot),
+                              })}
+                              disabled={stash.removePending}
+                              onConfirm={() => {
+                                stash.removeSkeins(
+                                  lot.skeins,
+                                  t("stash.removedLot", { lot: format.dyeLot(lot.dyeLot) }),
+                                );
+                                setLotEdit(undefined);
+                              }}
+                            />
+                          </form>
+                        ) : (
+                          <button
+                            type="button"
+                            className={styles.dyeLot}
+                            aria-label={t("stash.editLotLabel", {
+                              name: format.dyeLot(lot.dyeLot),
                             })}
-                            disabled={stash.removePending}
-                            onConfirm={() => {
-                              stash.removeSkeins(
-                                lot.skeins,
-                                t("stash.removedLot", { lot: format.dyeLot(lot.dyeLot) }),
-                              );
-                              setLotEdit(undefined);
+                            onClick={() => {
+                              setLotEdit({ colorway: group.colorway.id, key: lot.key });
+                              setLotValue(lot.key);
+                              setLotError(undefined);
+                              setPicked(undefined);
+                              setLotFor(undefined);
                             }}
-                          />
-                        </form>
-                      ) : (
-                        <button
-                          type="button"
-                          className={styles.dyeLot}
-                          aria-label={t("stash.editLotLabel", { name: format.dyeLot(lot.dyeLot) })}
-                          onClick={() => {
-                            setLotEdit({ colorway: group.colorway.id, key: lot.key });
-                            setLotValue(lot.key);
-                            setLotError(undefined);
-                            setPicked(undefined);
-                            setLotFor(undefined);
-                          }}
-                        >
-                          {format.dyeLot(lot.dyeLot)}
-                          <Icon name="edit" size={14} />
-                        </button>
-                      )}
-                      <div className={styles.shelfRow}>
-                        {lot.skeins.map((skein) => {
-                          number += 1;
-                          const n = number;
-                          const sel = skein.id === picked;
-                          return (
-                            <Fragment key={skein.id}>
-                              <button
-                                type="button"
-                                className={styles.ball}
-                                data-selected={sel || undefined}
-                                aria-expanded={sel}
-                                aria-label={t("stash.skeinLabel", {
-                                  number: n,
-                                  percent: format.percent(skein.remaining),
-                                })}
-                                onClick={() => {
-                                  setPicked(sel ? undefined : skein.id);
-                                  setLotFor(undefined);
-                                  setLotEdit(undefined);
-                                }}
-                              >
-                                <span className={styles.ballBox}>
-                                  <span className={styles.cran}>
-                                    <span
-                                      className={styles.pastille}
-                                      style={{ background: shadeOf(group.colorway) }}
-                                    />
-                                    <Notches remaining={skein.remaining} />
-                                  </span>
-                                </span>
-                                <span className={`${styles.num} ${styles.pct}`}>
-                                  {format.percent(skein.remaining)}
-                                </span>
-                              </button>
-                              {sel && selected && (
-                                <div className={styles.editor}>
-                                  <Button
-                                    className={styles.editorClose}
-                                    variant="quiet"
-                                    size="sm"
-                                    icon="close"
-                                    aria-label={t("stash.close")}
-                                    onClick={() => setPicked(undefined)}
-                                  />
-                                  <div className={styles.editorQ}>
-                                    <p className={styles.editorTitle}>
-                                      {t("stash.editorTitle", { number: selected.number })}
-                                    </p>
-                                    <p className={styles.editorNote}>
-                                      {t("stash.editorNote", {
-                                        lot: format.dyeLot(selected.lot.dyeLot),
-                                      })}
-                                    </p>
-                                  </div>
-                                  <fieldset className={styles.levels}>
-                                    <legend className={styles.srOnly}>{t("stash.levels")}</legend>
-                                    {remainingValues.map((value) => (
-                                      <LevelButton
-                                        key={value}
-                                        value={value}
-                                        pressed={selected.skein.remaining === value}
-                                        onPick={() => stash.setRemaining(selected.skein, value)}
-                                        label={format.percent(value)}
+                          >
+                            {format.dyeLot(lot.dyeLot)}
+                            <Icon name="edit" size={14} />
+                          </button>
+                        )}
+                        <div className={styles.shelfRow}>
+                          {lot.skeins.map((skein) => {
+                            number += 1;
+                            const n = number;
+                            const sel = skein.id === picked;
+                            return (
+                              <Fragment key={skein.id}>
+                                <button
+                                  type="button"
+                                  className={styles.ball}
+                                  data-selected={sel || undefined}
+                                  aria-expanded={sel}
+                                  aria-label={t("stash.skeinLabel", {
+                                    number: n,
+                                    percent: format.percent(skein.remaining),
+                                  })}
+                                  onClick={() => {
+                                    setPicked(sel ? undefined : skein.id);
+                                    setLotFor(undefined);
+                                    setLotEdit(undefined);
+                                  }}
+                                >
+                                  <span className={styles.ballBox}>
+                                    <span className={styles.cran}>
+                                      <span
+                                        className={styles.pastille}
+                                        style={{ background: shadeOf(group.colorway) }}
                                       />
-                                    ))}
-                                  </fieldset>
-                                  <div className={styles.editorActions}>
-                                    <Button
-                                      variant="danger"
-                                      size="sm"
-                                      icon="minus"
-                                      disabled={stash.removePending}
-                                      onClick={() => stash.removeSkein(selected.skein)}
-                                    >
-                                      {t("stash.remove")}
-                                    </Button>
-                                  </div>
-                                </div>
-                              )}
-                            </Fragment>
-                          );
-                        })}
-                        <button
-                          type="button"
-                          className={`${styles.ball} ${styles.ballAdd}`}
-                          aria-label={t("stash.addToLotLabel", { name: format.dyeLot(lot.dyeLot) })}
-                          disabled={quickAdd.isPending}
-                          onClick={() =>
-                            quickAdd.mutate({ colorwayId: group.colorway.id, dyeLot: lot.dyeLot })
-                          }
-                        >
-                          <span className={styles.ballBox}>
-                            <span className={styles.plus}>
-                              <Icon name="plus" size={20} />
+                                      <Notches remaining={skein.remaining} />
+                                    </span>
+                                  </span>
+                                  <span className={`${styles.num} ${styles.pct}`}>
+                                    {format.percent(skein.remaining)}
+                                  </span>
+                                </button>
+                              </Fragment>
+                            );
+                          })}
+                          <button
+                            type="button"
+                            className={`${styles.ball} ${styles.ballAdd}`}
+                            aria-label={t("stash.addToLotLabel", {
+                              name: format.dyeLot(lot.dyeLot),
+                            })}
+                            disabled={quickAdd.isPending}
+                            onClick={() =>
+                              quickAdd.mutate({ colorwayId: group.colorway.id, dyeLot: lot.dyeLot })
+                            }
+                          >
+                            <span className={styles.ballBox}>
+                              <span className={styles.plus}>
+                                <Icon name="plus" size={20} />
+                              </span>
                             </span>
-                          </span>
-                          <span className={`${styles.num} ${styles.pct}`}>
-                            {t("stash.addShort")}
-                          </span>
-                        </button>
+                            <span className={`${styles.num} ${styles.pct}`}>
+                              {t("stash.addShort")}
+                            </span>
+                          </button>
+                        </div>
                       </div>
-                    </div>
+                      {selected &&
+                        (group.dyeLots.some((l) => l.key === editorAfter)
+                          ? lot.key === editorAfter
+                          : lot === selected.lot) && (
+                          <div className={styles.editor} data-lot-editor>
+                            <Button
+                              className={styles.editorClose}
+                              variant="quiet"
+                              size="sm"
+                              icon="close"
+                              aria-label={t("stash.close")}
+                              onClick={() => setPicked(undefined)}
+                            />
+                            <div className={styles.editorQ}>
+                              <p className={styles.editorTitle}>
+                                {t("stash.editorTitle", { number: selected.number })}
+                              </p>
+                              <p className={styles.editorNote}>
+                                {t("stash.editorNote", {
+                                  lot: format.dyeLot(selected.lot.dyeLot),
+                                })}
+                              </p>
+                            </div>
+                            <fieldset className={styles.levels}>
+                              <legend className={styles.srOnly}>{t("stash.levels")}</legend>
+                              {remainingValues.map((value) => (
+                                <LevelButton
+                                  key={value}
+                                  value={value}
+                                  pressed={selected.skein.remaining === value}
+                                  onPick={() => stash.setRemaining(selected.skein, value)}
+                                  label={format.percent(value)}
+                                />
+                              ))}
+                            </fieldset>
+                            <div className={styles.editorActions}>
+                              <Button
+                                variant="danger"
+                                size="sm"
+                                icon="minus"
+                                disabled={stash.removePending}
+                                onClick={() => stash.removeSkein(selected.skein)}
+                              >
+                                {t("stash.remove")}
+                              </Button>
+                            </div>
+                          </div>
+                        )}
+                    </Fragment>
                   ))}
                   <div className={styles.shelfNew}>
                     <Button

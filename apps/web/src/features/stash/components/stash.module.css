@@ -244,21 +244,6 @@
   gap: var(--space-3);
 }
 
-/* A shelf with an editor open takes the whole width; its skeins become a grid
-   so the editor sits under the selected skein's row, the rest of that row
-   packed before it. */
-.shelf[data-editing] {
-  flex-basis: 100%;
-}
-
-.shelf[data-editing] .shelfRow {
-  display: grid;
-  /* Columns stretch, so the editor spans the whole shelf. */
-  grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
-  grid-auto-flow: dense;
-  justify-items: start;
-}
-
 /* The dye lot's name, turned into an input in place, with Save and Remove. */
 .lotEdit {
   display: flex;
@@ -489,10 +474,6 @@
     width: 52px;
   }
 
-  .shelf[data-editing] .shelfRow {
-    grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
-  }
-
   .editor .levels,
   .levels {
     width: 100%;
@@ -644,6 +625,47 @@
 .addForm {
   display: grid;
   gap: var(--space-4);
+}
+
+.lots {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.lotRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 88px auto;
+  gap: var(--space-2);
+  align-items: start;
+}
+
+/* Level with the inputs, below their labels. */
+.lotRemove {
+  margin-top: 28px;
+}
+
+/* The first row's labels name the columns; later rows keep theirs for screen readers. */
+.lotRow + .lotRow {
+  label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .lotRemove {
+    margin-top: 0;
+  }
+}
+
+.lotAdd {
+  justify-self: start;
 }
 
 .choices {

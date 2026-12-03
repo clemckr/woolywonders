@@ -174,9 +174,10 @@ export class SkeinService extends Context.Service<
       // Locking the colorway checks its owner and keeps it from being deleted
       // before the insert. The skeins are inserted together: all or none.
       const createMany = Effect.fn("SkeinService.createMany")(
-        function* (userId: UserId, { count, ...input }: SkeinCreateMany) {
-          const skeins = yield* Effect.forEach(Array.from({ length: count }), () =>
-            Skein.insert.makeEffect({ ...input, userId }),
+        function* (userId: UserId, { lots, ...input }: SkeinCreateMany) {
+          const skeins = yield* Effect.forEach(
+            lots.flatMap(({ dyeLot, count }) => Array.from({ length: count }, () => dyeLot)),
+            (dyeLot) => Skein.insert.makeEffect({ ...input, dyeLot, userId }),
           ).pipe(Effect.orDie);
           return yield* Effect.gen(function* () {
             yield* sql`SELECT FROM "user" WHERE id = ${userId} FOR NO KEY UPDATE`;
@@ -190,7 +191,7 @@ export class SkeinService extends Context.Service<
               return yield* new ColorwayNotFound({ id: input.colorwayId });
             }
             const owned = yield* countOwned(userId);
-            if (owned + count > MAX_SKEINS_PER_USER) {
+            if (owned + skeins.length > MAX_SKEINS_PER_USER) {
               return yield* new SkeinLimitReached({ limit: MAX_SKEINS_PER_USER });
             }
             return yield* insertAll(skeins);
@@ -200,8 +201,8 @@ export class SkeinService extends Context.Service<
       );
 
       const create = Effect.fn("SkeinService.create")(
-        (userId: UserId, input: typeof Skein.jsonCreate.Type) =>
-          createMany(userId, { ...input, count: 1 }).pipe(
+        (userId: UserId, { dyeLot, ...input }: typeof Skein.jsonCreate.Type) =>
+          createMany(userId, { ...input, lots: [{ dyeLot, count: 1 }] }).pipe(
             Effect.flatMap(([skein]) => Effect.fromNullishOr(skein)),
             Effect.catchTag("NoSuchElementError", Effect.die),
           ),
