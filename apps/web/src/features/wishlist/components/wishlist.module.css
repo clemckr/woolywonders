@@ -1,4 +1,9 @@
-/* Yarn › Wishlist: a card per wish. Dialogs, search and toast share the stash's styles. */
+/* Yarn › Wishlist: a card per wish. Dialogs and search share the stash's styles. */
+/* The cards stack by the room they get, which the filters beside them take a share of. */
+.list {
+  container-type: inline-size;
+}
+
 .row {
   display: grid;
   grid-template-columns: 80px minmax(200px, 1fr) auto auto;
@@ -49,24 +54,33 @@
   gap: var(--space-2);
 }
 
-@media (max-width: 47.99rem) {
+@container (width < 48rem) {
+  /* Picture and name on one line; the counter and "I bought it" share the
+     next, wrapping when the card is too narrow for both. */
   .row {
-    grid-template-columns: 64px minmax(0, 1fr);
-    grid-template-areas: "img id" "qty qty" "act act";
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    position: relative;
     padding: var(--space-4);
   }
 
   .img {
+    flex: none;
     width: 64px;
     height: 64px;
   }
 
-  .qty {
-    padding: var(--space-3) 0;
-    border-block: 1px solid var(--line);
+  /* Room for the remove button in the corner. */
+  .id {
+    box-sizing: border-box;
+    flex: 1 0 calc(100% - 64px - var(--space-5));
+    padding-right: 40px;
   }
 
-  .act {
-    justify-content: space-between;
+  .remove {
+    position: absolute;
+    top: var(--space-2);
+    right: var(--space-2);
   }
 }

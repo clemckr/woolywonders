@@ -131,6 +131,7 @@ export class YarnService extends Context.Service<YarnService>()(
           cover: File | null | undefined;
           removedPhotoIds: ReadonlyArray<PhotoId>;
           newPhotos: ReadonlyArray<File>;
+          photoOrder: ReadonlyArray<PhotoId | File>;
         }>;
       }) {
         const saved = yield* saveFullYarn(input);
@@ -147,8 +148,15 @@ export class YarnService extends Context.Service<YarnService>()(
             if (!changes) return Effect.void;
             const id = colorway.id;
             return Effect.gen(function* () {
+              let order = colorway.photos.map((photo) => photo.id);
               yield* Effect.forEach(changes.removedPhotoIds, (photoId) =>
-                api.colorways.removePhoto({ params: { id, photoId } }),
+                api.colorways.removePhoto({ params: { id, photoId } }).pipe(
+                  Effect.tap((removed) =>
+                    Effect.sync(() => {
+                      order = removed.photos.map((photo) => photo.id);
+                    }),
+                  ),
+                ),
               );
               if (changes.cover === null) yield* api.colorways.removeCoverPhoto({ params: { id } });
               if (changes.cover)
@@ -156,9 +164,25 @@ export class YarnService extends Context.Service<YarnService>()(
                   params: { id },
                   payload: upload(changes.cover),
                 });
+              // Each upload comes back with the photos so far: the last is the new one.
+              const uploaded = new Map<File, PhotoId>();
               yield* Effect.forEach(changes.newPhotos, (file) =>
-                api.colorways.addPhoto({ params: { id }, payload: upload(file) }),
+                api.colorways.addPhoto({ params: { id }, payload: upload(file) }).pipe(
+                  Effect.tap((added) =>
+                    Effect.sync(() => {
+                      order = added.photos.map((photo) => photo.id);
+                      const last = order.at(-1);
+                      if (last) uploaded.set(file, last);
+                    }),
+                  ),
+                ),
               );
+              const wanted = changes.photoOrder.flatMap((entry) => {
+                const photoId = entry instanceof File ? uploaded.get(entry) : entry;
+                return photoId ? [photoId] : [];
+              });
+              if (wanted.length > 1 && wanted.some((photoId, place) => photoId !== order[place]))
+                yield* api.colorways.setPhotoOrder({ params: { id }, payload: { photos: wanted } });
             });
           });
         });

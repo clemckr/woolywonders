@@ -11,6 +11,7 @@ import type { PatternJson } from "#/features/patterns/services/pattern-service.t
 import type { ProjectJson, ProjectUpdate } from "#/features/projects/services/project-service.ts";
 
 import { Button } from "#/components/button.tsx";
+import { ConfirmDelete } from "#/components/confirm-delete.tsx";
 import { Field } from "#/components/field.tsx";
 import { Icon } from "#/components/icon.tsx";
 import { Progress } from "#/components/progress.tsx";
@@ -51,14 +52,12 @@ const Detail = ({ id }: { id: ProjectId }) => {
   const { update, remove, progress } = useProjectMutations();
   const [name, setName] = useState(project.name);
   // What waits for a second click: deleting the Project, or removing one of its Patterns.
-  const [confirming, setConfirming] = useState<"project" | ProjectPatternId>();
   const [failure, setFailure] = useState<string>();
 
   const fail = (cause: unknown) => setFailure(t(`errors.${projectErrorKey(cause)}`));
   // Every change is saved at once; Progress is kept by the Project Patterns that stay.
   const save = (changes: Partial<ProjectUpdate>) => {
     setFailure(undefined);
-    setConfirming(undefined);
     update.mutate({ id, payload: { ...toUpdate(project), ...changes } }, { onError: fail });
   };
   const items = toUpdate(project).patterns;
@@ -83,25 +82,21 @@ const Detail = ({ id }: { id: ProjectId }) => {
           {t("projects.detail.back")}
         </Link>
         <div className={patterns.act}>
-          {confirming === "project" && <span>{t("projects.deleteWarning")}</span>}
-          <Button
-            variant={confirming === "project" ? "danger" : "quiet"}
+          <ConfirmDelete
+            size="md"
+            label={t("patterns.delete")}
+            labelNamed={t("patterns.deleteNamed", project)}
+            confirmLabel={t("patterns.deleteConfirm")}
+            confirmLabelNamed={t("patterns.deleteConfirmNamed", project)}
+            warning={t("projects.deleteWarning")}
             disabled={remove.isPending}
-            aria-label={
-              confirming === "project"
-                ? t("patterns.deleteConfirmNamed", project)
-                : t("patterns.deleteNamed", project)
-            }
-            onClick={() => {
-              if (confirming !== "project") return setConfirming("project");
+            onConfirm={() =>
               remove.mutate(id, {
                 onSuccess: () => void navigate({ to: "/projects" }),
                 onError: fail,
-              });
-            }}
-          >
-            {confirming === "project" ? t("patterns.deleteConfirm") : t("patterns.delete")}
-          </Button>
+              })
+            }
+          />
         </div>
       </div>
       {failure && (
@@ -164,29 +159,21 @@ const Detail = ({ id }: { id: ProjectId }) => {
                     disabled={index === items.length - 1 || update.isPending}
                     onClick={() => move(index, 1)}
                   />
-                  <Button
-                    variant={confirming === item.id ? "danger" : "quiet"}
-                    size="sm"
+                  <ConfirmDelete
+                    label={t("projects.detail.remove")}
+                    labelNamed={t("projects.detail.removeNamed", { name: item.patternName })}
+                    confirmLabel={t("projects.detail.removeConfirm")}
+                    confirmLabelNamed={t("projects.detail.removeConfirmNamed", {
+                      name: item.patternName,
+                    })}
+                    warning={t("projects.detail.removeWarning")}
                     disabled={update.isPending}
-                    aria-label={
-                      confirming === item.id
-                        ? t("projects.detail.removeConfirmNamed", { name: item.patternName })
-                        : t("projects.detail.removeNamed", { name: item.patternName })
+                    onConfirm={() =>
+                      save({ patterns: items.filter((other) => other.id !== item.id) })
                     }
-                    onClick={() => {
-                      if (confirming !== item.id) return setConfirming(item.id);
-                      save({ patterns: items.filter((other) => other.id !== item.id) });
-                    }}
-                  >
-                    {confirming === item.id
-                      ? t("projects.detail.removeConfirm")
-                      : t("projects.detail.remove")}
-                  </Button>
+                  />
                 </div>
               </div>
-              {confirming === item.id && (
-                <p className={patterns.hint}>{t("projects.detail.removeWarning")}</p>
-              )}
               <ProjectPattern
                 project={project}
                 item={item}

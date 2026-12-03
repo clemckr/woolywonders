@@ -105,6 +105,7 @@ a.step:hover {
   color: var(--primary-ink);
 }
 .step[data-state="done"] .stepName,
+a.step[data-state="todo"] .stepName,
 .step[aria-current="step"] {
   color: var(--ink);
 }
@@ -605,9 +606,6 @@ mark {
   }
   .rowYarn .rowEnd {
     grid-column: 2;
-  }
-  .hideSm {
-    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {

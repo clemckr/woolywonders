@@ -1,4 +1,11 @@
-import type { Colorway, ColorwayId, Page, Remaining, Skein, SkeinId } from "@woolywonders/core";
+import type {
+  Colorway,
+  Page,
+  Remaining,
+  Skein,
+  SkeinCreateMany,
+  SkeinId,
+} from "@woolywonders/core";
 
 import { MAX_PAGE_LIMIT } from "@woolywonders/core";
 import { Context, Effect, Layer, Option } from "effect";
@@ -52,10 +59,15 @@ export class StashService extends Context.Service<StashService>()(
           { concurrency: 2 },
         );
         const byId = new Map(yarns.map((row) => [row.yarn.id, row]));
-        return colorways.flatMap((colorway): Array<ColorwayChoice> => {
-          const row = byId.get(colorway.yarnId);
-          return row ? [{ colorway, yarnName: row.yarn.name, brandName: row.brandName }] : [];
-        });
+        // A to Z, like the directory; the API lists the newest first.
+        return colorways
+          .flatMap((colorway): Array<ColorwayChoice> => {
+            const row = byId.get(colorway.yarnId);
+            return row ? [{ colorway, yarnName: row.yarn.name, brandName: row.brandName }] : [];
+          })
+          .toSorted((a, b) =>
+            a.colorway.name.localeCompare(b.colorway.name, undefined, { numeric: true }),
+          );
       });
 
       const removeSkeins = (ids: ReadonlyArray<SkeinId>) =>
@@ -64,22 +76,9 @@ export class StashService extends Context.Service<StashService>()(
           discard: true,
         });
 
-      // Creates `count` identical skeins. A failure deletes the ones already
-      // created, so retrying does not add them twice.
-      const addSkeins = Effect.fnUntraced(function* (input: {
-        colorwayId: ColorwayId;
-        dyeLot: Option.Option<string>;
-        remaining: typeof Remaining.Type;
-        count: number;
-      }) {
-        const { count, ...skein } = input;
-        const created: Array<SkeinJson> = [];
-        return yield* Effect.forEach(Array.from({ length: count }), () =>
-          api.skeins
-            .create({ payload: { ...skein, notes: Option.none() } })
-            .pipe(Effect.tap((saved) => Effect.sync(() => created.push(saved)))),
-        ).pipe(Effect.onError(() => removeSkeins(created.map(({ id }) => id)).pipe(Effect.ignore)));
-      });
+      // Creates `count` skeins of each dye lot in one request: all of them or none.
+      const addSkeins = (input: Omit<SkeinCreateMany, "notes">) =>
+        api.skeins.createMany({ payload: { ...input, notes: Option.none() } });
 
       const setRemaining = (skein: SkeinJson, remaining: typeof Remaining.Type) =>
         api.skeins.update({
@@ -87,10 +86,22 @@ export class StashService extends Context.Service<StashService>()(
           payload: { remaining, dyeLot: skein.dyeLot, notes: skein.notes },
         });
 
+      // Moves skeins to another dye lot, or none: renames or merges a lot.
+      const setDyeLot = (skeins: ReadonlyArray<SkeinJson>, dyeLot: Option.Option<string>) =>
+        Effect.forEach(
+          skeins,
+          ({ id, remaining, notes }) =>
+            api.skeins.update({ params: { id }, payload: { remaining, dyeLot, notes } }),
+          { concurrency: 4, discard: true },
+        );
+
       // Undoes a removal. The skeins come back with new ids.
       const restoreSkeins = (skeins: ReadonlyArray<SkeinJson>) =>
-        Effect.forEach(skeins, ({ colorwayId, remaining, dyeLot, notes }) =>
-          api.skeins.create({ payload: { colorwayId, remaining, dyeLot, notes } }),
+        Effect.forEach(
+          skeins,
+          ({ colorwayId, remaining, dyeLot, notes }) =>
+            api.skeins.create({ payload: { colorwayId, remaining, dyeLot, notes } }),
+          { concurrency: 4 },
         );
 
       return {
@@ -98,6 +109,7 @@ export class StashService extends Context.Service<StashService>()(
         listColorwayChoices,
         addSkeins,
         setRemaining,
+        setDyeLot,
         removeSkeins,
         restoreSkeins,
       };

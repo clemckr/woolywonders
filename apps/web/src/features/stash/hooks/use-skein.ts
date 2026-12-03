@@ -9,7 +9,7 @@ import {
   useSuspenseQuery,
 } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
-import { ColorwayId } from "@woolywonders/core";
+import { ColorwayId, MAX_SKEINS_PER_ADD } from "@woolywonders/core";
 import { Option, Schema } from "effect";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -17,6 +17,7 @@ import { useTranslation } from "react-i18next";
 import type { ColorwayGroup, DyeLotGroup } from "#/features/stash/lib/stash-groups.ts";
 import type { ColorwayChoice, SkeinJson } from "#/features/stash/services/stash-service.ts";
 
+import { toast } from "#/components/toast.tsx";
 import { yarnsQueryOptions } from "#/features/directory/hooks/use-yarn.ts";
 import {
   dyeLotKey,
@@ -57,16 +58,8 @@ export const colorwayChoicesQueryOptions = queryOptions({
     ),
 });
 
-export interface Toast {
-  readonly id: number;
-  readonly message: string;
-  readonly undo?: () => void;
-}
-
-const TOAST_MS = 6000;
-
 // The stash page: grouped and filtered skeins, the dye lot shown in detail,
-// remaining changes and removals, and the toast that undoes them.
+// remaining changes and removals, and the toasts that undo them.
 export function useStash(search: StashSearch) {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -78,7 +71,6 @@ export function useStash(search: StashSearch) {
   const [query, setQuery] = useState("");
   const [brandIds, setBrandIds] = useState<ReadonlySet<BrandId | undefined>>(new Set());
   const [recent, setRecent] = useState<StashSearch>({});
-  const [toast, setToast] = useState<Toast>();
 
   const all = groupStash(skeins, yarns);
   const groups = filterGroups(all, { query, brandIds });
@@ -118,12 +110,7 @@ export function useStash(search: StashSearch) {
       return next;
     });
 
-  const showToast = (message: string, undo?: () => void) => {
-    const id = Date.now();
-    setToast({ id, message, ...(undo && { undo }) });
-    setTimeout(() => setToast((current) => (current?.id === id ? undefined : current)), TOAST_MS);
-  };
-  const showError = () => showToast(t("errors.unknown"));
+  const showError = () => toast(t("errors.unknown"), { tone: "error" });
 
   const invalidate = () => queryClient.invalidateQueries({ queryKey: ["skeins"] });
 
@@ -157,10 +144,19 @@ export function useStash(search: StashSearch) {
     onSettled: invalidate,
   });
 
-  const removeSkein = (skein: SkeinJson) =>
-    removeMutation.mutate([skein], {
-      onSuccess: () => showToast(t("stash.detail.removed"), () => restoreMutation.mutate([skein])),
+  // A skein, a dye lot or a whole colorway, with a toast that brings them back.
+  const removeSkeins = (removed: ReadonlyArray<SkeinJson>, message: string) =>
+    removeMutation.mutate(removed, {
+      onSuccess: () =>
+        toast(message, { tone: "success", undo: () => restoreMutation.mutate(removed) }),
     });
+
+  const dyeLotMutation = useMutation({
+    mutationFn: (input: { skeins: ReadonlyArray<SkeinJson>; dyeLot: Option.Option<string> }) =>
+      runtime.runPromise(StashService.use((stash) => stash.setDyeLot(input.skeins, input.dyeLot))),
+    onError: showError,
+    onSettled: invalidate,
+  });
 
   // Shows the new skeins' dye lot, with a toast that deletes them again.
   const onAdded = (added: ReadonlyArray<SkeinJson>) => {
@@ -169,13 +165,15 @@ export function useStash(search: StashSearch) {
     const lot = { colorway: first.colorwayId, lot: dyeLotKey(first.dyeLot) };
     setRecent(lot);
     if (explicit) void navigate({ to: "/stash", search: lot });
-    showToast(t("stash.add.added", { count: added.length, colorway: first.colorway.name }), () =>
-      removeMutation.mutate(added),
-    );
+    toast(t("stash.add.added", { count: added.length, colorway: first.colorway.name }), {
+      tone: "success",
+      undo: () => removeMutation.mutate(added),
+    });
   };
 
   return {
     isEmpty: skeins.length === 0,
+    all,
     groups,
     skeinCount: groups.reduce((total, group) => total + group.skeinCount, 0),
     query,
@@ -191,28 +189,38 @@ export function useStash(search: StashSearch) {
       group.colorway.id === recent.colorway && dyeLot.key === recent.lot,
     setRemaining: (skein: SkeinJson, remaining: RemainingValue) =>
       remainingMutation.mutate({ skein, remaining }),
-    removeSkein,
+    removeSkein: (skein: SkeinJson) => removeSkeins([skein], t("stash.detail.removed")),
+    removeSkeins,
+    renameDyeLot: (lot: DyeLotGroup, dyeLot: Option.Option<string>, onSuccess: () => void) =>
+      dyeLotMutation.mutate({ skeins: lot.skeins, dyeLot }, { onSuccess }),
+    renamePending: dyeLotMutation.isPending,
     removePending: removeMutation.isPending,
     onAdded,
-    toast,
-    dismissToast: () => setToast(undefined),
   };
 }
 
-// One full skein added straight to a dye lot, from the list.
+// Full skeins added straight to a dye lot, from the list: one by default.
 export function useQuickAdd(onAdded: (added: ReadonlyArray<SkeinJson>) => void) {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (input: { colorwayId: ColorwayId; dyeLot: Option.Option<string> }) =>
+    mutationFn: ({
+      colorwayId,
+      dyeLot,
+      count = 1,
+    }: {
+      colorwayId: ColorwayId;
+      dyeLot: Option.Option<string>;
+      count?: number;
+    }) =>
       runtime.runPromise(
-        StashService.use((stash) => stash.addSkeins({ ...input, remaining: 100, count: 1 })),
+        StashService.use((stash) =>
+          stash.addSkeins({ colorwayId, remaining: 100, lots: [{ dyeLot, count }] }),
+        ),
       ),
     onSuccess: onAdded,
     onSettled: () => queryClient.invalidateQueries({ queryKey: ["skeins"] }),
   });
 }
-
-export const MAX_SKEINS_PER_ADD = 99;
 
 export const decodeCount = Schema.decodeUnknownOption(
   Schema.FiniteFromString.check(
@@ -221,9 +229,17 @@ export const decodeCount = Schema.decodeUnknownOption(
   ),
 );
 
-const toDyeLot = (value: string) => Option.liftPredicate(value.trim(), (lot) => lot !== "");
+export const toDyeLot = (value: string) => Option.liftPredicate(value.trim(), (lot) => lot !== "");
 
-// The add form: a colorway, unless given, then the skeins' dye lot, count and remaining.
+export interface LotValue {
+  /** Keeps a row's inputs when an earlier row is removed. */
+  readonly id: number;
+  readonly dyeLot: string;
+  readonly count: string;
+}
+
+// The add form: a colorway, unless given, then one or more dye lots with their
+// count, and the remaining shared by every new skein.
 export function useAddSkeins(options: {
   initial?: { choice: ColorwayChoice; dyeLot: Option.Option<string> };
   onAdded: (added: ReadonlyArray<SkeinJson>) => void;
@@ -232,31 +248,40 @@ export function useAddSkeins(options: {
   const queryClient = useQueryClient();
   const { data: skeins = [] } = useQuery(skeinsQueryOptions);
   const [choice, setChoice] = useState(options.initial?.choice);
+  const [nextId, setNextId] = useState(1);
   const picker = useColorwayChoices(!choice);
 
+  // Every dye lot in one request: all of them or none.
   const add = useMutation({
     mutationFn: (input: Parameters<Service["addSkeins"]>[0]) =>
       runtime.runPromise(StashService.use((stash) => stash.addSkeins(input))),
     onSettled: () => queryClient.invalidateQueries({ queryKey: ["skeins"] }),
   });
 
-  const defaultValues: { dyeLot: string; count: string; remaining: RemainingValue } = {
-    dyeLot: Option.getOrElse(options.initial?.dyeLot ?? Option.none(), () => ""),
-    count: "1",
+  const defaultValues: { lots: Array<LotValue>; remaining: RemainingValue } = {
+    lots: [
+      {
+        id: 0,
+        dyeLot: Option.getOrElse(options.initial?.dyeLot ?? Option.none(), () => ""),
+        count: "1",
+      },
+    ],
     remaining: 100,
   };
   const form = useForm({
     defaultValues,
     onSubmit: ({ value }) => {
-      const count = decodeCount(value.count);
-      if (!choice || Option.isNone(count)) return;
+      if (!choice) return;
+      const lots: Array<{ dyeLot: Option.Option<string>; count: number }> = [];
+      for (const lot of value.lots) {
+        const count = decodeCount(lot.count);
+        if (Option.isNone(count)) return;
+        lots.push({ dyeLot: toDyeLot(lot.dyeLot), count: count.value });
+      }
+      const [first, ...rest] = lots;
+      if (!first) return;
       add.mutate(
-        {
-          colorwayId: choice.colorway.id,
-          dyeLot: toDyeLot(value.dyeLot),
-          remaining: value.remaining,
-          count: count.value,
-        },
+        { colorwayId: choice.colorway.id, remaining: value.remaining, lots: [first, ...rest] },
         { onSuccess: options.onAdded },
       );
     },
@@ -267,10 +292,13 @@ export function useAddSkeins(options: {
 
   const values = useStore(form.store, (state) => state.values);
 
-  // "New dye lot for Ecru." or the skeins already in that dye lot.
-  const dyeLotDescription = (() => {
-    if (!choice) return undefined;
-    const lot = dyeLotKey(toDyeLot(values.dyeLot));
+  // "New dye lot for Ecru.", the skeins already in that dye lot, or a row above with the same one.
+  const dyeLotDescription = (index: number) => {
+    const row = values.lots[index];
+    if (!choice || !row) return undefined;
+    const lot = dyeLotKey(toDyeLot(row.dyeLot));
+    if (values.lots.slice(0, index).some((each) => dyeLotKey(toDyeLot(each.dyeLot)) === lot))
+      return t("stash.add.sameLot");
     const existing = skeins.filter(
       (skein) => skein.colorwayId === choice.colorway.id && dyeLotKey(skein.dyeLot) === lot,
     ).length;
@@ -278,11 +306,10 @@ export function useAddSkeins(options: {
     return lot === ""
       ? t("stash.add.noLot")
       : t("stash.add.newLot", { colorway: choice.colorway.name });
-  })();
+  };
 
-  const submitLabel = t("stash.add.submit", {
-    count: Option.getOrElse(decodeCount(values.count), () => 1),
-  });
+  const counts = values.lots.map((lot) => decodeCount(lot.count));
+  const total = counts.reduce((sum, count) => sum + Option.getOrElse(count, () => 0), 0);
 
   return {
     choice,
@@ -290,9 +317,14 @@ export function useAddSkeins(options: {
     changeColorway: () => setChoice(undefined),
     picker,
     form,
+    newLot: (): LotValue => {
+      setNextId((id) => id + 1);
+      return { id: nextId, dyeLot: "", count: "1" };
+    },
     countError,
     dyeLotDescription,
-    submitLabel,
+    invalid: counts.some(Option.isNone),
+    submitLabel: t("stash.add.submit", { count: Math.max(total, 1) }),
     pending: add.isPending,
     error: add.error,
   };

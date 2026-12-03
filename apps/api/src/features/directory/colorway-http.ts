@@ -72,6 +72,10 @@ export const ColorwayHttpHandlersNoDeps = HttpApiBuilder.group(
         const user = yield* CurrentUser;
         return toJson(yield* colorways.removePhoto(user.id, params.id, params.photoId));
       }),
+      setPhotoOrder: Effect.fn(function* ({ params, payload }) {
+        const user = yield* CurrentUser;
+        return toJson(yield* colorways.setPhotoOrder(user.id, params.id, payload.photos));
+      }),
     });
   }),
 );

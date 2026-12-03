@@ -94,6 +94,13 @@ export class ColorwayService extends Context.Service<
       id: ColorwayId,
       photoId: PhotoId,
     ): Effect.Effect<Colorway, ColorwayNotFound>;
+    // Puts the colorway's own photos, not its cover, in this order. A list
+    // that isn't exactly those photos leaves them as they are.
+    setPhotoOrder(
+      userId: UserId,
+      id: ColorwayId,
+      order: ReadonlyArray<PhotoId>,
+    ): Effect.Effect<Colorway, ColorwayNotFound>;
   }
 >()("woolywonders/api/features/directory/ColorwayService") {
   static readonly layerNoDeps = Layer.effect(
@@ -218,6 +225,25 @@ export class ColorwayService extends Context.Service<
           WITH updated AS (
             UPDATE colorways SET photos = photos - ${key}::text, updated_at = now()
             WHERE id = ${id} AND ${ownedBy(userId)} AND photos ? ${key}::text
+            RETURNING *
+          )
+          ${resolved("updated")}
+        `,
+      });
+
+      const reorderPhotoKeys = SqlSchema.findOneOption({
+        Request: Schema.Struct({
+          id: ColorwayId,
+          userId: UserId,
+          keys: Schema.Array(Schema.String),
+        }),
+        Result: Colorway,
+        execute: ({ id, userId, keys }) => sql`
+          WITH updated AS (
+            UPDATE colorways SET photos = to_jsonb(${keys}::text[]), updated_at = now()
+            WHERE id = ${id} AND ${ownedBy(userId)}
+              AND jsonb_array_length(photos) = cardinality(${keys}::text[])
+              AND photos @> to_jsonb(${keys}::text[])
             RETURNING *
           )
           ${resolved("updated")}
@@ -417,6 +443,21 @@ export class ColorwayService extends Context.Service<
         return colorway.value;
       }, Effect.uninterruptible);
 
+      const setPhotoOrder = Effect.fn("ColorwayService.setPhotoOrder")(function* (
+        userId: UserId,
+        id: ColorwayId,
+        order: ReadonlyArray<PhotoId>,
+      ) {
+        const prefix = yield* prefixOf(userId, id);
+        const keys = order.map((photoId) => `${prefix}${photoId}`);
+        // A repeated key would pass the containment check below.
+        const updated =
+          new Set(keys).size === keys.length
+            ? yield* reorderPhotoKeys({ id, userId, keys }).pipe(Effect.orDie)
+            : Option.none();
+        return Option.isSome(updated) ? updated.value : yield* findById(userId, id);
+      });
+
       return ColorwayService.of({
         list,
         findById,
@@ -427,6 +468,7 @@ export class ColorwayService extends Context.Service<
         removeCoverPhoto,
         addPhoto,
         removePhoto,
+        setPhotoOrder,
       });
     }),
   );

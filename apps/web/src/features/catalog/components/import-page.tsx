@@ -53,12 +53,13 @@ const Highlight = ({ text, query }: { text: string; query: string }) => {
   const q = fold(query.trim());
   const at = q ? fold(text).indexOf(q) : -1;
   if (at < 0 || fold(text).length !== text.length) return text;
+  // One element, so a grid or flex parent lays the name out as one item.
   return (
-    <>
+    <span>
       {text.slice(0, at)}
       <mark>{text.slice(at, at + q.length)}</mark>
       {text.slice(at + q.length)}
-    </>
+    </span>
   );
 };
 
@@ -220,15 +221,22 @@ export const ImportPage = ({ search }: { search: ImportSearch }) => {
   const names = [
     catalog?.name,
     yarn?.name,
-    t("catalog.colorwayCount", { count: selection.picks.length }),
+    selection.picks.length > 0 && t("catalog.colorwayCount", { count: selection.picks.length }),
   ];
   const steps = [1, 2, 3, 4] as const;
   const stepName = (n: (typeof steps)[number]) => t(`catalog.steps.${n}`);
+  // Earlier steps keep the later picks in the URL, so the user can come back to them.
   const stepSearch = (n: (typeof steps)[number]): ImportSearch => ({
     step: n,
-    ...(n > 1 && catalog && { catalog: catalog.id }),
-    ...(n > 2 && yarn && { yarn: yarn.id }),
+    ...(catalog && { catalog: catalog.id }),
+    ...(yarn && { yarn: yarn.id }),
   });
+  const reachable = (n: (typeof steps)[number]) =>
+    n === 1 ||
+    (n === 2 && catalog !== undefined) ||
+    (n === 3 && yarn !== undefined) ||
+    // From step 3, only the Review button goes on: it commits the checked colorways.
+    (n === 4 && step !== 3 && selection.picks.length > 0);
 
   if (imported !== undefined)
     return (
@@ -274,7 +282,7 @@ export const ImportPage = ({ search }: { search: ImportSearch }) => {
                 </span>
                 <span className={styles.stepText}>
                   <span className={styles.stepName}>{stepName(n)}</span>
-                  {n < 4 && n < step && names[n - 1] && (
+                  {n < 4 && n !== step && reachable(n) && names[n - 1] && (
                     <span className={styles.stepVal}>{names[n - 1]}</span>
                   )}
                 </span>
@@ -282,7 +290,7 @@ export const ImportPage = ({ search }: { search: ImportSearch }) => {
             );
             return (
               <li key={n}>
-                {state === "done" ? (
+                {state !== "current" && reachable(n) ? (
                   <Link
                     className={styles.step}
                     data-state={state}
@@ -315,7 +323,9 @@ export const ImportPage = ({ search }: { search: ImportSearch }) => {
         <CatalogStep
           titleId={titleId}
           searchId={searchId}
-          onPick={(id) => go({ step: 2, catalog: id })}
+          count={selection.picks.length}
+          onReview={() => go(stepSearch(4))}
+          onPick={(id) => go(id === catalog?.id ? stepSearch(2) : { step: 2, catalog: id })}
         />
       )}
       {step === 2 && catalog && (
@@ -325,12 +335,14 @@ export const ImportPage = ({ search }: { search: ImportSearch }) => {
           catalogId={catalog.id}
           catalogName={catalog.name}
           count={selection.picks.length}
+          chosen={groupByYarn(selection.picks)}
           onPick={(id) => go({ step: 3, catalog: catalog.id, yarn: id })}
-          onReview={() => go({ step: 4, catalog: catalog.id })}
+          onReview={() => go(stepSearch(4))}
         />
       )}
       {step === 3 && catalog && yarn && (
         <ColorwayStep
+          key={yarn.id}
           titleId={titleId}
           searchId={searchId}
           catalogId={catalog.id}
@@ -338,9 +350,8 @@ export const ImportPage = ({ search }: { search: ImportSearch }) => {
           yarnId={yarn.id}
           yarnName={yarn.name}
           selection={selection}
-          onBack={() => go(stepSearch(2))}
           onAddYarn={() => go(stepSearch(2))}
-          onReview={() => go({ ...stepSearch(4), yarn: yarn.id })}
+          onReview={() => go(stepSearch(4))}
         />
       )}
       {step === 4 && (
@@ -349,7 +360,7 @@ export const ImportPage = ({ search }: { search: ImportSearch }) => {
           selection={selection}
           importing={importing}
           failure={failure}
-          onBack={() => go(catalog && yarn ? { ...stepSearch(3) } : {})}
+          onBack={() => go(catalog && yarn ? stepSearch(3) : {})}
           onEdit={(pick) => go({ step: 3, catalog: pick.catalogId, yarn: pick.yarnId })}
           onSubmit={() => void submit()}
         />
@@ -361,11 +372,15 @@ export const ImportPage = ({ search }: { search: ImportSearch }) => {
 const CatalogStep = ({
   titleId,
   searchId,
+  count,
   onPick,
+  onReview,
 }: {
   titleId: string;
   searchId: string;
+  count: number;
   onPick: (id: CatalogId) => void;
+  onReview: () => void;
 }) => {
   const { t } = useTranslation();
   const [query, setQuery] = useState("");
@@ -408,6 +423,13 @@ const CatalogStep = ({
           ))}
         </ul>
       )}
+      {count > 0 && (
+        <Bar count={count}>
+          <Button variant="primary" onClick={onReview}>
+            {t("catalog.reviewCount", { count })}
+          </Button>
+        </Bar>
+      )}
     </Panel>
   );
 };
@@ -418,6 +440,7 @@ const YarnStep = ({
   catalogId,
   catalogName,
   count,
+  chosen,
   onPick,
   onReview,
 }: {
@@ -426,6 +449,7 @@ const YarnStep = ({
   catalogId: CatalogId;
   catalogName: string;
   count: number;
+  chosen: ReadonlyMap<CatalogYarnId, ReadonlyArray<Pick>>;
   onPick: (id: CatalogYarnId) => void;
   onReview: () => void;
 }) => {
@@ -433,7 +457,12 @@ const YarnStep = ({
   const [query, setQuery] = useState("");
   const { data, isPending } = useQuery(catalogYarnsQueryOptions(catalogId));
   const all = data?.items ?? [];
-  const rows = all.filter(({ yarn }) => matches(yarn.name, query));
+  // Chosen, then the rest, then already imported; the sort is stable, so each group stays alphabetical.
+  const rank = (item: (typeof all)[number]) =>
+    chosen.has(item.yarn.id) ? 0 : Option.isSome(item.importedYarnId) ? 2 : 1;
+  const rows = all
+    .filter(({ yarn }) => matches(yarn.name, query))
+    .toSorted((a, b) => rank(a) - rank(b));
   return (
     <Panel titleId={titleId} title={t("catalog.q2", { catalog: catalogName })}>
       {all.length > 6 && (
@@ -484,7 +513,11 @@ const YarnStep = ({
                       }),
                     )}
                   />
-                  {Option.isSome(item.importedYarnId) ? (
+                  {chosen.has(item.yarn.id) ? (
+                    <Tag tone="success">
+                      {t("catalog.chosenCount", { count: chosen.get(item.yarn.id)?.length })}
+                    </Tag>
+                  ) : Option.isSome(item.importedYarnId) ? (
                     <Tag tone="success">{t("catalog.alreadyImported")}</Tag>
                   ) : (
                     <span>{t("catalog.colorwayCount", { count: item.colorwayCount })}</span>
@@ -533,7 +566,6 @@ const ColorwayStep = ({
   yarnId,
   yarnName,
   selection,
-  onBack,
   onAddYarn,
   onReview,
 }: {
@@ -544,7 +576,6 @@ const ColorwayStep = ({
   yarnId: CatalogYarnId;
   yarnName: string;
   selection: Selection;
-  onBack: () => void;
   onAddYarn: () => void;
   onReview: () => void;
 }) => {
@@ -560,11 +591,25 @@ const ColorwayStep = ({
       matches(colorway.name, query) &&
       (families.length === 0 || families.includes(colorway.colorFamily)),
   );
+  // A draft until Review or Add another yarn commits it. A yarn opened for the
+  // first time starts fully checked; the user unchecks what they don't want.
+  const [draft, setDraft] = useState<ReadonlySet<CatalogColorwayId>>();
+  const checked =
+    draft ??
+    new Set(
+      selection.seen.includes(yarnId)
+        ? selection.picks.filter((pick) => pick.yarnId === yarnId).map(({ id }) => id)
+        : all.filter(({ imported }) => !imported).map(({ colorway }) => colorway.id),
+    );
   const selectable = shown.filter(({ imported }) => !imported);
   const allPicked =
-    selectable.length > 0 && selectable.every(({ colorway }) => selection.ids.has(colorway.id));
+    selectable.length > 0 && selectable.every(({ colorway }) => checked.has(colorway.id));
   const present = ColorFamily.literals.filter((family) =>
     all.some(({ colorway }) => colorway.colorFamily === family),
+  );
+
+  const others = [...groupByYarn(selection.picks).values()].filter(
+    (group) => group[0]?.yarnId !== yarnId,
   );
 
   const toPick = ({ colorway }: (typeof all)[number]): Pick => ({
@@ -578,37 +623,41 @@ const ColorwayStep = ({
     yarnId,
     yarnName,
   });
-  // Everything starts checked; the user unchecks what they don't want.
-  useEffect(() => {
-    if (data)
-      selection.checkOnFirstVisit(yarnId, data.filter(({ imported }) => !imported).map(toPick));
-    // oxlint-disable-next-line react-hooks/exhaustive-deps -- once per yarn, when its colorways arrive
-  }, [data, yarnId]);
+  const apply = (rows: typeof all, on: boolean) => {
+    const next = new Set(checked);
+    for (const { colorway, imported } of rows) {
+      if (on && !imported) next.add(colorway.id);
+      else next.delete(colorway.id);
+    }
+    setDraft(next);
+  };
 
-  const apply = (rows: typeof all, on: boolean) =>
-    on
-      ? selection.add(rows.filter(({ imported }) => !imported).map(toPick))
-      : selection.remove(new Set(rows.map(({ colorway }) => colorway.id)));
+  const commit = (then: () => void) => () => {
+    selection.commit(yarnId, all.filter(({ colorway }) => checked.has(colorway.id)).map(toPick));
+    then();
+  };
+  const total = others.reduce((sum, group) => sum + group.length, 0) + checked.size;
 
   const click = (index: number, shift: boolean) => {
     const row = shown[index];
     if (!row || row.imported) return;
-    const on = !selection.ids.has(row.colorway.id);
+    const on = !checked.has(row.colorway.id);
     const from = shift ? (last.current ?? index) : index;
     apply(shown.slice(Math.min(from, index), Math.max(from, index) + 1), on);
     last.current = index;
   };
 
   return (
-    <Panel
-      titleId={titleId}
-      title={t("catalog.q3", { yarn: yarnName })}
-      meta={
-        <Button variant="quiet" size="sm" onClick={onBack}>
-          {t("catalog.changeYarn")}
-        </Button>
-      }
-    >
+    <Panel titleId={titleId} title={t("catalog.q3", { yarn: yarnName })}>
+      {others.length > 0 && (
+        <p className={styles.note}>
+          <Icon name="info" size={20} />
+          <span>
+            {t("catalog.alsoChosen")} :{" "}
+            {others.map((group) => `${group[0]?.yarnName} (${group.length})`).join(" · ")}
+          </span>
+        </p>
+      )}
       <div className={styles.filters}>
         <SearchBox
           id={searchId}
@@ -664,14 +713,13 @@ const ColorwayStep = ({
         <ul className={styles.cols}>
           {shown.map((row, index) => {
             const { colorway, imported } = row;
-            const checked = imported || selection.ids.has(colorway.id);
             return (
               <li key={colorway.id}>
                 <label className={styles.co} data-owned={imported || undefined}>
                   <input
                     className={styles.coInput}
                     type="checkbox"
-                    checked={checked}
+                    checked={imported || checked.has(colorway.id)}
                     disabled={imported}
                     readOnly
                     onClick={(event) => click(index, event.shiftKey)}
@@ -700,17 +748,11 @@ const ColorwayStep = ({
         </ul>
       )}
 
-      <Bar count={selection.picks.length}>
-        <Button
-          variant="quiet"
-          icon="chevron-left"
-          aria-label={t("catalog.back")}
-          onClick={onBack}
-        />
-        <Button className={styles.hideSm} icon="plus" onClick={onAddYarn}>
+      <Bar count={total}>
+        <Button icon="plus" onClick={commit(onAddYarn)}>
           {t("catalog.addYarn")}
         </Button>
-        <Button variant="primary" disabled={selection.picks.length === 0} onClick={onReview}>
+        <Button variant="primary" disabled={total === 0} onClick={commit(onReview)}>
           {t("catalog.review")}
         </Button>
       </Bar>

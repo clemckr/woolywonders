@@ -26,8 +26,7 @@ const SECTIONS = [
     lede: "nav.yarnLede",
     views: "nav.yarnViews",
     tabs: [
-      // A view may replace its section's lede.
-      { to: "/directory", label: "directory.title", lede: "directory.lede" },
+      { to: "/directory", label: "directory.title" },
       { to: "/stash", label: "stash.title" },
       { to: "/wishlist", label: "wishlist.title" },
     ],
@@ -124,9 +123,7 @@ const AppLayout = () => {
         <div className={styles.content}>
           <header className={styles.header}>
             <h1 className={styles.title}>{t(account ? "nav.account" : section.title)}</h1>
-            {!account && (
-              <p className={styles.lede}>{t("lede" in tab ? tab.lede : section.lede)}</p>
-            )}
+            {!account && <p className={styles.lede}>{t(section.lede)}</p>}
           </header>
           {!account && multiView && (
             <Tabs

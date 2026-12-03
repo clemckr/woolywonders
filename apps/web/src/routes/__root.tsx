@@ -7,12 +7,14 @@ import { createRootRouteWithContext, HeadContent, Outlet } from "@tanstack/react
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 
 import { NotFound } from "#/components/not-found.tsx";
+import { Toaster } from "#/components/toast.tsx";
 import { pageTitle } from "#/lib/i18n.ts";
 
 const RootLayout = () => (
   <>
     <HeadContent />
     <Outlet />
+    <Toaster />
     <TanStackDevtools
       plugins={[
         {

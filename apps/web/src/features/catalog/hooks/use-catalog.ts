@@ -92,8 +92,8 @@ const save = (key: string, value: unknown) => {
 };
 
 // The selection, in the order picked, kept across steps and reloads.
-// `seen` are the yarns whose colorways were checked on first visit, so that
-// unchecking one is not undone by coming back.
+// `seen` are the yarns whose colorways were committed once, so that a yarn left
+// with nothing checked is not checked in full again when the user comes back.
 export function useImportSelection() {
   const [picks, setPicks] = useState(load);
   const [seen, setSeen] = useState(loadSeen);
@@ -104,21 +104,19 @@ export function useImportSelection() {
   return {
     picks,
     seen,
-    // Checks every given colorway the first time a yarn is opened.
-    checkOnFirstVisit: (yarnId: CatalogYarnId, added: ReadonlyArray<Pick>) => {
-      if (seen.includes(yarnId)) return;
-      const nextSeen = [...seen, yarnId];
-      setSeen(nextSeen);
-      save(SEEN_KEY, nextSeen);
-      update([...picks, ...added.filter((a) => !picks.some(({ id }) => id === a.id))]);
+    // Replaces a yarn's colorways with the ones checked on its step.
+    commit: (yarnId: CatalogYarnId, yarnPicks: ReadonlyArray<Pick>) => {
+      if (!seen.includes(yarnId)) {
+        const nextSeen = [...seen, yarnId];
+        setSeen(nextSeen);
+        save(SEEN_KEY, nextSeen);
+      }
+      update([...picks.filter((pick) => pick.yarnId !== yarnId), ...yarnPicks]);
     },
     forgetVisits: () => {
       setSeen([]);
       save(SEEN_KEY, []);
     },
-    ids: new Set(picks.map(({ id }) => id)),
-    add: (added: ReadonlyArray<Pick>) =>
-      update([...picks, ...added.filter((a) => !picks.some(({ id }) => id === a.id))]),
     remove: (removed: ReadonlySet<CatalogColorwayId>) =>
       update(picks.filter(({ id }) => !removed.has(id))),
   };

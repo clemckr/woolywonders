@@ -47,6 +47,18 @@ export const filteredYarnsQueryOptions = (filters: YarnFilters) =>
     },
   });
 
+// How many of the directory's yarns match `filters`, without loading them.
+export const yarnCountQueryOptions = (filters: YarnFilters) =>
+  queryOptions({
+    queryKey: ["yarns", filters, "count"],
+    queryFn: ({ signal }) =>
+      runtime.runPromise(
+        YarnService.use((yarn) => yarn.listYarns({ ...filters, limit: 1, offset: 0 })),
+        { signal },
+      ),
+    select: (page) => page.total,
+  });
+
 export const colorwaysQueryOptions = (yarnId: YarnId) =>
   queryOptions({
     queryKey: ["colorways", yarnId],

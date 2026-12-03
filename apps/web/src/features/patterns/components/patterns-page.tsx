@@ -3,10 +3,11 @@ import type { PatternId } from "@woolywonders/core";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Link, useNavigate, useRouter } from "@tanstack/react-router";
 import { DateTime } from "effect";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Button } from "#/components/button.tsx";
+import { ConfirmDelete } from "#/components/confirm-delete.tsx";
 import { EmptyState } from "#/components/empty-state.tsx";
 import { Icon } from "#/components/icon.tsx";
 import { Tag } from "#/components/tag.tsx";
@@ -19,6 +20,8 @@ import stash from "#/features/stash/components/stash.module.css";
 
 import styles from "./patterns.module.css";
 
+const NOTE_MS = 6000;
+
 /** Patterns: the user's Written Patterns and PDF Patterns, each opening on its own page. */
 export const PatternsPage = () => {
   const { t, i18n } = useTranslation();
@@ -27,8 +30,14 @@ export const PatternsPage = () => {
   const { create, upload, remove } = usePatternMutations();
   const picker = useRef<HTMLInputElement>(null);
   // The Pattern whose deletion waits for a second click.
-  const [confirming, setConfirming] = useState<PatternId>();
   const [message, setMessage] = useState<{ text: string; error?: boolean }>();
+
+  // A note, such as a deletion's, goes after a while; an error stays until the next try.
+  useEffect(() => {
+    if (!message || message.error) return;
+    const timer = setTimeout(() => setMessage(undefined), NOTE_MS);
+    return () => clearTimeout(timer);
+  }, [message]);
 
   const fail = (cause: unknown) => setMessage({ text: patternErrorText(t, cause), error: true });
   const open = ({ id }: { id: PatternId }) =>
@@ -107,7 +116,7 @@ export const PatternsPage = () => {
                 <Link
                   to="/patterns/$patternId"
                   params={{ patternId: pattern.id }}
-                  className={styles.link}
+                  className={`${styles.link} ${styles.stretch}`}
                 >
                   {pattern.name}
                 </Link>
@@ -130,34 +139,22 @@ export const PatternsPage = () => {
             {/* Only its owner deletes a Pattern. */}
             {pattern.owned && (
               <div className={styles.act}>
-                {confirming === pattern.id && (
-                  <span>
-                    {t(
-                      pattern.kind === "pdf"
-                        ? "patterns.deleteWarningPdf"
-                        : "patterns.deleteWarning",
-                    )}
-                  </span>
-                )}
-                <Button
-                  variant={confirming === pattern.id ? "danger" : "quiet"}
-                  size="sm"
+                <ConfirmDelete
+                  label={t("patterns.delete")}
+                  labelNamed={t("patterns.deleteNamed", pattern)}
+                  confirmLabel={t("patterns.deleteConfirm")}
+                  confirmLabelNamed={t("patterns.deleteConfirmNamed", pattern)}
+                  warning={t(
+                    pattern.kind === "pdf" ? "patterns.deleteWarningPdf" : "patterns.deleteWarning",
+                  )}
                   disabled={remove.isPending}
-                  aria-label={
-                    confirming === pattern.id
-                      ? t("patterns.deleteConfirmNamed", pattern)
-                      : t("patterns.deleteNamed", pattern)
-                  }
-                  onClick={() => {
-                    if (confirming !== pattern.id) return setConfirming(pattern.id);
+                  onConfirm={() =>
                     remove.mutate(pattern.id, {
                       onSuccess: () => setMessage({ text: t("patterns.deleted", pattern) }),
                       onError: fail,
-                    });
-                  }}
-                >
-                  {confirming === pattern.id ? t("patterns.deleteConfirm") : t("patterns.delete")}
-                </Button>
+                    })
+                  }
+                />
               </div>
             )}
           </li>

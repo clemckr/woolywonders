@@ -1,0 +1,55 @@
+.toaster {
+  --toast-offset: calc(var(--space-5) + env(safe-area-inset-bottom));
+}
+
+@media (max-width: 47.99rem) {
+  /* Above the bottom navigation bar. */
+  .toaster {
+    --toast-offset: calc(104px + env(safe-area-inset-bottom));
+  }
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  /* Custom toasts are unstyled: without this each one shrinks to its message. */
+  width: var(--width);
+  max-width: 100%;
+  padding: var(--space-3) var(--space-2) var(--space-3) var(--space-3);
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-2);
+}
+
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  color: var(--primary-ink);
+  background: var(--primary-soft);
+
+  [data-tone="success"] & {
+    color: var(--success);
+    background: var(--success-soft);
+  }
+
+  [data-tone="error"] & {
+    color: var(--danger);
+    background: var(--danger-soft);
+  }
+}
+
+.message {
+  flex: 1;
+  margin: 0;
+  font: var(--type-body-strong);
+  font-size: 15px;
+}

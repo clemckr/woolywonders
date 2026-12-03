@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 import type { ProjectJson } from "#/features/projects/services/project-service.ts";
 
 import { Button } from "#/components/button.tsx";
+import { Icon } from "#/components/icon.tsx";
 import patterns from "#/features/patterns/components/patterns.module.css";
 import {
   projectErrorKey,
@@ -69,7 +70,8 @@ export const FollowPattern = ({ pattern }: { pattern: { id: PatternId; name: str
         {t("projects.detail.follow")}
       </Button>
       {failure && (
-        <p className={`${patterns.error} ${styles.follow}`} role="alert">
+        <p className={`${patterns.alert} ${styles.follow}`} role="alert">
+          <Icon name="error" size={20} />
           {failure}
         </p>
       )}

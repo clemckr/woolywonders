@@ -23,7 +23,8 @@
     "lucide-react": "^1.68.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
-    "react-i18next": "^17.0.16"
+    "react-i18next": "^17.0.16",
+    "sonner": "^2.0.8"
   },
   "devDependencies": {
     "@tanstack/devtools-vite": "^0.8.5",

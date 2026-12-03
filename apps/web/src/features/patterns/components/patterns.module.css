@@ -11,6 +11,7 @@
 }
 
 .row {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -36,6 +37,19 @@
     color: var(--primary-ink);
     text-decoration: underline;
   }
+}
+
+/* A link stretched over its whole card, so the card opens what it names. */
+.stretch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+}
+
+/* Above the stretched link, so the card's own buttons stay clickable. */
+.row > .act {
+  position: relative;
 }
 
 .act {
@@ -289,6 +303,8 @@
 .step {
   grid-template-columns: 92px minmax(0, 1fr) 64px 64px auto;
   min-height: 44px;
+  /* Room above the Step's field, so its focus ring clears the row's top border. */
+  padding-top: var(--space-1);
 
   &[data-active] {
     background: var(--primary-soft);

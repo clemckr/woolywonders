@@ -2,12 +2,14 @@ import type { Remaining } from "@woolywonders/core";
 
 import { Dialog } from "@base-ui/react/dialog";
 import { Option } from "effect";
+import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 
 import type { ColorwayChoice, SkeinJson } from "#/features/stash/services/stash-service.ts";
 
 import { Button } from "#/components/button.tsx";
 import { Field } from "#/components/field.tsx";
+import { Icon } from "#/components/icon.tsx";
 import { colorFamilyColors } from "#/features/directory/lib/form-values.ts";
 import { useAddSkeins, useStashFormat } from "#/features/stash/hooks/use-skein.ts";
 import { remainingValues } from "#/features/stash/lib/stash-groups.ts";
@@ -30,7 +32,7 @@ export interface AddTarget {
   readonly dyeLot: Option.Option<string>;
 }
 
-/** Step 1 picks the colorway (skipped when given), step 2 the dye lot, count and remaining. */
+/** Step 1 picks the colorway (skipped when given), step 2 the dye lots with their count, and the remaining. */
 const AddForm = ({
   initial,
   onAdded,
@@ -42,6 +44,7 @@ const AddForm = ({
   const format = useStashFormat();
   const add = useAddSkeins({ ...(initial && { initial }), onAdded });
   const { choice, picker } = add;
+  const addLot = useRef<HTMLButtonElement>(null);
 
   if (!choice)
     return (
@@ -90,7 +93,7 @@ const AddForm = ({
     >
       <Dialog.Title className={styles.dialogTitle}>{t("stash.add.title")}</Dialog.Title>
       <p className={styles.dialogStep}>
-        {t("stash.add.step", { step: 2, label: t("stash.add.dyeLot") })}
+        {t("stash.add.step", { step: 2, label: t("stash.add.dyeLots") })}
       </p>
       <div className={styles.chosen}>
         <Swatch colorway={choice.colorway} />
@@ -104,32 +107,66 @@ const AddForm = ({
           </Button>
         )}
       </div>
-      <add.form.Field name="dyeLot">
-        {(field) => (
-          <Field
-            label={t("stash.add.dyeLot")}
-            placeholder={t("stash.add.dyeLotPlaceholder")}
-            hint={add.dyeLotDescription}
-            value={field.state.value}
-            onBlur={field.handleBlur}
-            onChange={(event) => field.handleChange(event.target.value)}
-          />
+      <add.form.Field name="lots" mode="array">
+        {(lots) => (
+          <fieldset className={styles.lots}>
+            <legend className={styles.srOnly}>{t("stash.add.dyeLots")}</legend>
+            {lots.state.value.map((lot, index) => (
+              <div key={lot.id} className={styles.lotRow}>
+                <add.form.Field name={`lots[${index}].dyeLot`}>
+                  {(field) => (
+                    <Field
+                      label={t("stash.add.dyeLot")}
+                      placeholder={t("stash.add.dyeLotPlaceholder")}
+                      hint={add.dyeLotDescription(index)}
+                      value={field.state.value}
+                      // oxlint-disable-next-line jsx-a11y/no-autofocus -- in a dialog; also after choosing the colorway, and on each added row
+                      autoFocus
+                      onBlur={field.handleBlur}
+                      onChange={(event) => field.handleChange(event.target.value)}
+                    />
+                  )}
+                </add.form.Field>
+                <add.form.Field name={`lots[${index}].count`}>
+                  {(field) => (
+                    <Field
+                      label={t("stash.add.lotCount")}
+                      inputMode="numeric"
+                      value={field.state.value}
+                      onBlur={field.handleBlur}
+                      onChange={(event) => field.handleChange(event.target.value)}
+                      error={
+                        field.state.meta.isTouched ? add.countError(field.state.value) : undefined
+                      }
+                    />
+                  )}
+                </add.form.Field>
+                {lots.state.value.length > 1 && (
+                  <Button
+                    className={styles.lotRemove}
+                    variant="quiet"
+                    icon="close"
+                    aria-label={t("stash.add.removeLot", { number: index + 1 })}
+                    onClick={() => {
+                      lots.removeValue(index);
+                      addLot.current?.focus();
+                    }}
+                  />
+                )}
+              </div>
+            ))}
+            <Button
+              ref={addLot}
+              className={styles.lotAdd}
+              variant="quiet"
+              size="sm"
+              icon="plus"
+              onClick={() => lots.pushValue(add.newLot())}
+            >
+              {t("stash.add.addLot")}
+            </Button>
+          </fieldset>
         )}
-      </add.form.Field>
-      <add.form.Field name="count">
-        {(field) => {
-          const error = add.countError(field.state.value);
-          return (
-            <Field
-              label={t("stash.add.count")}
-              inputMode="numeric"
-              value={field.state.value}
-              onBlur={field.handleBlur}
-              onChange={(event) => field.handleChange(event.target.value)}
-              error={field.state.meta.isTouched ? error : undefined}
-            />
-          );
-        }}
       </add.form.Field>
       <add.form.Field name="remaining">
         {(field) => (
@@ -149,6 +186,7 @@ const AddForm = ({
       </add.form.Field>
       {add.error && (
         <p role="alert" className={styles.error}>
+          <Icon name="error" size={20} />
           {t("errors.unknown")}
         </p>
       )}
@@ -156,12 +194,7 @@ const AddForm = ({
         <Dialog.Close render={<Button variant="quiet" />}>
           {t("directory.form.cancel")}
         </Dialog.Close>
-        <Button
-          type="submit"
-          variant="primary"
-          icon="plus"
-          disabled={add.pending || add.countError(add.form.state.values.count) !== undefined}
-        >
+        <Button type="submit" variant="primary" icon="plus" disabled={add.pending || add.invalid}>
           {add.submitLabel}
         </Button>
       </div>
@@ -197,11 +230,17 @@ export const AddSkeinsDialog = ({
   onAdded: (added: ReadonlyArray<SkeinJson>) => void;
 }) => {
   const { t } = useTranslation();
+  const popup = useRef<HTMLDivElement>(null);
   return (
     <Dialog.Root open={target !== undefined} onOpenChange={(open) => !open && onClose()}>
       <Dialog.Portal>
         <Dialog.Backdrop className={styles.backdrop} />
-        <Dialog.Popup className={styles.dialog}>
+        <Dialog.Popup
+          ref={popup}
+          className={styles.dialog}
+          // The first field, rather than the close button.
+          initialFocus={() => popup.current?.querySelector("input") ?? true}
+        >
           <Dialog.Close
             className={styles.dialogClose}
             aria-label={t("directory.form.close")}

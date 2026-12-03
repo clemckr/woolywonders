@@ -1,4 +1,5 @@
 import { Dialog } from "@base-ui/react/dialog";
+import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 
 import type { SkeinJson } from "#/features/stash/services/stash-service.ts";
@@ -7,6 +8,7 @@ import type { WishJson } from "#/features/wishlist/services/wishlist-service.ts"
 
 import { Button } from "#/components/button.tsx";
 import { Field } from "#/components/field.tsx";
+import { Icon } from "#/components/icon.tsx";
 import { Swatch } from "#/features/stash/components/add-skeins-dialog.tsx";
 import stash from "#/features/stash/components/stash.module.css";
 import { useAddWish, useBuyWish } from "#/features/wishlist/hooks/use-wish.ts";
@@ -21,11 +23,17 @@ const Shell = ({
   children: React.ReactNode;
 }) => {
   const { t } = useTranslation();
+  const popup = useRef<HTMLDivElement>(null);
   return (
     <Dialog.Root open={open} onOpenChange={(next) => !next && onClose()}>
       <Dialog.Portal>
         <Dialog.Backdrop className={stash.backdrop} />
-        <Dialog.Popup className={stash.dialog}>
+        <Dialog.Popup
+          ref={popup}
+          className={stash.dialog}
+          // The first field, rather than the close button.
+          initialFocus={() => popup.current?.querySelector("input") ?? true}
+        >
           <Dialog.Close
             className={stash.dialogClose}
             aria-label={t("directory.form.close")}
@@ -120,6 +128,7 @@ const AddForm = ({ onAdded }: { onAdded: (wish: WishJson) => void }) => {
       </add.form.Field>
       {add.error && (
         <p role="alert" className={stash.error}>
+          <Icon name="error" size={20} />
           {t("errors.unknown")}
         </p>
       )}
@@ -212,6 +221,7 @@ const BuyForm = ({
       </buy.form.Field>
       {buy.error && (
         <p role="alert" className={stash.error}>
+          <Icon name="error" size={20} />
           {t("errors.unknown")}
         </p>
       )}

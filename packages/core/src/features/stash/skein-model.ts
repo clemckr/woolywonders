@@ -31,6 +31,24 @@ export class Skein extends Model.Class<Skein>("Skein")({
   updatedAt: Model.DateTimeUpdateFromDate,
 }) {}
 
+export const MAX_SKEINS_PER_ADD = 99;
+export const MAX_DYE_LOTS_PER_ADD = 20;
+
+const { dyeLot, ...sharedFields } = Skein.jsonCreate.fields;
+
+// `count` skeins of each dye lot, otherwise identical, created together: all
+// of them or none.
+export const SkeinCreateMany = Schema.Struct({
+  ...sharedFields,
+  lots: Schema.NonEmptyArray(
+    Schema.Struct({
+      dyeLot,
+      count: Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: MAX_SKEINS_PER_ADD })),
+    }),
+  ).check(Schema.isMaxLength(MAX_DYE_LOTS_PER_ADD)),
+});
+export type SkeinCreateMany = typeof SkeinCreateMany.Type;
+
 export class SkeinNotFound extends Schema.TaggedError<SkeinNotFound>()(
   "SkeinNotFound",
   { id: SkeinId },

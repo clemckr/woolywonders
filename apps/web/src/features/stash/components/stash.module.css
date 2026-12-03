@@ -39,68 +39,9 @@
   margin-top: var(--space-6);
 }
 
-.search {
-  position: relative;
-  flex: 1 1 340px;
-  max-width: 480px;
-}
-
-.searchIcon {
-  position: absolute;
-  left: var(--space-4);
-  top: 15px;
-  color: var(--ink-muted);
-  pointer-events: none;
-}
-
-.searchInput {
-  box-sizing: border-box;
-  width: 100%;
-  height: 52px;
-  padding: 0 var(--space-4) 0 48px;
-  font: var(--type-body);
-  color: var(--ink);
-  background: var(--surface-raised);
-  border: 1.5px solid var(--line-strong);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-1);
-
-  &::placeholder {
-    color: var(--ink-faint);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--focus-ring);
-    outline-offset: 2px;
-    border-color: var(--primary);
-  }
-}
-
-/* ---------- Page ---------- */
-.head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-4);
-}
-
-.sum {
-  margin: 0;
-  font: var(--type-small);
-  color: var(--ink-muted);
-
-  b {
-    font: 700 16px/20px var(--font-narrow);
-    font-variant-numeric: tabular-nums;
-    color: var(--ink);
-  }
-}
-
-.controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+/* The legend, then the cards it explains. */
+.listing {
+  display: grid;
   gap: var(--space-4);
 }
 
@@ -117,6 +58,9 @@
 .list {
   display: grid;
   gap: var(--space-3);
+  /* The cards answer to the room the list has, not the viewport: the sidebar
+     or rail eats width a media query can't see. */
+  container-type: inline-size;
 }
 
 .none {
@@ -128,7 +72,7 @@
 .fil {
   display: grid;
   grid-template-columns: 80px minmax(180px, 240px) minmax(0, 1fr) auto;
-  grid-template-areas: "img id shelf total" ". ed ed ed";
+  grid-template-areas: "img id shelf total";
   gap: var(--space-4) var(--space-5);
   padding: var(--space-4) var(--space-5);
   background: var(--surface-raised);
@@ -213,6 +157,11 @@
   text-align: right;
 }
 
+/* Under the yarn's details, its text lined up with theirs. */
+.removeAll {
+  margin: var(--space-2) 0 0 calc(var(--space-3) * -1);
+}
+
 .eq {
   font: var(--type-stat);
   font-variant-numeric: tabular-nums;
@@ -227,6 +176,8 @@
 /* ---------- Shelves: a row of skeins per dye lot ---------- */
 .shelves {
   grid-area: shelf;
+  /* Not stretched to the card's row, or its flex-end pushes the lots down. */
+  align-self: start;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
@@ -239,10 +190,51 @@
   gap: var(--space-1);
 }
 
+/* The dye lot's name opens its editor: rename, merge or remove the lot. */
 .dyeLot {
-  padding-left: var(--space-1);
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  /* As tall as its input, so the skeins don't move when it turns into one. */
+  min-height: 32px;
+  padding: 0 var(--space-2) 0 var(--space-1);
+  margin-left: calc(var(--space-1) * -1);
   font: var(--type-caption);
   color: var(--ink-muted);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    background-color 0.16s var(--ease-out),
+    color 0.16s var(--ease-out);
+
+  svg {
+    opacity: 0;
+    transition: opacity 0.16s var(--ease-out);
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--ink);
+    background: var(--surface-sunken);
+
+    svg {
+      opacity: 1;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  @media (hover: none) {
+    svg {
+      opacity: 1;
+    }
+  }
 }
 
 .shelfRow {
@@ -250,6 +242,36 @@
   flex-wrap: wrap;
   align-items: flex-end;
   gap: var(--space-3);
+}
+
+/* The dye lot's name, turned into an input in place, with Save and Remove. */
+.lotEdit {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-left: calc(var(--space-1) * -1);
+}
+
+.lotInput {
+  box-sizing: border-box;
+  width: 12ch;
+  height: 32px;
+  padding: 0 var(--space-2);
+  font: var(--type-caption);
+  color: var(--ink);
+  background: var(--surface-sunken);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  outline: 0;
+
+  &::placeholder {
+    color: var(--ink-muted);
+  }
+
+  &:focus-visible {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px var(--focus-ring);
+  }
 }
 
 .shelfNew {
@@ -345,14 +367,23 @@
 
 /* ---------- Editing a skein or adding a dye lot ---------- */
 .editor {
-  grid-area: ed;
+  position: relative;
+  flex-basis: 100%;
+  grid-column: 1 / -1;
+  box-sizing: border-box;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3) var(--space-5);
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-3) calc(var(--space-4) + 32px) var(--space-3) var(--space-4);
   background: var(--surface-sunken);
   border-radius: var(--radius-md);
+}
+
+.editorClose {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
 }
 
 .editorQ {
@@ -398,13 +429,27 @@
   }
 }
 
+/* ---------- Narrow card: the skeins get the full width ---------- */
+/* Beside the details the shelves were left ~200px, a skein per line. Under the
+   details they get the whole card. */
+@container (max-width: 880px) {
+  .fil {
+    grid-template-columns: 80px minmax(0, 1fr) auto;
+    grid-template-areas: "img id total" "shelf shelf shelf";
+  }
+}
+
 /* ---------- Phone ---------- */
 @media (max-width: 47.99rem) {
   .fil {
     grid-template-columns: 64px minmax(0, 1fr);
-    grid-template-areas: "img id" "total total" "shelf shelf" "ed ed";
+    grid-template-areas: "img id" "total total" "shelf shelf";
     gap: var(--space-4);
-    padding: var(--space-4);
+    padding: var(--space-4) var(--space-3);
+  }
+
+  .shelfRow {
+    gap: var(--space-2);
   }
 
   .img {
@@ -582,6 +627,47 @@
   gap: var(--space-4);
 }
 
+.lots {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.lotRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 88px auto;
+  gap: var(--space-2);
+  align-items: start;
+}
+
+/* Level with the inputs, below their labels. */
+.lotRemove {
+  margin-top: 28px;
+}
+
+/* The first row's labels name the columns; later rows keep theirs for screen readers. */
+.lotRow + .lotRow {
+  label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .lotRemove {
+    margin-top: 0;
+  }
+}
+
+.lotAdd {
+  justify-self: start;
+}
+
 .choices {
   display: grid;
   gap: var(--space-1);
@@ -598,6 +684,7 @@
   align-items: center;
   gap: var(--space-3);
   width: 100%;
+  box-sizing: border-box;
   min-height: 56px;
   padding: var(--space-2) var(--space-3);
   font: inherit;
@@ -639,34 +726,15 @@
 }
 
 .error {
-  margin: 0;
-  color: var(--danger);
-}
-
-/* ---------- Toast ---------- */
-.toast {
-  position: fixed;
-  z-index: 10;
-  left: 50%;
-  bottom: calc(var(--space-5) + env(safe-area-inset-bottom));
   display: flex;
+  gap: var(--space-2);
   align-items: center;
-  gap: var(--space-3);
-  width: max-content;
-  max-width: calc(100% - 32px);
-  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
-  font: var(--type-small);
-  background: var(--surface-raised);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-2);
-  transform: translateX(-50%);
-}
-
-@media (max-width: 47.99rem) {
-  /* Above the bottom navigation bar. */
-  .toast {
-    bottom: calc(104px + env(safe-area-inset-bottom));
-  }
+  background: var(--danger-soft);
+  color: var(--danger);
+  font: 600 14px/20px var(--font-sans);
 }
 
 /* ---------- Loading ---------- */
