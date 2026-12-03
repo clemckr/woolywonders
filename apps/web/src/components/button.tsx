@@ -13,7 +13,7 @@ export interface ButtonProps extends Omit<BaseButton.Props, "className"> {
    */
   variant?: "primary" | "secondary" | "quiet" | "danger" | "night" | "accent";
   size?: "sm" | "md" | "lg";
-  icon?: IconName;
+  icon?: IconName | undefined;
   iconEnd?: IconName;
   className?: string;
 }
