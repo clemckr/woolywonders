@@ -27,7 +27,7 @@ export const PatternsPage = () => {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const { data: patterns } = useSuspenseQuery(patternsQueryOptions);
-  const { create, upload, remove } = usePatternMutations();
+  const { upload, remove } = usePatternMutations();
   const picker = useRef<HTMLInputElement>(null);
   // The Pattern whose deletion waits for a second click.
   const [message, setMessage] = useState<{ text: string; error?: boolean }>();
@@ -62,11 +62,12 @@ export const PatternsPage = () => {
       <Button disabled={upload.isPending} onClick={() => picker.current?.click()}>
         {upload.isPending ? t("patterns.uploading") : t("patterns.upload")}
       </Button>
+      {/* Created on its first save. */}
       <Button
         variant="primary"
         icon="plus"
-        disabled={create.isPending}
-        onClick={() => create.mutate(t("patterns.untitled"), { onSuccess: open, onError: fail })}
+        render={<Link to="/patterns/new" />}
+        nativeButton={false}
       >
         {t("patterns.new")}
       </Button>

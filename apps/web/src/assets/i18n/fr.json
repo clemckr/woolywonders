@@ -798,6 +798,8 @@
       "back": "Retour aux projets"
     },
     "detail": {
+      "save": "Enregistrer",
+      "leave": "Quitter ce projet ? Son nom non enregistré sera perdu.",
       "back": "Projets",
       "name": "Nom du projet",
       "nameRequired": "Donne un nom au projet.",

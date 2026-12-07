@@ -752,6 +752,8 @@
       "back": "Back to projects"
     },
     "detail": {
+      "save": "Save",
+      "leave": "Leave this project? Its unsaved name will be lost.",
       "back": "Projects",
       "name": "Project name",
       "nameRequired": "Give the project a name.",

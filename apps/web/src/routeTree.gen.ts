@@ -24,7 +24,9 @@ import { Route as AuthenticatedStashRouteImport } from './routes/_authenticated/
 import { Route as AuthenticatedWishlistRouteImport } from './routes/_authenticated/wishlist'
 import { Route as AuthenticatedDirectoryImportRouteImport } from './routes/_authenticated/directory_.import'
 import { Route as AuthenticatedPatternsPatternIdRouteImport } from './routes/_authenticated/patterns_.$patternId'
+import { Route as AuthenticatedPatternsNewRouteImport } from './routes/_authenticated/patterns_.new'
 import { Route as AuthenticatedProjectsProjectIdRouteImport } from './routes/_authenticated/projects_.$projectId'
+import { Route as AuthenticatedProjectsNewRouteImport } from './routes/_authenticated/projects_.new'
 import { Route as AuthenticatedSharedTokenRouteImport } from './routes/_authenticated/shared.$token'
 import { Route as AuthenticatedProjectsProjectIdFocusProjectPatternIdRouteImport } from './routes/_authenticated/projects_.$projectId_.focus.$projectPatternId'
 
@@ -103,10 +105,22 @@ const AuthenticatedPatternsPatternIdRoute =
     path: '/patterns/$patternId',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
+const AuthenticatedPatternsNewRoute =
+  AuthenticatedPatternsNewRouteImport.update({
+    id: '/patterns_/new',
+    path: '/patterns/new',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 const AuthenticatedProjectsProjectIdRoute =
   AuthenticatedProjectsProjectIdRouteImport.update({
     id: '/projects_/$projectId',
     path: '/projects/$projectId',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedProjectsNewRoute =
+  AuthenticatedProjectsNewRouteImport.update({
+    id: '/projects_/new',
+    path: '/projects/new',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
 const AuthenticatedSharedTokenRoute =
@@ -136,7 +150,9 @@ export interface FileRoutesByFullPath {
   '/wishlist': typeof AuthenticatedWishlistRoute
   '/directory/import': typeof AuthenticatedDirectoryImportRoute
   '/patterns/$patternId': typeof AuthenticatedPatternsPatternIdRoute
+  '/patterns/new': typeof AuthenticatedPatternsNewRoute
   '/projects/$projectId': typeof AuthenticatedProjectsProjectIdRoute
+  '/projects/new': typeof AuthenticatedProjectsNewRoute
   '/shared/$token': typeof AuthenticatedSharedTokenRoute
   '/projects/$projectId/focus/$projectPatternId': typeof AuthenticatedProjectsProjectIdFocusProjectPatternIdRoute
 }
@@ -154,7 +170,9 @@ export interface FileRoutesByTo {
   '/wishlist': typeof AuthenticatedWishlistRoute
   '/directory/import': typeof AuthenticatedDirectoryImportRoute
   '/patterns/$patternId': typeof AuthenticatedPatternsPatternIdRoute
+  '/patterns/new': typeof AuthenticatedPatternsNewRoute
   '/projects/$projectId': typeof AuthenticatedProjectsProjectIdRoute
+  '/projects/new': typeof AuthenticatedProjectsNewRoute
   '/shared/$token': typeof AuthenticatedSharedTokenRoute
   '/projects/$projectId/focus/$projectPatternId': typeof AuthenticatedProjectsProjectIdFocusProjectPatternIdRoute
 }
@@ -175,7 +193,9 @@ export interface FileRoutesById {
   '/_authenticated/': typeof AuthenticatedIndexRoute
   '/_authenticated/directory_/import': typeof AuthenticatedDirectoryImportRoute
   '/_authenticated/patterns_/$patternId': typeof AuthenticatedPatternsPatternIdRoute
+  '/_authenticated/patterns_/new': typeof AuthenticatedPatternsNewRoute
   '/_authenticated/projects_/$projectId': typeof AuthenticatedProjectsProjectIdRoute
+  '/_authenticated/projects_/new': typeof AuthenticatedProjectsNewRoute
   '/_authenticated/shared/$token': typeof AuthenticatedSharedTokenRoute
   '/_authenticated/projects_/$projectId_/focus/$projectPatternId': typeof AuthenticatedProjectsProjectIdFocusProjectPatternIdRoute
 }
@@ -195,7 +215,9 @@ export interface FileRouteTypes {
     | '/wishlist'
     | '/directory/import'
     | '/patterns/$patternId'
+    | '/patterns/new'
     | '/projects/$projectId'
+    | '/projects/new'
     | '/shared/$token'
     | '/projects/$projectId/focus/$projectPatternId'
   fileRoutesByTo: FileRoutesByTo
@@ -213,7 +235,9 @@ export interface FileRouteTypes {
     | '/wishlist'
     | '/directory/import'
     | '/patterns/$patternId'
+    | '/patterns/new'
     | '/projects/$projectId'
+    | '/projects/new'
     | '/shared/$token'
     | '/projects/$projectId/focus/$projectPatternId'
   id:
@@ -233,7 +257,9 @@ export interface FileRouteTypes {
     | '/_authenticated/'
     | '/_authenticated/directory_/import'
     | '/_authenticated/patterns_/$patternId'
+    | '/_authenticated/patterns_/new'
     | '/_authenticated/projects_/$projectId'
+    | '/_authenticated/projects_/new'
     | '/_authenticated/shared/$token'
     | '/_authenticated/projects_/$projectId_/focus/$projectPatternId'
   fileRoutesById: FileRoutesById
@@ -350,11 +376,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPatternsPatternIdRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/patterns_/new': {
+      id: '/_authenticated/patterns_/new'
+      path: '/patterns/new'
+      fullPath: '/patterns/new'
+      preLoaderRoute: typeof AuthenticatedPatternsNewRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/projects_/$projectId': {
       id: '/_authenticated/projects_/$projectId'
       path: '/projects/$projectId'
       fullPath: '/projects/$projectId'
       preLoaderRoute: typeof AuthenticatedProjectsProjectIdRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/projects_/new': {
+      id: '/_authenticated/projects_/new'
+      path: '/projects/new'
+      fullPath: '/projects/new'
+      preLoaderRoute: typeof AuthenticatedProjectsNewRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
     '/_authenticated/shared/$token': {
@@ -400,7 +440,9 @@ interface AuthenticatedRouteChildren {
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
   AuthenticatedDirectoryImportRoute: typeof AuthenticatedDirectoryImportRoute
   AuthenticatedPatternsPatternIdRoute: typeof AuthenticatedPatternsPatternIdRoute
+  AuthenticatedPatternsNewRoute: typeof AuthenticatedPatternsNewRoute
   AuthenticatedProjectsProjectIdRoute: typeof AuthenticatedProjectsProjectIdRoute
+  AuthenticatedProjectsNewRoute: typeof AuthenticatedProjectsNewRoute
   AuthenticatedSharedTokenRoute: typeof AuthenticatedSharedTokenRoute
   AuthenticatedProjectsProjectIdFocusProjectPatternIdRoute: typeof AuthenticatedProjectsProjectIdFocusProjectPatternIdRoute
 }
@@ -415,7 +457,9 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,
   AuthenticatedDirectoryImportRoute: AuthenticatedDirectoryImportRoute,
   AuthenticatedPatternsPatternIdRoute: AuthenticatedPatternsPatternIdRoute,
+  AuthenticatedPatternsNewRoute: AuthenticatedPatternsNewRoute,
   AuthenticatedProjectsProjectIdRoute: AuthenticatedProjectsProjectIdRoute,
+  AuthenticatedProjectsNewRoute: AuthenticatedProjectsNewRoute,
   AuthenticatedSharedTokenRoute: AuthenticatedSharedTokenRoute,
   AuthenticatedProjectsProjectIdFocusProjectPatternIdRoute:
     AuthenticatedProjectsProjectIdFocusProjectPatternIdRoute,
