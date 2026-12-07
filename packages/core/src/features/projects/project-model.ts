@@ -1,4 +1,4 @@
-import { Schema, Struct } from "effect";
+import { Effect, Schema, Struct } from "effect";
 import { Model } from "effect/schema";
 
 import { UserId } from "#/core/auth/index.ts";
@@ -6,6 +6,7 @@ import { ColorwayId } from "#/features/directory/colorway-model.ts";
 import {
   isUniqueBy,
   MAX_PATTERN_YARNS,
+  MAX_SECTION_COUNT,
   PatternId,
   PatternKind,
   PatternYarnId,
@@ -31,9 +32,14 @@ export const MAX_TALLY = 999_999;
 // Where the user is in one Pattern of a Project. Without a Step it has not
 // started, which is the same as being on the first one. `repeat` counts from
 // 1 and is not checked against the Step's own, which an edit can lower.
+// `piece` is which time the Step's Section is being worked, from 1 to its
+// count (Legs × 4), unchecked as well; absent, as earlier clients send it, 1.
 export const Progress = Schema.Struct({
   stepId: Schema.OptionFromNullOr(StepId),
   repeat: Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: MAX_COUNT })),
+  piece: Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: MAX_SECTION_COUNT })).pipe(
+    Schema.withDecodingDefaultKey(Effect.succeed(1)),
+  ),
   tally: Schema.Int.check(Schema.isBetween({ minimum: 0, maximum: MAX_TALLY })),
   done: Schema.Boolean,
 });

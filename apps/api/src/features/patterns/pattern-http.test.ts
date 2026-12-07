@@ -27,7 +27,7 @@ import { signUp, signUpCookie, storedObjects, TestServerLayer } from "#/core/htt
 type Client = Effect.Success<ReturnType<typeof signUp>>;
 
 const section = (title: string) =>
-  ({ kind: "section", id: SectionId.make(randomUUID()), title }) as const;
+  ({ kind: "section", id: SectionId.make(randomUUID()), title, count: 1, images: [] }) as const;
 const step = (text: string, repeat = 1) =>
   ({ kind: "step", id: StepId.make(randomUUID()), text, repeat }) as const;
 const yarn = (label: string) =>
@@ -230,6 +230,32 @@ layer(TestServerLayer, { timeout: "2 minutes" })("Pattern HTTP API", (it) => {
       const sql = yield* SqlClient.SqlClient;
       const rows = yield* sql`SELECT id FROM pattern_steps WHERE id = ${second.id}`;
       assert.lengthOf(rows, 0);
+    }),
+  );
+
+  it.effect("keeps a section's count and its image Resources only", () =>
+    Effect.gen(function* () {
+      const client = yield* signUp("sections@example.com");
+      const { id } = yield* client.patterns.create({ payload: { name: "Bear" } });
+      const params = { id };
+      const add = (bytes: Uint8Array<ArrayBuffer>, name: string, type: string) =>
+        client.patterns.addFile({ params, payload: fileForm(bytes, name, type) });
+      const front = yield* add(png, "front.png", "image/png");
+      const back = yield* add(jpeg, "back.jpg", "image/jpeg");
+      const scan = yield* add(pdf, "scan.pdf", "application/pdf");
+
+      const legs = { ...section("Legs"), count: 4, images: [back.id, scan.id, front.id] };
+      const saved = yield* client.patterns.update({
+        params,
+        payload: { ...empty, name: "Bear", lines: [legs, step("6 sc in ring")] },
+      });
+      // In the order sent, without the PDF.
+      assert.deepStrictEqual(saved.lines[0], { ...legs, images: [back.id, front.id] });
+
+      // A removed image leaves the section.
+      yield* client.patterns.removeResource({ params: { id, resourceId: back.id } });
+      const read = yield* client.patterns.getById({ params });
+      assert.deepStrictEqual(read.lines[0], { ...legs, images: [front.id] });
     }),
   );
 

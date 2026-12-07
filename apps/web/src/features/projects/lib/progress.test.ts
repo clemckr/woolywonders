@@ -24,7 +24,7 @@ const step = (n: number, repeat = 1): PatternLine => ({
 // Step 1, then under "Body" Step 2 worked 3 times and Step 3.
 const steps = stepsOf([
   step(1),
-  { kind: "section", id: SectionId.make(uuid(9)), title: "Body" },
+  { kind: "section", id: SectionId.make(uuid(9)), title: "Body", count: 1, images: [] },
   step(2, 3),
   step(3),
 ]);
@@ -44,13 +44,13 @@ test("Steps keep their Section and their place among the lines", () => {
 });
 
 test("Progress not started, or on a Step that is gone, is on the first Step", () => {
-  expect(locate(steps, FRESH)).toEqual({ index: 0, repeat: 1 });
-  expect(locate(steps, on(8, 2))).toEqual({ index: 0, repeat: 1 });
+  expect(locate(steps, FRESH)).toEqual({ index: 0, repeat: 1, piece: 1 });
+  expect(locate(steps, on(8, 2))).toEqual({ index: 0, repeat: 1, piece: 1 });
   expect(locate([], FRESH)).toBeNull();
 });
 
 test("a Repeat beyond the Step's own is clamped to it", () => {
-  expect(locate(steps, on(2, 7))).toEqual({ index: 1, repeat: 3 });
+  expect(locate(steps, on(2, 7))).toEqual({ index: 1, repeat: 3, piece: 1 });
   expect(advance(steps, on(2, 7))).toEqual(on(3));
 });
 
@@ -74,6 +74,52 @@ test("going back undoes advancing, down to the first Step", () => {
   expect(goBack(steps, on(2, 1))).toEqual(on(1));
   expect(goBack(steps, on(1))).toEqual(on(1));
   expect(goBack(steps, FRESH)).toEqual(FRESH);
+});
+
+test("a Section is worked once per piece, its Steps over again", () => {
+  // Step 1, then "Legs" × 2: Step 2 worked twice, then Step 3; then "Arms": Step 4.
+  const legs = stepsOf([
+    step(1),
+    { kind: "section", id: SectionId.make(uuid(8)), title: "Legs", count: 2, images: [] },
+    step(2, 2),
+    step(3),
+    { kind: "section", id: SectionId.make(uuid(9)), title: "Arms", count: 1, images: [] },
+    step(4),
+  ]);
+  const path = [FRESH];
+  for (let i = 0; i < 8; i++) path.push(advance(legs, path.at(-1)!));
+  const piece = (n: number, repeat: number, of: number) => on(n, repeat, { piece: of });
+  const forward = [
+    FRESH,
+    piece(2, 1, 1),
+    piece(2, 2, 1),
+    piece(3, 1, 1),
+    piece(2, 1, 2),
+    piece(2, 2, 2),
+    piece(3, 1, 2),
+    piece(4, 1, 1),
+    on(4, 1, { done: true }),
+  ];
+  expect(path).toEqual(forward);
+  // Every Repeat of every piece counts: 1 + 2 × 3 + 1 = 8.
+  expect(forward.map((progress) => fraction(legs, progress))).toEqual([
+    0,
+    1 / 8,
+    2 / 8,
+    3 / 8,
+    4 / 8,
+    5 / 8,
+    6 / 8,
+    7 / 8,
+    1,
+  ]);
+  // Going back walks the same path backwards.
+  for (let i = forward.length - 1; i > 1; i--) {
+    expect(goBack(legs, forward[i])).toEqual(forward[i - 1]);
+  }
+  expect(goBack(legs, piece(2, 1, 1))).toEqual(on(1));
+  // A count lowered by an edit clamps the piece.
+  expect(locate(legs, piece(3, 1, 5))).toEqual({ index: 2, repeat: 1, piece: 2 });
 });
 
 test("without any Step nothing moves", () => {

@@ -199,7 +199,12 @@ const Editor = ({ pattern }: { pattern?: PatternJson }) => {
             analysis={analysis.aliases}
             onChange={(aliases) => patch({ aliases })}
           />
-          <StepList draft={draft} analysis={analysis} onChange={(lines) => patch({ lines })} />
+          <StepList
+            draft={draft}
+            analysis={analysis}
+            onChange={(lines) => patch({ lines })}
+            pattern={pattern}
+          />
         </>
       )}
       {pattern && <Resources pattern={pattern} />}

@@ -1,11 +1,22 @@
-import type { PatternAnalysis, PatternLine, StepError, StepLabel } from "@woolywonders/core";
+import type {
+  PatternAnalysis,
+  PatternId,
+  PatternLine,
+  Resource,
+  ResourceId,
+  StepError,
+  StepLabel,
+} from "@woolywonders/core";
 
 import {
   ABBREVIATIONS,
   MAX_NOTES_LENGTH,
   MAX_PATTERN_LINES,
+  MAX_SECTION_COUNT,
+  MAX_SECTION_IMAGES,
   MAX_TEXT_LENGTH,
 } from "@woolywonders/core";
+import { Option } from "effect";
 import { useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -20,13 +31,56 @@ import {
   moveLine,
   newSection,
   newStep,
+  sectionEnd,
   yarnLabelError,
 } from "#/features/patterns/lib/pattern-draft.ts";
+import { resourceFileUrl } from "#/features/patterns/services/pattern-service.ts";
 import stash from "#/features/stash/components/stash.module.css";
 
 import styles from "./patterns.module.css";
 
 type Step = Extract<PatternLine, { kind: "step" }>;
+type Section = Extract<PatternLine, { kind: "section" }>;
+
+/** The Pattern's image Resources, the ones a Section can show. */
+export const imagesOf = (resources: ReadonlyArray<Resource>) =>
+  resources.filter(
+    (resource) => resource.kind === "file" && resource.contentType !== "application/pdf",
+  );
+
+/** A Section's images, in order; ids of a Resource since removed are left out. */
+export const SectionImages = ({
+  patternId,
+  section,
+  resources,
+}: {
+  patternId: PatternId;
+  section: Section;
+  resources: ReadonlyArray<Resource>;
+}) => {
+  const shown = section.images.flatMap((imageId) =>
+    imagesOf(resources).filter((resource) => resource.id === imageId),
+  );
+  if (shown.length === 0) return null;
+  return (
+    <div className={styles.sectionImages}>
+      {shown.map((image) => (
+        <a
+          key={image.id}
+          href={resourceFileUrl(patternId, image.id)}
+          target="_blank"
+          rel="noopener"
+        >
+          <img
+            src={resourceFileUrl(patternId, image.id)}
+            alt={Option.getOrElse(image.title, () => section.title)}
+            loading="lazy"
+          />
+        </a>
+      ))}
+    </div>
+  );
+};
 
 // The grammar's limit on a COUNT, which a Repeat shares.
 const MAX_REPEAT = 10_000;
@@ -137,13 +191,15 @@ interface StepListProps {
   draft: PatternDraft;
   analysis: PatternAnalysis;
   onChange: (lines: ReadonlyArray<PatternLine>) => void;
+  /** The saved Pattern's id and Resources, which Sections pick their images from. */
+  pattern?: { id: PatternId; resources: ReadonlyArray<Resource> } | undefined;
 }
 
 /**
  * The Pattern's Sections and Steps: one compact row per Step, its label and Stitch count worked
  * out, and under the Step being written the palette of what it can contain.
  */
-export const StepList = ({ draft, analysis, onChange }: StepListProps) => {
+export const StepList = ({ draft, analysis, onChange, pattern }: StepListProps) => {
   const { t } = useTranslation();
   const id = useId();
   const { lines } = draft;
@@ -164,6 +220,19 @@ export const StepList = ({ draft, analysis, onChange }: StepListProps) => {
   const register = (lineId: string) => (input: HTMLInputElement | null) => {
     if (input) inputs.current.set(lineId, input);
     else inputs.current.delete(lineId);
+  };
+  const images = imagesOf(pattern?.resources ?? []);
+  const chosenOf = (section: Section) =>
+    section.images.filter((imageId) => images.some((image) => image.id === imageId));
+  const toggleImage = (section: Section, imageId: ResourceId) => {
+    // Ids of removed Resources go at the first change.
+    const kept = chosenOf(section);
+    edit({
+      ...section,
+      images: kept.includes(imageId)
+        ? kept.filter((other) => other !== imageId)
+        : [...kept, imageId].slice(0, MAX_SECTION_IMAGES),
+    });
   };
   // Once React has rendered the new line or text.
   const focus = (lineId: string, at?: number) =>
@@ -235,7 +304,7 @@ export const StepList = ({ draft, analysis, onChange }: StepListProps) => {
               <button
                 type="button"
                 aria-label={t("patterns.editor.moveUp", { line: name })}
-                disabled={index === 0}
+                disabled={moveLine(lines, index, -1) === lines}
                 onClick={() => onChange(moveLine(lines, index, -1))}
               >
                 ↑
@@ -243,7 +312,7 @@ export const StepList = ({ draft, analysis, onChange }: StepListProps) => {
               <button
                 type="button"
                 aria-label={t("patterns.editor.moveDown", { line: name })}
-                disabled={index === lines.length - 1}
+                disabled={moveLine(lines, index, 1) === lines}
                 onClick={() => onChange(moveLine(lines, index, 1))}
               >
                 ↓
@@ -273,11 +342,74 @@ export const StepList = ({ draft, analysis, onChange }: StepListProps) => {
                   value={line.title}
                   onChange={(event) => edit({ ...line, title: event.target.value })}
                 />
+                <Button
+                  variant="quiet"
+                  size="sm"
+                  icon="plus"
+                  disabled={full}
+                  aria-label={t("patterns.editor.addStepTo", { section: name })}
+                  // After the Section's last Step.
+                  onClick={() => add(newStep(), sectionEnd(lines, index) - 1)}
+                >
+                  {t("patterns.editor.addStep")}
+                </Button>
+                <label className={styles.repeat} title={t("patterns.editor.sectionCountTitle")}>
+                  <span aria-hidden="true">×</span>
+                  <input
+                    type="number"
+                    aria-label={t("patterns.editor.sectionCount", { section: name })}
+                    min={1}
+                    max={MAX_SECTION_COUNT}
+                    value={line.count}
+                    onChange={(event) =>
+                      edit({ ...line, count: clampInt(event.target.value, 1, MAX_SECTION_COUNT) })
+                    }
+                  />
+                </label>
                 {actions}
                 {missing && (
                   <p id={`${id}-${line.id}-error`} className={styles.error}>
                     {t("patterns.editor.sectionRequired")}
                   </p>
+                )}
+                {pattern && (
+                  <SectionImages
+                    patternId={pattern.id}
+                    section={line}
+                    resources={pattern.resources}
+                  />
+                )}
+                {pattern && images.length > 0 && (
+                  <details className={styles.imagePicker}>
+                    <summary>
+                      {t("patterns.editor.sectionImages", {
+                        count: chosenOf(line).length,
+                        max: MAX_SECTION_IMAGES,
+                      })}
+                    </summary>
+                    <div className={styles.sectionImages}>
+                      {images.map((image) => {
+                        const picked = line.images.includes(image.id);
+                        return (
+                          <button
+                            key={image.id}
+                            type="button"
+                            aria-pressed={picked}
+                            disabled={!picked && chosenOf(line).length >= MAX_SECTION_IMAGES}
+                            onClick={() => toggleImage(line, image.id)}
+                          >
+                            <img
+                              src={resourceFileUrl(pattern.id, image.id)}
+                              alt={Option.getOrElse(image.title, () =>
+                                t("patterns.resources.kinds.image"),
+                              )}
+                              loading="lazy"
+                            />
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </details>
                 )}
               </li>
             );

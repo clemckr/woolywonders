@@ -34,7 +34,7 @@ const pattern: PatternJson = {
   yarns: [],
   aliases: [],
   lines: [
-    { kind: "section", id: SectionId.make(uuid(1)), title: "Corps" },
+    { kind: "section", id: SectionId.make(uuid(1)), title: "Corps", count: 1, images: [] },
     { kind: "step", id: StepId.make(uuid(2)), text: "6 sc in MR", repeat: 1 },
     { kind: "step", id: StepId.make(uuid(3)), text: "inc around", repeat: 2 },
     // Not in the grammar: followed all the same.

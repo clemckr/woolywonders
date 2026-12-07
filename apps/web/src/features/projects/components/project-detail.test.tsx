@@ -118,7 +118,9 @@ test("a PDF Pattern in a Project opens its PDF: it is marked done, never followe
   await expect
     .element(screen.getByText(i18n.t("projects.detail.done"), { exact: true }))
     .toBeVisible();
-  await expect.poll(() => sent).toEqual([{ stepId: null, repeat: 1, tally: 0, done: true }]);
+  await expect
+    .poll(() => sent)
+    .toEqual([{ stepId: null, repeat: 1, piece: 1, tally: 0, done: true }]);
   await expect.poll(pending).toHaveLength(0);
   await expect
     .element(
@@ -138,5 +140,7 @@ test("a PDF Pattern in a Project opens its PDF: it is marked done, never followe
       }),
     )
     .toBeVisible();
-  await expect.poll(() => sent.at(-1)).toEqual({ stepId: null, repeat: 1, tally: 0, done: false });
+  await expect
+    .poll(() => sent.at(-1))
+    .toEqual({ stepId: null, repeat: 1, piece: 1, tally: 0, done: false });
 });

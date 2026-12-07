@@ -111,7 +111,7 @@ export class ProjectService extends Context.Service<
               'patternKind', pattern.kind,
               'progress', jsonb_build_object(
                 'stepId', project_pattern.step_id, 'repeat', project_pattern.repeat,
-                'tally', project_pattern.tally, 'done', project_pattern.done
+                'piece', project_pattern.piece, 'tally', project_pattern.tally, 'done', project_pattern.done
               ),
               'yarns', (
                 SELECT coalesce(jsonb_agg(jsonb_build_object(
@@ -232,7 +232,10 @@ export class ProjectService extends Context.Service<
             projectPatternOwned(owned),
             sql`progress_changed_at <= ${changedAt}`,
             // A PDF Pattern has no Steps: only its done mark is saved.
-            ...(progress.stepId === null && progress.repeat === 1 && progress.tally === 0
+            ...(progress.stepId === null &&
+            progress.repeat === 1 &&
+            progress.piece === 1 &&
+            progress.tally === 0
               ? []
               : [sql`pattern_id IN (SELECT id FROM patterns WHERE kind = 'written')`]),
             ...(progress.stepId === null
@@ -244,7 +247,7 @@ export class ProjectService extends Context.Service<
                   )`,
                 ]),
           ])}
-          RETURNING step_id, repeat, tally, done
+          RETURNING step_id, repeat, piece, tally, done
         `,
       });
 
@@ -259,7 +262,7 @@ export class ProjectService extends Context.Service<
           patternKind: PatternKind,
         }),
         execute: ({ changedAt, ...owned }) => sql`
-          SELECT step_id, repeat, tally, done, progress_changed_at > ${changedAt} AS newer,
+          SELECT step_id, repeat, piece, tally, done, progress_changed_at > ${changedAt} AS newer,
             pattern_id,
             (SELECT kind FROM patterns WHERE id = project_patterns.pattern_id) AS pattern_kind
           FROM project_patterns WHERE ${projectPatternOwned(owned)}
@@ -444,7 +447,10 @@ export class ProjectService extends Context.Service<
           const [found] = yield* findProgress({ ...owned, changedAt });
           if (
             found?.patternKind === "pdf" &&
-            (Option.isSome(progress.stepId) || progress.repeat !== 1 || progress.tally !== 0)
+            (Option.isSome(progress.stepId) ||
+              progress.repeat !== 1 ||
+              progress.piece !== 1 ||
+              progress.tally !== 0)
           ) {
             return yield* new NotAWrittenPattern({ id: found.patternId });
           }

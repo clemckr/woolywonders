@@ -96,7 +96,7 @@ _Avoid_: Recipe, tutorial
 A Pattern written in the app as Steps, which can be followed in Focus mode.
 
 **Section**:
-An optional named group of consecutive Steps in a Written Pattern, e.g. "Body" or "Sleeve".
+An optional named group of consecutive Steps in a Written Pattern, e.g. "Body" or "Sleeve". It is worked as many times as the pieces it makes (Legs × 4), and can show up to three of the Pattern's image Resources.
 _Avoid_: Part, chapter
 
 **Step**:
@@ -152,4 +152,4 @@ A Pattern its owner has made readable through a link, which other users can foll
 Making something from one or more Patterns, each followed on its own (the same Pattern may appear more than once), with, later, the user's own Colorways chosen for each Pattern Yarn. Focus mode always runs inside a Project.
 
 **Progress**:
-Where a user is in one Pattern of a Project: the current Step, Repeat and tally, and whether that Pattern is done. It stays on the same Step when the Pattern is edited.
+Where a user is in one Pattern of a Project: the current Step, Repeat, piece of its Section and tally, and whether that Pattern is done. It stays on the same Step when the Pattern is edited.

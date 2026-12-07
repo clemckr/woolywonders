@@ -15,6 +15,7 @@ import { FollowPattern } from "#/features/projects/components/follow-pattern.tsx
 import { MyNotes } from "./my-notes.tsx";
 import styles from "./patterns.module.css";
 import { Resources } from "./resources.tsx";
+import { SectionImages } from "./step-list.tsx";
 
 /** The PDF of a PDF Pattern, in the browser's own viewer. */
 export const PatternPdf = ({ pattern }: { pattern: Pick<PatternJson, "id" | "name"> }) => {
@@ -129,6 +130,13 @@ export const PatternView = ({ pattern }: { pattern: PatternJson }) => {
                   return (
                     <li key={line.id} className={styles.section}>
                       <span className={styles.sectionInput}>{line.title}</span>
+                      <span
+                        className={styles.repeat}
+                        title={t("patterns.editor.sectionCountTitle")}
+                      >
+                        {line.count > 1 && `× ${line.count}`}
+                      </span>
+                      <SectionImages patternId={id} section={line} resources={pattern.resources} />
                     </li>
                   );
                 const result = analysis.lines[index];

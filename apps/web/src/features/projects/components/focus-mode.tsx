@@ -29,6 +29,7 @@ import {
   advance,
   fraction,
   goBack,
+  isAtStart,
   locate,
   makeSaver,
   stepsOf,
@@ -336,6 +337,8 @@ const Followed = ({ project, item }: { project: ProjectJson; item: Item }) => {
 
   const isLastRepeat = here.repeat === step.repeat;
   const isLastStep = here.index === steps.length - 1;
+  // The last Step of a piece that is not the Section's last: next comes its first Step again.
+  const isNextPiece = isLastRepeat && here.index === step.last && here.piece < step.pieces;
   const text = (each: { text: string }) => each.text.trim() || t("projects.focus.emptyStep");
 
   return frame(
@@ -345,7 +348,16 @@ const Followed = ({ project, item }: { project: ProjectJson; item: Item }) => {
           <Fil
             night
             value={fraction(steps, progress)}
-            {...(step.section && { label: step.section })}
+            {...(step.section && {
+              label:
+                step.pieces > 1
+                  ? t("projects.focus.piece", {
+                      section: step.section,
+                      piece: here.piece,
+                      pieces: step.pieces,
+                    })
+                  : step.section,
+            })}
             valueText={t("projects.focus.step", { step: here.index + 1, steps: steps.length })}
           />
           <ol className={styles.peeks} aria-label={t("projects.focus.before")}>
@@ -415,22 +427,24 @@ const Followed = ({ project, item }: { project: ProjectJson; item: Item }) => {
             size="lg"
             icon="chevron-left"
             aria-label={t("projects.focus.previous")}
-            disabled={here.index === 0 && here.repeat === 1}
+            disabled={isAtStart(here)}
             onClick={() => change(goBack(steps, progress))}
           />
           <Button
             variant="accent"
             size="lg"
-            iconEnd={isLastRepeat && isLastStep ? "check" : "chevron-right"}
+            iconEnd={isLastRepeat && isLastStep && !isNextPiece ? "check" : "chevron-right"}
             className={styles.next}
             onClick={() => change(advance(steps, progress))}
           >
             {t(
               !isLastRepeat
                 ? "projects.focus.nextRepeat"
-                : isLastStep
-                  ? "projects.focus.finish"
-                  : "projects.focus.nextStep",
+                : isNextPiece
+                  ? "projects.focus.nextPiece"
+                  : isLastStep
+                    ? "projects.focus.finish"
+                    : "projects.focus.nextStep",
             )}
           </Button>
         </div>

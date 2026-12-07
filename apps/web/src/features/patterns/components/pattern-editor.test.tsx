@@ -28,7 +28,7 @@ const pattern: PatternJson = {
   yarns: [{ id: PatternYarnId.make(uuid(4)), label: "A", weight: "medium", color: Option.none() }],
   aliases: [],
   lines: [
-    { kind: "section", id: SectionId.make(uuid(1)), title: "Corps" },
+    { kind: "section", id: SectionId.make(uuid(1)), title: "Corps", count: 1, images: [] },
     { kind: "step", id: StepId.make(uuid(2)), text: "6 sc in MR", repeat: 1 },
     { kind: "step", id: StepId.make(uuid(3)), text: "inc around", repeat: 1 },
   ],
