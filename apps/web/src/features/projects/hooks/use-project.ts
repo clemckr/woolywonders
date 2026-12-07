@@ -25,17 +25,6 @@ export const projectsQueryOptions = queryOptions({
     ),
 });
 
-// Under `projects`, so the Project mutations refresh it too.
-export const projectsHoldingQueryOptions = (patternId: PatternId) =>
-  queryOptions({
-    queryKey: ["projects", { patternId }],
-    queryFn: ({ signal }) =>
-      runtime.runPromise(
-        ProjectService.use((projects) => projects.listProjects(patternId)),
-        { signal },
-      ),
-  });
-
 export const projectQueryOptions = (id: ProjectId) =>
   queryOptions({
     queryKey: ["project", id],

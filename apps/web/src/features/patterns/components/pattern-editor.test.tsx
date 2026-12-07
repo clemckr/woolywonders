@@ -274,6 +274,8 @@ test("a viewer reads a Shared Pattern and changes nothing but My notes", async (
   await expect
     .element(screen.getByRole("button"))
     .toHaveAccessibleName(i18n.t("projects.detail.follow"));
+  // Followed as a draft, outside any Project.
+  await expect.element(screen.getByRole("button")).toHaveAttribute("href", `/patterns/${id}/focus`);
 });
 
 test("a viewer reads the PDF of a Shared PDF Pattern", async () => {

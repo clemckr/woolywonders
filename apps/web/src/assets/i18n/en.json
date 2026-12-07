@@ -792,10 +792,6 @@
       "colorway": "Colorway for pattern yarn {{label}}",
       "noColorway": "No colorway chosen"
     },
-    "follow": {
-      "choose": "Resume it in a project, or start a new one.",
-      "resumeIn": "Resume in {{name}}"
-    },
     "focus": {
       "back": "Back to the project {{name}}",
       "step": "Step {{step}} of {{steps}}",
@@ -831,6 +827,15 @@
         "text": "Every step is worked. Your progress is kept if you reopen it.",
         "back": "Back to the project",
         "mascot": "Pelote delighted"
+      },
+      "draft": {
+        "back": "Back to the pattern {{name}}",
+        "label": "Pattern",
+        "note": "Draft: your progress is not saved. To keep it, follow this pattern from a project.",
+        "done": {
+          "back": "Back to the pattern",
+          "text": "Every step is worked. This draft was not saved."
+        }
       }
     }
   },

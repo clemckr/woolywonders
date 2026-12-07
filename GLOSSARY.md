@@ -149,7 +149,7 @@ _Avoid_: Attachment
 A Pattern its owner has made readable through a link, which other users can follow but not change.
 
 **Project**:
-Making something from one or more Patterns, each followed on its own (the same Pattern may appear more than once), with, later, the user's own Colorways chosen for each Pattern Yarn. Focus mode always runs inside a Project.
+Making something from one or more Patterns, each followed on its own (the same Pattern may appear more than once), with, later, the user's own Colorways chosen for each Pattern Yarn. Focus mode saves Progress only inside a Project; from a Pattern alone it runs as a draft.
 
 **Progress**:
 Where a user is in one Pattern of a Project: the current Step, Repeat, piece of its Section and tally, and whether that Pattern is done. It stays on the same Step when the Pattern is edited.

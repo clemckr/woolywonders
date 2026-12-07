@@ -71,7 +71,7 @@ const AppLayout = () => {
   // While it loads, fails or is not found, it stays in the app like any page.
   const focusing = useMatches({
     select: (matches) =>
-      matches.some((match) => match.routeId.includes("/focus/") && match.status === "success"),
+      matches.some((match) => /\/focus(\/|$)/.test(match.routeId) && match.status === "success"),
   });
   if (focusing) return <Outlet />;
 

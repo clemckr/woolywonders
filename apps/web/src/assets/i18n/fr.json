@@ -838,10 +838,6 @@
       "colorway": "Coloris pour le fil du modèle {{label}}",
       "noColorway": "Aucun coloris choisi"
     },
-    "follow": {
-      "choose": "Reprends-le dans un projet, ou commences-en un nouveau.",
-      "resumeIn": "Reprendre dans {{name}}"
-    },
     "focus": {
       "back": "Retour au projet {{name}}",
       "step": "Étape {{step}} sur {{steps}}",
@@ -877,6 +873,15 @@
         "text": "Toutes les étapes sont travaillées. Ta progression est gardée si tu le rouvres.",
         "back": "Retour au projet",
         "mascot": "Pelote ravie"
+      },
+      "draft": {
+        "back": "Retour au modèle {{name}}",
+        "label": "Modèle",
+        "note": "Brouillon : ta progression n’est pas enregistrée. Pour la garder, suis ce modèle depuis un projet.",
+        "done": {
+          "back": "Retour au modèle",
+          "text": "Toutes les étapes sont faites. Ce brouillon n’a pas été enregistré."
+        }
       }
     }
   },
