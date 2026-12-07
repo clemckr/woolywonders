@@ -857,6 +857,7 @@
     "NotAWrittenPattern": "A PDF pattern has no steps: it can be read and marked done, but not followed in focus mode.",
     "ProjectNotFound": "This project no longer exists.",
     "ProjectLimitReached": "You have reached the maximum number of projects.",
+    "ProjectNameTaken": "You already have a project with this name.",
     "ProjectPatternNotFound": "This pattern is no longer in the project.",
     "StepNotFound": "This step no longer exists.",
     "PatternYarnNotFound": "This pattern yarn no longer exists."

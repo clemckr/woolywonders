@@ -79,10 +79,12 @@ const Detail = ({ project }: { project?: ProjectJson }) => {
         { id: project.id, payload: { ...toUpdate(project), ...changes } },
         { onError: fail },
       );
+    const typed = changes.name ?? name.trim();
     create.mutate(
       {
-        name: changes.name ?? (name.trim() || t("projects.untitled")),
+        name: typed || t("projects.untitled"),
         patternIds: (changes.patterns ?? []).map(({ patternId }) => patternId),
+        numbered: !typed,
       },
       {
         onSuccess: ({ id }) =>

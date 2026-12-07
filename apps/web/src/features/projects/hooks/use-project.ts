@@ -52,6 +52,7 @@ export const projectQueryOptions = (id: ProjectId) =>
 const API_ERRORS = [
   "ProjectNotFound",
   "ProjectLimitReached",
+  "ProjectNameTaken",
   "ProjectPatternNotFound",
   "StepNotFound",
   "PatternYarnNotFound",
@@ -92,9 +93,15 @@ export function useProjectMutations() {
   };
 
   const create = useMutation({
-    mutationFn: (input: { name: string; patternIds?: ReadonlyArray<PatternId> }) =>
+    mutationFn: (input: {
+      name: string;
+      patternIds?: ReadonlyArray<PatternId>;
+      numbered?: boolean;
+    }) =>
       runtime.runPromise(
-        ProjectService.use((projects) => projects.createProject(input.name, input.patternIds)),
+        ProjectService.use((projects) =>
+          projects.createProject(input.name, input.patternIds, input.numbered),
+        ),
       ),
     onSuccess: store,
   });

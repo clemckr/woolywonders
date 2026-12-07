@@ -129,6 +129,12 @@ export class ProjectLimitReached extends Schema.TaggedError<ProjectLimitReached>
   { httpApiStatus: 409 },
 ) {}
 
+export class ProjectNameTaken extends Schema.TaggedError<ProjectNameTaken>()(
+  "ProjectNameTaken",
+  { name: Schema.String },
+  { httpApiStatus: 409 },
+) {}
+
 export class ProjectPatternNotFound extends Schema.TaggedError<ProjectPatternNotFound>()(
   "ProjectPatternNotFound",
   { id: ProjectPatternId },

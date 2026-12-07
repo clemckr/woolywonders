@@ -17,6 +17,7 @@ import {
   ProjectCreate,
   ProjectId,
   ProjectLimitReached,
+  ProjectNameTaken,
   ProjectNotFound,
   ProjectPatternId,
   ProjectPatternNotFound,
@@ -46,13 +47,19 @@ export class ProjectApiGroup extends HttpApiGroup.make("projects")
     HttpApiEndpoint.post("create", "/", {
       payload: ProjectCreate,
       success: Project.json.pipe(HttpApiSchema.status(201)),
-      error: [ProjectLimitReached, PatternNotFound],
+      error: [ProjectLimitReached, ProjectNameTaken, PatternNotFound],
     }),
     HttpApiEndpoint.put("update", "/:id", {
       params: { id: ProjectId },
       payload: Project.jsonUpdate,
       success: Project.json,
-      error: [ProjectNotFound, PatternNotFound, PatternYarnNotFound, ColorwayNotFound],
+      error: [
+        ProjectNotFound,
+        ProjectNameTaken,
+        PatternNotFound,
+        PatternYarnNotFound,
+        ColorwayNotFound,
+      ],
     }).annotate(
       OpenApi.Description,
       "Replaces the name and the Project Patterns. Those sent with a known id keep their Progress",

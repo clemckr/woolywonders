@@ -745,6 +745,37 @@ layer(TestServerLayer, { timeout: "2 minutes" })("Project HTTP API", (it) => {
     }),
   );
 
+  it.effect("keeps project names unique per user, regardless of case", () =>
+    Effect.gen(function* () {
+      const client = yield* signUp("project-namer@example.com");
+      const project = yield* client.projects.create({ payload: { name: "Cardigan" } });
+      const other = yield* client.projects.create({ payload: { name: "Socks" } });
+
+      const errors = yield* Effect.all([
+        client.projects.create({ payload: { name: "CARDIGAN" } }).pipe(Effect.flip),
+        client.projects
+          .update({ params: { id: other.id }, payload: { name: "cardigan", patterns: [] } })
+          .pipe(Effect.flip),
+      ]);
+      assert.deepStrictEqual(
+        errors.map((error) => error._tag),
+        ["ProjectNameTaken", "ProjectNameTaken"],
+      );
+
+      // Renaming a project to its own name, in another case, is no conflict.
+      const renamed = yield* client.projects.update({
+        params: { id: project.id },
+        payload: { name: "CARDIGAN", patterns: [] },
+      });
+      assert.strictEqual(renamed.name, "CARDIGAN");
+
+      // Another user may use the same name.
+      const stranger = yield* signUp("project-namesake@example.com");
+      const theirs = yield* stranger.projects.create({ payload: { name: "Cardigan" } });
+      assert.strictEqual(theirs.name, "Cardigan");
+    }),
+  );
+
   it.effect("keeps concurrent creates within the per-user project limit", () =>
     Effect.gen(function* () {
       const client = yield* signUp("busy@example.com");
@@ -753,14 +784,14 @@ layer(TestServerLayer, { timeout: "2 minutes" })("Project HTTP API", (it) => {
       const sql = yield* SqlClient.SqlClient;
       yield* sql`
         INSERT INTO projects (id, user_id, name, created_at, updated_at)
-        SELECT gen_random_uuid(), user_id, name, now(), now()
-        FROM projects, generate_series(1, ${MAX_PROJECTS_PER_USER - 2})
+        SELECT gen_random_uuid(), user_id, name || ' ' || n, now(), now()
+        FROM projects, generate_series(1, ${MAX_PROJECTS_PER_USER - 2}) AS n
         WHERE id = ${id}
       `;
 
       const results = yield* Effect.all(
-        Array.from({ length: 3 }, () =>
-          client.projects.create({ payload: { name: "Coaster" } }).pipe(Effect.result),
+        Array.from({ length: 3 }, (_, n) =>
+          client.projects.create({ payload: { name: `Mat ${n}` } }).pipe(Effect.result),
         ),
         { concurrency: "unbounded" },
       );

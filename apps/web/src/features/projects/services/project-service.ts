@@ -8,7 +8,7 @@ import type {
 } from "@woolywonders/core";
 
 import { MAX_PAGE_LIMIT } from "@woolywonders/core";
-import { Context, Effect, Layer } from "effect";
+import { Context, Effect, Layer, Option } from "effect";
 
 import { ApiClient } from "#/lib/api-client.ts";
 
@@ -45,9 +45,26 @@ export class ProjectService extends Context.Service<ProjectService>()(
 
       const getProject = (id: ProjectId) => api.projects.getById({ params: { id } });
 
-      // A new Project holds the given Patterns, each with fresh Progress.
-      const createProject = (name: string, patternIds: ReadonlyArray<PatternId> = []) =>
-        api.projects.create({ payload: { name, patternIds } });
+      // A new Project holds the given Patterns, each with fresh Progress. A `numbered` name,
+      // one the user did not type, takes the first free of "Name", "Name 2", "Name 3"…
+      // The per-user limit ends the search.
+      const createProject = Effect.fnUntraced(function* (
+        name: string,
+        patternIds: ReadonlyArray<PatternId> = [],
+        numbered = false,
+      ) {
+        for (let n = 1; ; n++) {
+          const created = yield* api.projects
+            .create({ payload: { name: n === 1 ? name : `${name} ${n}`, patternIds } })
+            .pipe(
+              Effect.asSome,
+              Effect.catchTag("ProjectNameTaken", (error) =>
+                numbered ? Effect.succeedNone : Effect.fail(error),
+              ),
+            );
+          if (Option.isSome(created)) return created.value;
+        }
+      });
 
       // Replaces the name and the Project Patterns; those sent with a known id keep their
       // Progress.

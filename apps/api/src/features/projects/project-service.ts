@@ -22,6 +22,7 @@ import {
   Project,
   ProjectId,
   ProjectLimitReached,
+  ProjectNameTaken,
   ProjectNotFound,
   ProjectPatternId,
   ProjectPatternNotFound,
@@ -48,6 +49,16 @@ const orNotFound =
       }),
     );
 
+// See migration 0012.
+const PROJECT_NAME_KEY = "projects_user_id_name_key";
+
+// The `(user_id, lower(name))` index rejects a name the owner already uses,
+// in any case.
+const nameTakenOrDie = (name: string) => (error: SqlError.SqlError) =>
+  error.reason._tag === "UniqueViolation" && error.reason.constraint === PROJECT_NAME_KEY
+    ? Effect.fail(new ProjectNameTaken({ name }))
+    : Effect.die(error);
+
 const ProjectSummaryRow = Schema.Struct({
   ...Struct.pick(Project.fields, ["id", "name", "createdAt", "updatedAt"]),
   patternCount: Schema.Int,
@@ -64,14 +75,14 @@ export class ProjectService extends Context.Service<
     create(
       userId: UserId,
       input: ProjectCreate,
-    ): Effect.Effect<Project, ProjectLimitReached | PatternNotFound>;
+    ): Effect.Effect<Project, ProjectLimitReached | ProjectNameTaken | PatternNotFound>;
     update(
       userId: UserId,
       id: ProjectId,
       input: typeof Project.jsonUpdate.Type,
     ): Effect.Effect<
       Project,
-      ProjectNotFound | PatternNotFound | PatternYarnNotFound | ColorwayNotFound
+      ProjectNotFound | ProjectNameTaken | PatternNotFound | PatternYarnNotFound | ColorwayNotFound
     >;
     remove(userId: UserId, id: ProjectId): Effect.Effect<void, ProjectNotFound>;
     saveProgress(
@@ -377,12 +388,11 @@ export class ProjectService extends Context.Service<
               })),
             );
             return yield* findOneOwned({ id, userId });
-          }).pipe(sql.withTransaction);
+          }).pipe(sql.withTransaction, Effect.catchTag("SqlError", nameTakenOrDie(input.name)));
         },
         // No yarn is chosen on create.
         Effect.catchTags({
           NoSuchElementError: Effect.die,
-          SqlError: Effect.die,
           SchemaError: Effect.die,
           PatternYarnNotFound: Effect.die,
           ColorwayNotFound: Effect.die,
@@ -406,7 +416,7 @@ export class ProjectService extends Context.Service<
           Effect.catchTags({
             NoSuchElementError: () => new ProjectNotFound({ id }),
             SchemaError: Effect.die,
-            SqlError: Effect.die,
+            SqlError: nameTakenOrDie(fields.name),
           }),
         );
       });

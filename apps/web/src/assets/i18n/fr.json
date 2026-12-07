@@ -903,6 +903,7 @@
     "NotAWrittenPattern": "Un modèle PDF n’a pas d’étapes : il se lit et se marque terminé, mais ne se suit pas en mode focus.",
     "ProjectNotFound": "Ce projet n’existe plus.",
     "ProjectLimitReached": "Tu as atteint le nombre maximal de projets.",
+    "ProjectNameTaken": "Tu as déjà un projet avec ce nom.",
     "ProjectPatternNotFound": "Ce modèle n’est plus dans le projet.",
     "StepNotFound": "Cette étape n’existe plus.",
     "PatternYarnNotFound": "Ce fil du modèle n’existe plus."

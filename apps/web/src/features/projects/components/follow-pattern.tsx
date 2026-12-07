@@ -54,7 +54,9 @@ export const FollowPattern = ({ pattern }: { pattern: { id: PatternId; name: str
     setBusy(false);
   };
   const start = async () =>
-    enter(await create.mutateAsync({ name: pattern.name, patternIds: [pattern.id] }));
+    enter(
+      await create.mutateAsync({ name: pattern.name, patternIds: [pattern.id], numbered: true }),
+    );
   const follow = () =>
     run(async () => {
       const projects = await queryClient.fetchQuery(projectsHoldingQueryOptions(pattern.id));
