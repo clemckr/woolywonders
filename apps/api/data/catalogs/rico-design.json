@@ -1,0 +1,823 @@
+{
+  "catalog": {
+    "id": "664ef404-8143-5f2e-bff7-80b7f614c03e",
+    "name": "Rico Design",
+    "notes": null
+  },
+  "yarns": [
+    {
+      "id": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "catalogId": "664ef404-8143-5f2e-bff7-80b7f614c03e",
+      "name": "Ricorumi DK",
+      "hookSizeMm": 3.5,
+      "weight": "fine",
+      "weightGrams": 25,
+      "lengthMeters": 57,
+      "composition": [
+        {
+          "fiber": "cotton",
+          "percentage": 100
+        }
+      ],
+      "coverPhoto": "https://lesciseauxmagiques.fr/74179-large_default/rico-design-ricorumi-dk.jpg",
+      "notes": "Rico Design Ricorumi DK est un fil de coton présenté en pelotes de 25 grammes. Il est parfait pour travailler la technique de l'intarsia et pour créer des amigurumis, des jouets de bébé et d’autres petites pièces pleines de couleurs. Vous disposez d'un grand nuancier, où vous trouverez toutes les couleurs nécessaires pour votre prochain jouet au crochet."
+    }
+  ],
+  "colorways": [
+    {
+      "id": "6600a82e-42a5-540c-a97a-8781504f8b01",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "001",
+      "colorFamily": "white",
+      "exactColor": "#f8f7f7",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75750-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "2d9bd574-ff29-52bb-a7d8-b9a1c8fc69d6",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "002",
+      "colorFamily": "white",
+      "exactColor": "#f8f1e8",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75751-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "dcfb120c-4d73-5ff3-bf0d-21dda2c9493e",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "003",
+      "colorFamily": "brown",
+      "exactColor": "#dfcfc3",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75752-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "bc9427e4-2a07-5806-ba88-04c29089da40",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "004",
+      "colorFamily": "gray",
+      "exactColor": "#a89c94",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75753-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "ffa738f5-e27f-5043-ab00-4cba85b41a34",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "005",
+      "colorFamily": "orange",
+      "exactColor": "#f8deab",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75754-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "808c1bd3-0f5c-54be-970c-9ec17574753b",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "006",
+      "colorFamily": "yellow",
+      "exactColor": "#fada25",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75755-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "feaa7b35-a19c-502d-bc9a-fde79d2f838a",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "007",
+      "colorFamily": "white",
+      "exactColor": "#f2d9d5",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75756-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "db13a12d-8aab-526e-a148-b1344df275f4",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "008",
+      "colorFamily": "pink",
+      "exactColor": "#f7d3d2",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75757-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "a920d95d-6a47-56ab-b6b9-ee806766ddea",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "009",
+      "colorFamily": "pink",
+      "exactColor": "#d27876",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75758-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "8c3c5557-d815-5648-b64e-31dbbae71f68",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "010",
+      "colorFamily": "pink",
+      "exactColor": "#ca666f",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75759-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "76707ebb-1eed-5a7a-ab19-729e34805189",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "011",
+      "colorFamily": "pink",
+      "exactColor": "#f3b8bd",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75760-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "178053ac-d43d-58bc-80a8-a09a4c25d79e",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "012",
+      "colorFamily": "pink",
+      "exactColor": "#f58daa",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75761-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "726ffce4-f683-5b61-be2c-24996a24e1ce",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "013",
+      "colorFamily": "pink",
+      "exactColor": "#e5194e",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75762-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "27ee29bd-82d9-59ef-add4-db1ac664231a",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "014",
+      "colorFamily": "pink",
+      "exactColor": "#f03c90",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75763-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "fa811651-b091-54ca-be62-d0c497c079cf",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "015",
+      "colorFamily": "pink",
+      "exactColor": "#af1c65",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75764-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "a914f156-6fef-5da0-b1be-d89ea2fba225",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "016",
+      "colorFamily": "pink",
+      "exactColor": "#d26fa2",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75765-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "9db7c987-44e1-52d0-aac7-f1247e2f79d2",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "018",
+      "colorFamily": "pink",
+      "exactColor": "#cf9ba6",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75767-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "7edf1912-d024-5926-9cfa-2346d5000cd0",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "019",
+      "colorFamily": "pink",
+      "exactColor": "#ba6d7b",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75768-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "7e50a924-de81-5f26-b488-13a060cc6534",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "020",
+      "colorFamily": "purple",
+      "exactColor": "#431a35",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75769-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "b60a8312-0c0e-5c5f-b301-f4d1cdc39c22",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "021",
+      "colorFamily": "pink",
+      "exactColor": "#f48e94",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75770-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "8458a3a2-4d76-5042-91ad-30c57435da29",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "022",
+      "colorFamily": "brown",
+      "exactColor": "#f7e0d7",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75771-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "8d2dbaaa-c350-5a1c-b49e-b9caf2dbc318",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "023",
+      "colorFamily": "brown",
+      "exactColor": "#f8cfbc",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75772-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "11cf51ef-80d3-558f-a496-f61ad61cef61",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "024",
+      "colorFamily": "orange",
+      "exactColor": "#f5734d",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75773-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "aa097c51-24f6-55a2-a035-d299aa4572d3",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "025",
+      "colorFamily": "red",
+      "exactColor": "#dc4231",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75774-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "8b8ae837-2194-52a6-83f8-540f0acee23b",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "026",
+      "colorFamily": "orange",
+      "exactColor": "#f99d26",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75775-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "7458b2d1-4079-5d40-93e1-e1bf54b66c15",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "027",
+      "colorFamily": "red",
+      "exactColor": "#f8413b",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75776-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "98486b1c-4394-5865-8c86-c8c2d7b1a3c7",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "028",
+      "colorFamily": "red",
+      "exactColor": "#ea1627",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75777-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "c1ed2b4c-ba60-5d24-a09e-7cb6f2390a7a",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "029",
+      "colorFamily": "red",
+      "exactColor": "#a2132c",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75778-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "d2188ac0-f10e-5527-96fe-bb799c629039",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "032",
+      "colorFamily": "blue",
+      "exactColor": "#086eb6",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75781-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "6f12332a-7e60-5321-a7d0-a0210d8033d4",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "033",
+      "colorFamily": "blue",
+      "exactColor": "#a9d7d8",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75782-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "e5cad493-9222-5a82-983b-e2ec8ca7adf2",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "034",
+      "colorFamily": "blue",
+      "exactColor": "#187b8e",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75783-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "71286219-354f-523f-a1ba-a19e62e69cf9",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "035",
+      "colorFamily": "blue",
+      "exactColor": "#0a3451",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75784-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "957737e1-7386-5530-9a18-a5bb0ff89773",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "038",
+      "colorFamily": "green",
+      "exactColor": "#8aa499",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75787-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "4b9062e8-97e2-542f-a68d-40e54111f52c",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "039",
+      "colorFamily": "blue",
+      "exactColor": "#08b5b7",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75788-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "4c448117-6c08-513d-a6ba-6b47a1107dbb",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "040",
+      "colorFamily": "blue",
+      "exactColor": "#086d7b",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75789-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "fbbf0d3d-c01c-51a3-ba78-d4ae6503590e",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "041",
+      "colorFamily": "gray",
+      "exactColor": "#c7cdbc",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75790-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "c4dfab8f-a586-5114-8590-4031446f5984",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "042",
+      "colorFamily": "green",
+      "exactColor": "#087b63",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75791-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "ac636d87-4fc2-5078-b7b6-f518e7a5ef56",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "045",
+      "colorFamily": "green",
+      "exactColor": "#dceac5",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75793-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "0953f0cc-4eb3-5ccf-bb30-dc18d965db7d",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "046",
+      "colorFamily": "yellow",
+      "exactColor": "#ecf093",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75794-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "8c739e2f-1ac6-531c-ab79-598ee28bed0b",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "047",
+      "colorFamily": "green",
+      "exactColor": "#96a845",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75795-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "a318f9cf-0fa9-5dfc-8a5c-c332cf2553ec",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "048",
+      "colorFamily": "green",
+      "exactColor": "#62613d",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75796-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "8257e6cc-82ec-50e6-a0bd-e9778836bf10",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "049",
+      "colorFamily": "green",
+      "exactColor": "#0a954d",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75797-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "266661dd-c0ab-5bd8-8ef3-2d508bc6c118",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "050",
+      "colorFamily": "green",
+      "exactColor": "#085838",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75798-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "563b37ae-d2a1-5835-85ce-f4ba44139b62",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "051",
+      "colorFamily": "brown",
+      "exactColor": "#dfc8b8",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75799-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "ccfeb7e0-593d-54cd-98eb-53585f5b82f7",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "053",
+      "colorFamily": "brown",
+      "exactColor": "#bc9067",
+      "coverPhoto": "https://lesciseauxmagiques.fr/93947-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "057c9950-3f1e-5c92-b6fb-f2ec02ac2afd",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "054",
+      "colorFamily": "brown",
+      "exactColor": "#e8cbb8",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75800-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "3e3dd1f6-d27f-54ee-99f7-5264125c83f2",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "055",
+      "colorFamily": "brown",
+      "exactColor": "#b9a898",
+      "coverPhoto": "https://lesciseauxmagiques.fr/76021-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "937fe021-37c9-564f-b25e-de1aa3256844",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "056",
+      "colorFamily": "brown",
+      "exactColor": "#b27863",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75801-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "e89062d8-a462-5989-9da1-814f2d8aa3b0",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "057",
+      "colorFamily": "red",
+      "exactColor": "#452222",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75802-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "e38d063a-30e2-5769-92e6-558ff0491f13",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "058",
+      "colorFamily": "gray",
+      "exactColor": "#c5c3c6",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75803-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "b3c48677-593b-5416-8d7e-a7f6722182dd",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "059",
+      "colorFamily": "gray",
+      "exactColor": "#8a7c85",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75804-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "cbad0c86-3a7d-56b5-ba85-80a30f1aaf03",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "060",
+      "colorFamily": "black",
+      "exactColor": "#151515",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75805-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "6c18636a-fb59-51e7-a74d-a3e3278fd039",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "061",
+      "colorFamily": "brown",
+      "exactColor": "#ecd6c7",
+      "coverPhoto": "https://lesciseauxmagiques.fr/74179-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [
+        {
+          "id": "d93a9a40-35ec-5343-90e0-a4c18c6bb7dc",
+          "url": "https://lesciseauxmagiques.fr/74568-large_default/rico-design-ricorumi-dk.jpg"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "195d4871-6846-53e7-8f74-b6f7a78dcfa7",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "062",
+      "colorFamily": "yellow",
+      "exactColor": "#f1d265",
+      "coverPhoto": "https://lesciseauxmagiques.fr/74180-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "90f32832-4e59-5ea4-ba3e-ae094d5769fc",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "063",
+      "colorFamily": "orange",
+      "exactColor": "#f19d29",
+      "coverPhoto": "https://lesciseauxmagiques.fr/74181-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "b33bdef1-b62f-57d7-a5bd-d3ce7fc62fd7",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "064",
+      "colorFamily": "orange",
+      "exactColor": "#dc7e0d",
+      "coverPhoto": "https://lesciseauxmagiques.fr/74182-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "dbc414ec-29b1-5f94-8687-6a23f598bdad",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "066",
+      "colorFamily": "orange",
+      "exactColor": "#d8846a",
+      "coverPhoto": "https://lesciseauxmagiques.fr/74184-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "6fecefa3-4747-5af7-b94c-55a11410c04f",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "067",
+      "colorFamily": "pink",
+      "exactColor": "#f29792",
+      "coverPhoto": "https://lesciseauxmagiques.fr/74185-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [
+        {
+          "id": "d93a9a40-35ec-5343-90e0-a4c18c6bb7dc",
+          "url": "https://lesciseauxmagiques.fr/74568-large_default/rico-design-ricorumi-dk.jpg"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "a075c102-ddf8-5208-84d6-2b8f04ec0693",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "068",
+      "colorFamily": "red",
+      "exactColor": "#e15f45",
+      "coverPhoto": "https://lesciseauxmagiques.fr/74186-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "8ee4a389-1fd6-5115-92bb-561382ef3d17",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "069",
+      "colorFamily": "red",
+      "exactColor": "#df534d",
+      "coverPhoto": "https://lesciseauxmagiques.fr/74187-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "0ff41c31-ff92-5040-b207-20674793a162",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "070",
+      "colorFamily": "orange",
+      "exactColor": "#f8a356",
+      "coverPhoto": "https://lesciseauxmagiques.fr/74188-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "35b231ab-865f-5373-9bb5-3f737a7907c6",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "071",
+      "colorFamily": "orange",
+      "exactColor": "#e5985d",
+      "coverPhoto": "https://lesciseauxmagiques.fr/74189-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "41afd3a4-ddc0-51f3-82e3-1e61f804f6b8",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "072",
+      "colorFamily": "pink",
+      "exactColor": "#ac717b",
+      "coverPhoto": "https://lesciseauxmagiques.fr/74190-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "aeb90f51-f23f-5c71-952d-6d96cf32d1f5",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "073",
+      "colorFamily": "brown",
+      "exactColor": "#855e56",
+      "coverPhoto": "https://lesciseauxmagiques.fr/74191-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "436aef78-a312-5a10-942f-777713eb117d",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "074",
+      "colorFamily": "green",
+      "exactColor": "#077b6f",
+      "coverPhoto": "https://lesciseauxmagiques.fr/74192-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "fd812d2d-2da7-5fb7-9cc4-619d0df2af36",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "075",
+      "colorFamily": "brown",
+      "exactColor": "#bab192",
+      "coverPhoto": "https://lesciseauxmagiques.fr/74193-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "afa493ec-cb32-5cef-bad4-d2cd86f85504",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "076",
+      "colorFamily": "green",
+      "exactColor": "#8e8e71",
+      "coverPhoto": "https://lesciseauxmagiques.fr/74194-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "d4b4d916-d5f0-58ab-89fd-9d592d2335d1",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "077",
+      "colorFamily": "brown",
+      "exactColor": "#b8962f",
+      "coverPhoto": "https://lesciseauxmagiques.fr/74195-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "ad8b72b0-6313-554e-ba9f-63c0ade8b3d3",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "078",
+      "colorFamily": "brown",
+      "exactColor": "#857951",
+      "coverPhoto": "https://lesciseauxmagiques.fr/74196-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "867f2345-4534-52f6-b686-0e912c962b32",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "017",
+      "colorFamily": "pink",
+      "exactColor": "#d2b6c6",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75766-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "e39d8e7a-8603-5d60-9b77-0d4fd19665be",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "030",
+      "colorFamily": "red",
+      "exactColor": "#8e172a",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75779-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "81c96f03-27ea-5380-8d29-c77ad3c22a6e",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "031",
+      "colorFamily": "blue",
+      "exactColor": "#07accb",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75780-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "98177197-8db7-55d9-8dd8-a70f2d132459",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "036",
+      "colorFamily": "blue",
+      "exactColor": "#182139",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75785-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "1f09cb85-0b78-5ec7-9a35-d49570869296",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "037",
+      "colorFamily": "white",
+      "exactColor": "#cde4d8",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75786-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "80095fa2-bdb1-571d-bac7-ef8ec50ad9c6",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "044",
+      "colorFamily": "green",
+      "exactColor": "#07a76c",
+      "coverPhoto": "https://lesciseauxmagiques.fr/75792-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "d8f1c739-2cfd-579c-9c31-ce28eecf46c5",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "065",
+      "colorFamily": "orange",
+      "exactColor": "#e29985",
+      "coverPhoto": "https://lesciseauxmagiques.fr/74183-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "488a1908-9e12-5030-9eee-0772f32a4c04",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "079",
+      "colorFamily": "brown",
+      "exactColor": "#8e7366",
+      "coverPhoto": "https://lesciseauxmagiques.fr/74197-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [
+        {
+          "id": "d93a9a40-35ec-5343-90e0-a4c18c6bb7dc",
+          "url": "https://lesciseauxmagiques.fr/74568-large_default/rico-design-ricorumi-dk.jpg"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "db38e3a9-9f1b-5fb5-8e27-79758eb72c76",
+      "yarnId": "0b97fcc6-8625-5907-adbf-964317a8d0b4",
+      "name": "080",
+      "colorFamily": "gray",
+      "exactColor": "#434343",
+      "coverPhoto": "https://lesciseauxmagiques.fr/74198-large_default/rico-design-ricorumi-dk.jpg",
+      "photos": [],
+      "notes": null
+    }
+  ]
+}

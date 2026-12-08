@@ -8,25 +8,19 @@
 //
 // Usage: pnpm catalog:phildar, pnpm catalog:pingouin
 /* oxlint-disable no-await-in-loop -- one request at a time, to go easy on phildar.com */
-import type { ColorFamily, Fiber, YarnWeight } from "@woolywonders/core";
+import type { ColorFamily, Fiber } from "@woolywonders/core";
 
-import {
-  Catalog,
-  CatalogColorway,
-  CatalogYarn,
-  MAX_COLORWAY_PHOTOS,
-  Notes,
-} from "@woolywonders/core";
+import { Catalog, CatalogColorway, CatalogYarn, MAX_COLORWAY_PHOTOS } from "@woolywonders/core";
 import { Schema } from "effect";
-import { createHash } from "node:crypto";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
+
+import { fetchText, notes, sentenceCase, stableUuid, weightOf } from "./catalog-scraping.ts";
 
 const ORIGIN = "https://www.phildar.com";
 const brand = Schema.decodeUnknownSync(Schema.Literals(["Phildar", "Pingouin"]))(process.argv[2]);
 const key = brand.toLowerCase();
 const LISTING = `${ORIGIN}/c/fils-et-laines/f/brand/${brand}`;
-const USER_AGENT = "Mozilla/5.0 (Macintosh) AppleWebKit/537.36 Chrome/130 Safari/537.36";
 const output = join(import.meta.dirname, "..", `data/catalogs/${key}.json`);
 
 // The fields used, out of phildar.com's page data.
@@ -61,15 +55,6 @@ const Variant = Schema.Struct({
   assets: Schema.Array(Schema.String),
 });
 
-const fetchText = async (url: string): Promise<string> => {
-  for (let attempt = 1; ; attempt++) {
-    const response = await fetch(url, { headers: { "user-agent": USER_AGENT } });
-    if (response.ok) return response.text();
-    if (attempt === 3) throw new Error(`${response.status} ${url}`);
-    await new Promise((resolve) => setTimeout(resolve, 2000 * attempt));
-  }
-};
-
 const decodeJsonString = Schema.decodeSync(Schema.fromJsonString(Schema.String));
 
 // The page data lives in Next's RSC payload, as JSON string literals.
@@ -100,12 +85,7 @@ const objectsAt = (text: string, marker: string): Array<unknown> => {
   return found;
 };
 
-// Stable UUIDs (v5 layout), so scraping again keeps the ids imports link to.
-const uuid = (name: string) => {
-  const h = createHash("sha1").update(`${key}:${name}`).digest("hex");
-  const variant = ((parseInt(h.charAt(16), 16) & 0x3) | 0x8).toString(16);
-  return `${h.slice(0, 8)}-${h.slice(8, 12)}-5${h.slice(13, 16)}-${variant}${h.slice(17, 20)}-${h.slice(20, 32)}`;
-};
+const uuid = (name: string) => stableUuid(`${key}:${name}`);
 
 const photo = (asset: string) => ({
   id: uuid(`photo:${asset}`),
@@ -175,40 +155,7 @@ const colorFamily = ({ baseColorName, colorName }: ListedSku): typeof ColorFamil
         ? "blue"
         : (FAMILIES[baseColorName] ?? "multicolor");
 
-const sentenceCase = (text: string) => text.charAt(0) + text.slice(1).toLocaleLowerCase("fr");
-
-const isNotes = Schema.is(Notes);
-const notes = (html: string | null) => {
-  const text = (html ?? "")
-    .replace(/<br\s*\/?>/gi, "\n")
-    .replace(/<[^>]+>/g, "")
-    .replace(/[ \t]+/g, " ")
-    .replace(/ *\n */g, "\n")
-    .replace(/\n{3,}/g, "\n\n")
-    .trim();
-  return text && isNotes(text) ? text : null;
-};
-
 const positive = (value: string | null) => (Number(value) > 0 ? Number(value) : null);
-
-// The Craft Yarn Council's recommended metric hook ranges. They share their
-// bounds, which go to the heavier weight.
-const weightOf = (hookSizeMm: number): typeof YarnWeight.Type =>
-  hookSizeMm < 2.25
-    ? "lace"
-    : hookSizeMm < 3.5
-      ? "superFine"
-      : hookSizeMm < 4.5
-        ? "fine"
-        : hookSizeMm < 5.5
-          ? "light"
-          : hookSizeMm < 6.5
-            ? "medium"
-            : hookSizeMm < 9
-              ? "bulky"
-              : hookSizeMm < 15
-                ? "superBulky"
-                : "jumbo";
 
 // Lots, boxes and bags of mini skeins are sold next to the yarns.
 const isYarn = (sku: ListedSku) =>
