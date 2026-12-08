@@ -1,6 +1,6 @@
 # Progress lives on Projects, never on Patterns
 
-Focus mode Progress (current Step, Repeat, tally, done) is stored per Pattern within a Project, so Focus mode always runs inside one; following a Pattern offers to resume a Project that holds it or create one in a tap. Storing Progress on the Pattern would have been simpler for v1, but it rules out making the same Pattern twice, gives viewers of a Shared Pattern nowhere to keep their own place, and would need a migration once Projects arrive.
+Focus mode Progress (current Step, Repeat, tally, done) is stored per Pattern within a Project, so saved Progress always belongs to one, and following a Pattern inside a Project starts from the Project's page. From the Pattern's own page, Focus mode runs as a draft: its Progress starts fresh and is never saved. Storing Progress on the Pattern would have been simpler for v1, but it rules out making the same Pattern twice, gives viewers of a Shared Pattern nowhere to keep their own place, and would need a migration once Projects arrive.
 
 ## Consequences
 

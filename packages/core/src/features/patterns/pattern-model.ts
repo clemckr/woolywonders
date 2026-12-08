@@ -1,4 +1,4 @@
-import { Schema, Struct } from "effect";
+import { Effect, Schema, Struct } from "effect";
 import { Model } from "effect/schema";
 
 import { UserId } from "#/core/auth/index.ts";
@@ -72,8 +72,28 @@ const PatternYarns = Schema.Array(PatternYarn).check(
 // only bounded in size here, not parsed.
 const StepText = Schema.String.check(Schema.isMaxCodePoints(MAX_NOTES_LENGTH));
 
+export const MAX_SECTION_IMAGES = 3;
+export const MAX_SECTION_COUNT = 100;
+
+// A Section is worked `count` times, as many as the pieces it makes (Legs × 4),
+// and shows up to three of the Pattern's image Resources. Images refer to
+// Resources by id: one removed, or not an image, is left out when read.
+// Both default when absent, so earlier clients still save.
 export const PatternLine = Schema.Union([
-  Schema.Struct({ kind: Schema.Literal("section"), id: SectionId, title: ShortText }),
+  Schema.Struct({
+    kind: Schema.Literal("section"),
+    id: SectionId,
+    title: ShortText,
+    count: Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: MAX_SECTION_COUNT })).pipe(
+      Schema.withDecodingDefaultKey(Effect.succeed(1)),
+    ),
+    images: Schema.Array(ResourceId)
+      .check(
+        Schema.isMaxLength(MAX_SECTION_IMAGES),
+        isUniqueBy((id) => id, "each image must appear once"),
+      )
+      .pipe(Schema.withDecodingDefaultKey(Effect.succeed([]))),
+  }),
   Schema.Struct({
     kind: Schema.Literal("step"),
     id: StepId,

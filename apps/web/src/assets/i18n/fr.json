@@ -572,6 +572,9 @@
       "stepPlaceholder": "ex. (sc, inc) x 6",
       "section": "Nom de la section",
       "sectionRequired": "Nomme la section, ou supprime-la.",
+      "sectionCount": "Nombre de la section {{section}}",
+      "sectionCountTitle": "Nombre : la section est travaillée autant de fois, une par pièce (Jambes × 4)",
+      "sectionImages": "Images ({{count}}/{{max}})",
       "repeat": "Répétition de l’étape {{number}}",
       "repeatTitle": "Répétition : combien de fois de suite cette étape est travaillée",
       "count_one": "{{count}} m.",
@@ -584,6 +587,7 @@
       "moveDown": "Descendre {{line}}",
       "remove": "Supprimer {{line}}",
       "addStep": "Étape",
+      "addStepTo": "Ajouter une étape à {{section}}",
       "addSection": "Section",
       "keysHint": "Entrée ajoute une étape en dessous. Tab complète une abréviation, Tab encore propose la suivante, Échap laisse Tab passer au champ suivant.",
       "limit": "Un modèle contient au plus {{max}} étapes et sections."
@@ -798,6 +802,8 @@
       "back": "Retour aux projets"
     },
     "detail": {
+      "save": "Enregistrer",
+      "leave": "Quitter ce projet ? Son nom non enregistré sera perdu.",
       "back": "Projets",
       "name": "Nom du projet",
       "nameRequired": "Donne un nom au projet.",
@@ -832,10 +838,6 @@
       "colorway": "Coloris pour le fil du modèle {{label}}",
       "noColorway": "Aucun coloris choisi"
     },
-    "follow": {
-      "choose": "Reprends-le dans un projet, ou commences-en un nouveau.",
-      "resumeIn": "Reprendre dans {{name}}"
-    },
     "focus": {
       "back": "Retour au projet {{name}}",
       "step": "Étape {{step}} sur {{steps}}",
@@ -849,6 +851,8 @@
       "previous": "Précédent",
       "nextRepeat": "Répétition suivante",
       "nextStep": "Étape suivante",
+      "piece": "{{section}} · pièce {{piece}} sur {{pieces}}",
+      "nextPiece": "Pièce suivante",
       "finish": "Terminer le modèle",
       "tally": "Compteur libre",
       "tallyReset": "Remettre le compteur libre à zéro",
@@ -869,6 +873,15 @@
         "text": "Toutes les étapes sont travaillées. Ta progression est gardée si tu le rouvres.",
         "back": "Retour au projet",
         "mascot": "Pelote ravie"
+      },
+      "draft": {
+        "back": "Retour au modèle {{name}}",
+        "label": "Modèle",
+        "note": "Brouillon : ta progression n’est pas enregistrée. Pour la garder, suis ce modèle depuis un projet.",
+        "done": {
+          "back": "Retour au modèle",
+          "text": "Toutes les étapes sont faites. Ce brouillon n’a pas été enregistré."
+        }
       }
     }
   },
@@ -901,6 +914,7 @@
     "NotAWrittenPattern": "Un modèle PDF n’a pas d’étapes : il se lit et se marque terminé, mais ne se suit pas en mode focus.",
     "ProjectNotFound": "Ce projet n’existe plus.",
     "ProjectLimitReached": "Tu as atteint le nombre maximal de projets.",
+    "ProjectNameTaken": "Tu as déjà un projet avec ce nom.",
     "ProjectPatternNotFound": "Ce modèle n’est plus dans le projet.",
     "StepNotFound": "Cette étape n’existe plus.",
     "PatternYarnNotFound": "Ce fil du modèle n’existe plus."

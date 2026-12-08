@@ -22,7 +22,7 @@ import { FRESH } from "#/features/projects/lib/progress.ts";
 import i18n from "#/lib/i18n.ts";
 import "#/styles/tokens.css";
 
-import { FocusMode } from "./focus-mode.tsx";
+import { DraftFocusMode, FocusMode } from "./focus-mode.tsx";
 
 const uuid = (n: number) => `019a1200-0000-7000-8000-00000000000${n}`;
 const now = DateTime.nowUnsafe();
@@ -34,7 +34,7 @@ const pattern: PatternJson = {
   yarns: [],
   aliases: [],
   lines: [
-    { kind: "section", id: SectionId.make(uuid(1)), title: "Corps" },
+    { kind: "section", id: SectionId.make(uuid(1)), title: "Corps", count: 1, images: [] },
     { kind: "step", id: StepId.make(uuid(2)), text: "6 sc in MR", repeat: 1 },
     { kind: "step", id: StepId.make(uuid(3)), text: "inc around", repeat: 2 },
     // Not in the grammar: followed all the same.
@@ -215,4 +215,40 @@ test("shows a later change from another device once nothing waits here", async (
   await expect
     .element(screen.getByRole("textbox", { name: i18n.t("projects.focus.tally") }))
     .toHaveValue("42");
+});
+
+test("follows a Pattern without a Project as a draft, saving nothing", async () => {
+  const sent: Array<unknown> = [];
+  vi.stubGlobal("fetch", (input: RequestInfo | URL) => {
+    sent.push(input);
+    return Promise.resolve(new Response(null, { status: 500 }));
+  });
+  localStorage.clear();
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false, staleTime: Infinity } },
+  });
+  queryClient.setQueryData(patternQueryOptions(pattern.id).queryKey, pattern);
+  const router = createRouter({
+    routeTree: createRootRoute({ component: () => <DraftFocusMode patternId={pattern.id} /> }),
+    history: createMemoryHistory({ initialEntries: ["/"] }),
+  });
+  await i18n.changeLanguage("fr");
+  const screen = await render(
+    <QueryClientProvider client={queryClient}>
+      <RouterProvider router={router} />
+    </QueryClientProvider>,
+  );
+
+  await expect.element(screen.getByText(i18n.t("projects.focus.draft.note"))).toBeVisible();
+  await expect
+    .element(
+      screen.getByRole("link", { name: i18n.t("projects.focus.draft.back", { name: "Bonnet" }) }),
+    )
+    .toHaveAttribute("href", `/patterns/${pattern.id}`);
+  await screen.getByRole("button", { name: i18n.t("projects.focus.nextStep") }).click();
+  await expect
+    .element(screen.getByText(i18n.t("projects.focus.step", { step: 2, steps: 3 })))
+    .toBeVisible();
+  expect(pending()).toEqual([]);
+  expect(sent.filter((url) => String(url).includes("/projects"))).toEqual([]);
 });

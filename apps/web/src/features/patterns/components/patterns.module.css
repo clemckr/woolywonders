@@ -250,14 +250,11 @@
   gap: var(--space-3);
 }
 
+/* Each Section starts a card of its own, set apart from the one before it. */
 .lines {
   margin: 0;
   padding: 0;
   list-style: none;
-  overflow: hidden;
-  background: var(--surface-raised);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
 
   &:empty {
     display: none;
@@ -270,22 +267,83 @@
   align-items: center;
   column-gap: var(--space-2);
   padding: 0 var(--space-3);
-  border-top: 1px solid var(--line);
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-bottom: 0;
+}
 
-  &:first-child {
-    border-top: 0;
-  }
+.lines > :first-child,
+.section {
+  border-top-left-radius: var(--radius-md);
+  border-top-right-radius: var(--radius-md);
+}
+
+.lines > :last-child,
+.lines > :has(+ .section) {
+  border-bottom: 1px solid var(--line);
+  border-bottom-left-radius: var(--radius-md);
+  border-bottom-right-radius: var(--radius-md);
 }
 
 .section {
-  grid-template-columns: 1fr auto;
+  grid-template-columns: 1fr auto auto auto;
   padding-top: var(--space-2);
-  padding-bottom: var(--space-1);
+  padding-bottom: var(--space-2);
   background: var(--surface-sunken);
+  border-bottom: 1px solid var(--line);
 
-  & .error {
+  &:not(:first-child) {
+    margin-top: var(--space-5);
+  }
+
+  & .sectionInput {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  & .error,
+  & .sectionImages,
+  & .imagePicker {
     grid-column: 1 / -1;
   }
+}
+
+.sectionImages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-1) 0;
+
+  & img {
+    display: block;
+    width: 96px;
+    height: 96px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+  }
+
+  & button {
+    padding: 0;
+    background: none;
+    border: 2px solid transparent;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+
+    &[aria-pressed="true"] {
+      border-color: var(--primary);
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.imagePicker > summary {
+  font: var(--type-caption);
+  color: var(--ink-muted);
+  cursor: pointer;
 }
 
 .sectionInput {
@@ -528,6 +586,11 @@
 
   .yarn > .input:first-child,
   .alias > .input:first-child {
+    grid-column: 1 / -1;
+  }
+
+  /* The name takes its own line above the Section's buttons. */
+  .section > .sectionInput {
     grid-column: 1 / -1;
   }
 

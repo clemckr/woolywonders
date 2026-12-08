@@ -28,7 +28,7 @@ const pattern: PatternJson = {
   yarns: [{ id: PatternYarnId.make(uuid(4)), label: "A", weight: "medium", color: Option.none() }],
   aliases: [],
   lines: [
-    { kind: "section", id: SectionId.make(uuid(1)), title: "Corps" },
+    { kind: "section", id: SectionId.make(uuid(1)), title: "Corps", count: 1, images: [] },
     { kind: "step", id: StepId.make(uuid(2)), text: "6 sc in MR", repeat: 1 },
     { kind: "step", id: StepId.make(uuid(3)), text: "inc around", repeat: 1 },
   ],
@@ -274,6 +274,8 @@ test("a viewer reads a Shared Pattern and changes nothing but My notes", async (
   await expect
     .element(screen.getByRole("button"))
     .toHaveAccessibleName(i18n.t("projects.detail.follow"));
+  // Followed as a draft, outside any Project.
+  await expect.element(screen.getByRole("button")).toHaveAttribute("href", `/patterns/${id}/focus`);
 });
 
 test("a viewer reads the PDF of a Shared PDF Pattern", async () => {

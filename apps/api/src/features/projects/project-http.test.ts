@@ -32,7 +32,7 @@ const yarn = (label: string) =>
 
 const projectPatternId = () => ProjectPatternId.make(randomUUID());
 
-const fresh = { stepId: Option.none(), repeat: 1, tally: 0, done: false };
+const fresh = { stepId: Option.none(), repeat: 1, piece: 1, tally: 0, done: false };
 // A Progress save, changed on the device now.
 const changed = <A extends object>(progress: A) => ({
   ...progress,
@@ -160,7 +160,13 @@ layer(TestServerLayer, { timeout: "2 minutes" })("Project HTTP API", (it) => {
         payload: { name: "Set", patternIds: [beanie.id, scarf.id] },
       });
       const [kept, dropped] = project.patterns;
-      const progress = { stepId: Option.some(first.id), repeat: 1, tally: 7, done: false };
+      const progress = {
+        stepId: Option.some(first.id),
+        repeat: 1,
+        piece: 1,
+        tally: 7,
+        done: false,
+      };
       yield* client.projects.saveProgress({
         params: { id: project.id, projectPatternId: kept.id },
         payload: changed(progress),
@@ -202,7 +208,13 @@ layer(TestServerLayer, { timeout: "2 minutes" })("Project HTTP API", (it) => {
       });
       const params = { id: project.id, projectPatternId: project.patterns[0].id };
 
-      const progress = { stepId: Option.some(first.id), repeat: 2, tally: 12, done: true };
+      const progress = {
+        stepId: Option.some(first.id),
+        repeat: 2,
+        piece: 2,
+        tally: 12,
+        done: true,
+      };
       assert.deepStrictEqual(
         yield* client.projects.saveProgress({ params, payload: changed(progress) }),
         progress,
@@ -403,7 +415,7 @@ layer(TestServerLayer, { timeout: "2 minutes" })("Project HTTP API", (it) => {
       yield* Effect.forEach(at, (stepId, index) =>
         client.projects.saveProgress({
           params: { id: project.id, projectPatternId: project.patterns[index].id },
-          payload: changed({ stepId, repeat: 3, tally: 5, done: false }),
+          payload: changed({ stepId, repeat: 3, piece: 1, tally: 5, done: false }),
         }),
       );
       const save = (lines: ReadonlyArray<ReturnType<typeof step>>) =>
@@ -417,6 +429,7 @@ layer(TestServerLayer, { timeout: "2 minutes" })("Project HTTP API", (it) => {
       const moved = (line: ReturnType<typeof step>) => ({
         stepId: Option.some(line.id),
         repeat: 1,
+        piece: 1,
         tally: 5,
         done: false,
       });
@@ -424,7 +437,7 @@ layer(TestServerLayer, { timeout: "2 minutes" })("Project HTTP API", (it) => {
       // Reordered and edited: nothing moves.
       yield* save([c, { ...b, text: "hdc across" }, a, d]);
       assert.deepStrictEqual(yield* progresses, [
-        ...at.map((stepId) => ({ stepId, repeat: 3, tally: 5, done: false })),
+        ...at.map((stepId) => ({ stepId, repeat: 3, piece: 1, tally: 5, done: false })),
         fresh,
       ]);
 
@@ -653,7 +666,13 @@ layer(TestServerLayer, { timeout: "2 minutes" })("Project HTTP API", (it) => {
         payload: { name: "Someday", patterns: [added] },
       });
       const progressOf = { id: project.id, projectPatternId: project.patterns[0].id };
-      const progress = { stepId: Option.some(first.id), repeat: 2, tally: 12, done: false };
+      const progress = {
+        stepId: Option.some(first.id),
+        repeat: 2,
+        piece: 1,
+        tally: 12,
+        done: false,
+      };
       assert.deepStrictEqual(
         yield* viewer.projects.saveProgress({ params: progressOf, payload: changed(progress) }),
         progress,
@@ -745,6 +764,37 @@ layer(TestServerLayer, { timeout: "2 minutes" })("Project HTTP API", (it) => {
     }),
   );
 
+  it.effect("keeps project names unique per user, regardless of case", () =>
+    Effect.gen(function* () {
+      const client = yield* signUp("project-namer@example.com");
+      const project = yield* client.projects.create({ payload: { name: "Cardigan" } });
+      const other = yield* client.projects.create({ payload: { name: "Socks" } });
+
+      const errors = yield* Effect.all([
+        client.projects.create({ payload: { name: "CARDIGAN" } }).pipe(Effect.flip),
+        client.projects
+          .update({ params: { id: other.id }, payload: { name: "cardigan", patterns: [] } })
+          .pipe(Effect.flip),
+      ]);
+      assert.deepStrictEqual(
+        errors.map((error) => error._tag),
+        ["ProjectNameTaken", "ProjectNameTaken"],
+      );
+
+      // Renaming a project to its own name, in another case, is no conflict.
+      const renamed = yield* client.projects.update({
+        params: { id: project.id },
+        payload: { name: "CARDIGAN", patterns: [] },
+      });
+      assert.strictEqual(renamed.name, "CARDIGAN");
+
+      // Another user may use the same name.
+      const stranger = yield* signUp("project-namesake@example.com");
+      const theirs = yield* stranger.projects.create({ payload: { name: "Cardigan" } });
+      assert.strictEqual(theirs.name, "Cardigan");
+    }),
+  );
+
   it.effect("keeps concurrent creates within the per-user project limit", () =>
     Effect.gen(function* () {
       const client = yield* signUp("busy@example.com");
@@ -753,14 +803,14 @@ layer(TestServerLayer, { timeout: "2 minutes" })("Project HTTP API", (it) => {
       const sql = yield* SqlClient.SqlClient;
       yield* sql`
         INSERT INTO projects (id, user_id, name, created_at, updated_at)
-        SELECT gen_random_uuid(), user_id, name, now(), now()
-        FROM projects, generate_series(1, ${MAX_PROJECTS_PER_USER - 2})
+        SELECT gen_random_uuid(), user_id, name || ' ' || n, now(), now()
+        FROM projects, generate_series(1, ${MAX_PROJECTS_PER_USER - 2}) AS n
         WHERE id = ${id}
       `;
 
       const results = yield* Effect.all(
-        Array.from({ length: 3 }, () =>
-          client.projects.create({ payload: { name: "Coaster" } }).pipe(Effect.result),
+        Array.from({ length: 3 }, (_, n) =>
+          client.projects.create({ payload: { name: `Mat ${n}` } }).pipe(Effect.result),
         ),
         { concurrency: "unbounded" },
       );

@@ -1,6 +1,6 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useRouter } from "@tanstack/react-router";
-import { Option } from "effect";
+import { Array, Option } from "effect";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -25,6 +25,7 @@ import {
 import { formatComposition } from "#/features/directory/lib/form-values.ts";
 import { FilImage } from "#/features/stash/components/stash-page.tsx";
 import stash from "#/features/stash/components/stash.module.css";
+import { YarnGroup } from "#/features/stash/components/yarn-group.tsx";
 import { useWishlist } from "#/features/wishlist/hooks/use-wish.ts";
 
 import { AddWishDialog, BuyWishDialog } from "./wish-dialogs.tsx";
@@ -116,68 +117,86 @@ export const WishlistPage = ({ search }: { search: WishlistSearch }) => {
       resultsLabel={t("wishlist.title")}
     >
       <div className={`${stash.list} ${styles.list}`}>
-        {entries.map((entry) => {
-          const { wish } = entry;
-          const yarn = yarnById.get(wish.colorway.yarnId)?.yarn;
-          return (
-            <article
-              key={wish.id}
-              className={styles.row}
-              aria-label={`${entry.yarnName}, ${wish.colorway.name}`}
+        {Object.values(Array.groupBy(entries, (entry) => entry.wish.colorway.yarnId)).map(
+          (byYarn) => (
+            <YarnGroup
+              key={byYarn[0].wish.colorway.yarnId}
+              item={yarnById.get(byYarn[0].wish.colorway.yarnId)}
+              yarnName={byYarn[0].yarnName}
+              brandName={byYarn[0].brandName}
+              colorways={byYarn.map((entry) => entry.wish.colorway)}
             >
-              <div className={styles.img}>
-                <FilImage colorway={wish.colorway} />
-              </div>
+              {byYarn.map((entry) => {
+                const { wish } = entry;
+                const yarn = yarnById.get(wish.colorway.yarnId)?.yarn;
+                return (
+                  <article
+                    key={wish.id}
+                    className={styles.row}
+                    aria-label={`${entry.yarnName}, ${wish.colorway.name}`}
+                  >
+                    <div className={styles.img}>
+                      <FilImage colorway={wish.colorway} />
+                    </div>
 
-              <div className={styles.id}>
-                <h2 className={stash.name}>{entry.yarnName}</h2>
-                <p className={stash.sub}>{`${wish.colorway.name} · ${entry.brandName}`}</p>
-                <div className={stash.meta}>
-                  {yarn && <YarnWeight weight={yarn.weight} />}
-                  {yarn && Option.isSome(yarn.lengthMeters) && Option.isSome(yarn.weightGrams) && (
-                    <span className={stash.yield}>
-                      {`${unit(yarn.lengthMeters.value, "meter")} / ${unit(yarn.weightGrams.value, "gram")}`}
-                    </span>
-                  )}
-                  {yarn && Option.isSome(yarn.composition) && (
-                    <span>
-                      {formatComposition(yarn.composition.value, fiberNames, i18n.resolvedLanguage)}
-                    </span>
-                  )}
-                </div>
-              </div>
+                    <div className={styles.id}>
+                      <h3 className={stash.name}>{wish.colorway.name}</h3>
+                      <p className={stash.sub}>{`${entry.yarnName} · ${entry.brandName}`}</p>
+                      <div className={stash.meta}>
+                        {yarn && <YarnWeight weight={yarn.weight} />}
+                        {yarn &&
+                          Option.isSome(yarn.lengthMeters) &&
+                          Option.isSome(yarn.weightGrams) && (
+                            <span className={stash.yield}>
+                              {`${unit(yarn.lengthMeters.value, "meter")} / ${unit(yarn.weightGrams.value, "gram")}`}
+                            </span>
+                          )}
+                        {yarn && Option.isSome(yarn.composition) && (
+                          <span>
+                            {formatComposition(
+                              yarn.composition.value,
+                              fiberNames,
+                              i18n.resolvedLanguage,
+                            )}
+                          </span>
+                        )}
+                      </div>
+                    </div>
 
-              <div className={styles.qty}>
-                <Counter
-                  label={t("wishlist.quantityLabel", { name: wish.colorway.name })}
-                  value={wish.quantity}
-                  min={1}
-                  max={999}
-                  unit={t("stash.skeins", { count: wish.quantity }).replace(/^\d+\s*/, "")}
-                  onValueChange={(quantity) => wishlist.setQuantity(wish, quantity)}
-                />
-              </div>
+                    <div className={styles.qty}>
+                      <Counter
+                        label={t("wishlist.quantityLabel", { name: wish.colorway.name })}
+                        value={wish.quantity}
+                        min={1}
+                        max={999}
+                        unit={t("stash.skeins", { count: wish.quantity }).replace(/^\d+\s*/, "")}
+                        onValueChange={(quantity) => wishlist.setQuantity(wish, quantity)}
+                      />
+                    </div>
 
-              <div className={styles.act}>
-                <Button
-                  variant="secondary"
-                  icon="check"
-                  onClick={() => wishlist.startBuying(entry)}
-                >
-                  {t("wishlist.buy.title")}
-                </Button>
-                <Button
-                  className={styles.remove}
-                  variant="quiet"
-                  icon="close"
-                  aria-label={`${t("wishlist.remove")} · ${wish.colorway.name}`}
-                  disabled={wishlist.removePending}
-                  onClick={() => wishlist.remove(entry)}
-                />
-              </div>
-            </article>
-          );
-        })}
+                    <div className={styles.act}>
+                      <Button
+                        variant="secondary"
+                        icon="check"
+                        onClick={() => wishlist.startBuying(entry)}
+                      >
+                        {t("wishlist.buy.title")}
+                      </Button>
+                      <Button
+                        className={styles.remove}
+                        variant="quiet"
+                        icon="close"
+                        aria-label={`${t("wishlist.remove")} · ${wish.colorway.name}`}
+                        disabled={wishlist.removePending}
+                        onClick={() => wishlist.remove(entry)}
+                      />
+                    </div>
+                  </article>
+                );
+              })}
+            </YarnGroup>
+          ),
+        )}
       </div>
 
       {entries.length === 0 && <NoMatch title={t("wishlist.noResults")} onClear={clearAll} />}

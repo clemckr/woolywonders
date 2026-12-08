@@ -12,7 +12,7 @@ import {
   YarnWeight,
 } from "@woolywonders/core";
 import { Option } from "effect";
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import type { AliasDraft, PatternDraft, YarnDraft } from "#/features/patterns/lib/pattern-draft.ts";
@@ -63,14 +63,19 @@ export const PatternEditor = ({ id }: { id: PatternId }) => {
   return pattern.owned ? <Editor pattern={pattern} /> : <PatternView pattern={pattern} />;
 };
 
-const Editor = ({ pattern }: { pattern: PatternJson }) => {
+const EMPTY: PatternDraft = { name: "", authorNotes: "", yarns: [], aliases: [], lines: [] };
+
+/** A new Written Pattern: nothing is created until its first save. */
+export const NewPattern = () => <Editor />;
+
+const Editor = ({ pattern }: { pattern?: PatternJson }) => {
   const { t } = useTranslation();
-  const { id } = pattern;
   const navigate = useNavigate();
-  const { update, remove } = usePatternMutations();
-  const isPdf = pattern.kind === "pdf";
-  // Deleting waits for a second click.
-  const [saved, setSaved] = useState(() => draftOf(pattern));
+  const { create, update, remove } = usePatternMutations();
+  const isPdf = pattern?.kind === "pdf";
+  // A new Pattern, once created, is saved to again should moving to its page fail.
+  const created = useRef<PatternId>(undefined);
+  const [saved, setSaved] = useState(() => (pattern ? draftOf(pattern) : EMPTY));
   const [draft, setDraft] = useState(saved);
   const [failure, setFailure] = useState<string>();
   const dirty = !sameDraft(draft, saved);
@@ -95,14 +100,21 @@ const Editor = ({ pattern }: { pattern: PatternJson }) => {
     if (!isSendable(draft)) return setFailure(t("patterns.editor.invalid"));
     setFailure(undefined);
     const sent = draft;
-    update.mutate(
-      { id, payload: toUpdate(sent) },
-      {
-        onSuccess: () => setSaved(sent),
-        onError: (cause) => setFailure(patternErrorText(t, cause)),
-      },
-    );
+    const payload = toUpdate(sent);
+    void (async () => {
+      const id = pattern?.id ?? (created.current ??= (await create.mutateAsync(payload.name)).id);
+      await update.mutateAsync({ id, payload });
+      setSaved(sent);
+      if (!pattern)
+        void navigate({
+          to: "/patterns/$patternId",
+          params: { patternId: id },
+          replace: true,
+          ignoreBlocker: true,
+        });
+    })().catch((cause: unknown) => setFailure(patternErrorText(t, cause)));
   };
+  const saving = create.isPending || update.isPending;
 
   return (
     <div className={styles.editor}>
@@ -112,35 +124,40 @@ const Editor = ({ pattern }: { pattern: PatternJson }) => {
           {t("patterns.editor.back")}
         </Link>
         <output className={styles.status} data-dirty={dirty || undefined}>
-          {update.isPending
+          {saving
             ? t("patterns.editor.saving")
             : dirty
               ? t("patterns.editor.unsaved")
-              : t("patterns.editor.saved")}
+              : pattern && t("patterns.editor.saved")}
         </output>
-        {Option.isSome(pattern.shareToken) && (
+        {pattern && Option.isSome(pattern.shareToken) && (
           <Tag tone="patterns">{t("patterns.share.shared")}</Tag>
         )}
-        <ConfirmDelete
-          size="md"
-          label={t("patterns.delete")}
-          labelNamed={t("patterns.deleteNamed", pattern)}
-          confirmLabel={t("patterns.deleteConfirm")}
-          confirmLabelNamed={t("patterns.deleteConfirmNamed", pattern)}
-          warning={t(isPdf ? "patterns.deleteWarningPdf" : "patterns.deleteWarning")}
-          disabled={remove.isPending}
-          onConfirm={() =>
-            remove.mutate(id, {
-              // Unsaved changes to a deleted Pattern are not worth asking about.
-              onSuccess: () => void navigate({ to: "/patterns", ignoreBlocker: true }),
-              onError: (cause) => setFailure(patternErrorText(t, cause)),
-            })
-          }
-        />
-        <SharePattern pattern={pattern} />
-        {/* A PDF Pattern is read, not followed. */}
-        {!isPdf && <FollowPattern pattern={pattern} />}
-        <Button variant="primary" icon="check" disabled={!dirty || update.isPending} onClick={save}>
+        {/* What needs the Pattern to exist waits for its first save. */}
+        {pattern && (
+          <>
+            <ConfirmDelete
+              size="md"
+              label={t("patterns.delete")}
+              labelNamed={t("patterns.deleteNamed", pattern)}
+              confirmLabel={t("patterns.deleteConfirm")}
+              confirmLabelNamed={t("patterns.deleteConfirmNamed", pattern)}
+              warning={t(isPdf ? "patterns.deleteWarningPdf" : "patterns.deleteWarning")}
+              disabled={remove.isPending}
+              onConfirm={() =>
+                remove.mutate(pattern.id, {
+                  // Unsaved changes to a deleted Pattern are not worth asking about.
+                  onSuccess: () => void navigate({ to: "/patterns", ignoreBlocker: true }),
+                  onError: (cause) => setFailure(patternErrorText(t, cause)),
+                })
+              }
+            />
+            <SharePattern pattern={pattern} />
+            {/* A PDF Pattern is read, not followed. */}
+            {!isPdf && <FollowPattern pattern={pattern} />}
+          </>
+        )}
+        <Button variant="primary" icon="check" disabled={!dirty || saving} onClick={save}>
           {t("patterns.editor.save")}
         </Button>
       </div>
@@ -155,7 +172,11 @@ const Editor = ({ pattern }: { pattern: PatternJson }) => {
         label={t("patterns.editor.name")}
         maxLength={MAX_TEXT_LENGTH}
         value={draft.name}
-        error={draft.name.trim() === "" ? t("patterns.editor.nameRequired") : undefined}
+        error={
+          draft.name.trim() === "" && (pattern || dirty)
+            ? t("patterns.editor.nameRequired")
+            : undefined
+        }
         onChange={(event) => patch({ name: event.target.value })}
       />
       <Field
@@ -166,9 +187,9 @@ const Editor = ({ pattern }: { pattern: PatternJson }) => {
         value={draft.authorNotes}
         onChange={(event) => patch({ authorNotes: event.target.value })}
       />
-      <MyNotes key={id} patternId={id} />
+      {pattern && <MyNotes key={pattern.id} patternId={pattern.id} />}
 
-      {isPdf ? (
+      {pattern && isPdf ? (
         <PatternPdf pattern={pattern} />
       ) : (
         <>
@@ -178,10 +199,15 @@ const Editor = ({ pattern }: { pattern: PatternJson }) => {
             analysis={analysis.aliases}
             onChange={(aliases) => patch({ aliases })}
           />
-          <StepList draft={draft} analysis={analysis} onChange={(lines) => patch({ lines })} />
+          <StepList
+            draft={draft}
+            analysis={analysis}
+            onChange={(lines) => patch({ lines })}
+            pattern={pattern}
+          />
         </>
       )}
-      <Resources pattern={pattern} />
+      {pattern && <Resources pattern={pattern} />}
     </div>
   );
 };

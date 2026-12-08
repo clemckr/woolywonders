@@ -19,7 +19,13 @@ import {
 } from "./pattern-draft.ts";
 
 const uuid = (n: number) => `019a1200-0000-7000-8000-00000000000${n}`;
-const section = { kind: "section", id: SectionId.make(uuid(1)), title: "Body" } as const;
+const section = {
+  kind: "section",
+  id: SectionId.make(uuid(1)),
+  title: "Body",
+  count: 1,
+  images: [],
+} as const;
 const lines: ReadonlyArray<PatternLine> = [
   section,
   { kind: "step", id: StepId.make(uuid(2)), text: "6 sc in MR", repeat: 1 },
@@ -78,11 +84,28 @@ test("adding and moving lines keeps every id", () => {
   const added = newStep();
   const inserted = insertLine(lines, 1, added);
   expect(ids(inserted)).toEqual([uuid(1), uuid(2), added.id, uuid(3)]);
-  expect(ids(moveLine(inserted, 3, -2))).toEqual([uuid(1), uuid(3), uuid(2), added.id]);
-  expect(ids(moveLine(lines, 0, 1))).toEqual([uuid(2), uuid(1), uuid(3)]);
+  expect(ids(moveLine(inserted, 3, -1))).toEqual([uuid(1), uuid(2), uuid(3), added.id]);
   // Off either end, nothing moves.
-  expect(moveLine(lines, 0, -1)).toBe(lines);
   expect(moveLine(lines, 2, 1)).toBe(lines);
+});
+
+test("a Step stays in its Section, a Section moves with its Steps", () => {
+  const legs = { ...section, id: SectionId.make(uuid(5)), title: "Legs" };
+  const [loose, inLegs] = [newStep(), newStep()];
+  // A Step before any Section, "Body" with its two Steps, then "Legs" with one.
+  const all = [loose, ...lines, legs, inLegs];
+  // At either end of its Section a Step does not move.
+  expect(moveLine(all, 0, 1)).toBe(all);
+  expect(moveLine(all, 2, -1)).toBe(all);
+  expect(moveLine(all, 3, 1)).toBe(all);
+  expect(moveLine(all, 5, -1)).toBe(all);
+  expect(ids(moveLine(all, 2, 1))).toEqual(ids([loose, section, lines[2], lines[1], legs, inLegs]));
+  // Sections swap with their Steps, never past the Steps before the first one.
+  const swapped = ids([loose, legs, inLegs, ...lines]);
+  expect(ids(moveLine(all, 4, -1))).toEqual(swapped);
+  expect(ids(moveLine(all, 1, 1))).toEqual(swapped);
+  expect(moveLine(all, 1, -1)).toBe(all);
+  expect(moveLine(all, 4, 1)).toBe(all);
 });
 
 test("Pattern Yarn labels are required, comma-free and unique whatever their case", () => {

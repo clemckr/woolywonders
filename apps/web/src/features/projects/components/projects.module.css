@@ -101,15 +101,6 @@
   font: 600 14px/20px var(--font-sans);
 }
 
-/* On the Pattern's page: the Projects to resume it in, on their own line of the bar. */
-.follow {
-  flex: 1 0 100%;
-  flex-wrap: wrap;
-  order: 1;
-  box-sizing: border-box;
-  min-width: 0;
-}
-
 @media (max-width: 47.99rem) {
   .item {
     padding: var(--space-4);

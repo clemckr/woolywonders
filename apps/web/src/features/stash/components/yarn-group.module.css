@@ -1,0 +1,141 @@
+/* A yarn's heading on the page itself, ruled like a shelf label; its cards hang below. */
+.group {
+  display: grid;
+}
+
+.heading {
+  margin: 0;
+  font: inherit;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-width: 0;
+  min-height: 64px;
+  padding: var(--space-3) var(--space-1);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--ink);
+  text-align: start;
+  cursor: pointer;
+  transition: border-color 200ms var(--ease-out);
+}
+
+.toggle:hover,
+.toggle[aria-expanded="true"] {
+  border-bottom-color: var(--line-strong);
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.thumb {
+  display: flex;
+  flex: none;
+}
+
+.thumb > * {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+}
+
+.title {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  overflow: hidden;
+  font: var(--type-title);
+  letter-spacing: -0.005em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meta {
+  font: var(--type-caption);
+  letter-spacing: 0.01em;
+  color: var(--ink-muted);
+}
+
+/* The group's shades, overlapping like skeins on a shelf. */
+.shades {
+  display: flex;
+  flex: none;
+  padding-left: 6px;
+}
+
+.shades > span {
+  width: 20px;
+  height: 20px;
+  margin-left: -6px;
+  border-radius: var(--radius-pill);
+  box-shadow:
+    0 0 0 2px var(--surface),
+    inset 0 0 0 1px var(--swatch-edge);
+}
+
+/* Past a handful, the count says the rest. */
+.shades > span:nth-child(n + 7) {
+  display: none;
+}
+
+.toggle > svg {
+  flex: none;
+  color: var(--ink-muted);
+  transition:
+    transform 200ms var(--ease-out),
+    color 200ms var(--ease-out);
+}
+
+.toggle:hover > svg {
+  color: var(--ink);
+}
+
+.toggle[aria-expanded="true"] > svg {
+  transform: rotate(180deg);
+}
+
+.cards {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3) 0 var(--space-5);
+  animation: reveal 280ms var(--ease-out);
+}
+
+.cards[hidden] {
+  display: none;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (width < 30rem) {
+  .shades {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle,
+  .toggle > svg {
+    transition: none;
+  }
+
+  .cards {
+    animation: none;
+  }
+}

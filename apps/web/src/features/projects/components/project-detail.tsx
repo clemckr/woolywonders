@@ -1,7 +1,7 @@
 import type { ProjectId, YarnChoice } from "@woolywonders/core";
 
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link, useBlocker, useNavigate } from "@tanstack/react-router";
 import { MAX_PROJECT_PATTERNS, MAX_TEXT_LENGTH, ProjectPatternId } from "@woolywonders/core";
 import { Array, Option } from "effect";
 import { useState } from "react";
@@ -41,26 +41,67 @@ type Item = ProjectJson["patterns"][number];
 
 /** One Project: its name, then its Patterns in order, each with its Progress and done mark. */
 // Keyed, so that another Project starts from its own name.
-export const ProjectDetail = ({ id }: { id: ProjectId }) => <Detail key={id} id={id} />;
+export const ProjectDetail = ({ id }: { id: ProjectId }) => <Loaded key={id} id={id} />;
 
-const Detail = ({ id }: { id: ProjectId }) => {
+const Loaded = ({ id }: { id: ProjectId }) => {
+  const { data: project } = useSuspenseQuery(projectQueryOptions(id));
+  return <Detail project={project} />;
+};
+
+/** A new Project: nothing is created until its name is saved or a Pattern is added. */
+export const NewProject = () => <Detail />;
+
+const Detail = ({ project }: { project?: ProjectJson }) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { data: project } = useSuspenseQuery(projectQueryOptions(id));
   // The user's Patterns, to add from.
   const { data: own } = useQuery(patternsQueryOptions);
-  const { update, remove, progress } = useProjectMutations();
-  const [name, setName] = useState(project.name);
+  const { create, update, remove, progress } = useProjectMutations();
+  const [name, setName] = useState(project?.name ?? "");
   // What waits for a second click: deleting the Project, or removing one of its Patterns.
   const [failure, setFailure] = useState<string>();
+  const dirty = name.trim() !== "" && name.trim() !== (project?.name ?? "");
+  const busy = create.isPending || update.isPending;
+
+  useBlocker({
+    shouldBlockFn: ({ current, next }) =>
+      current.pathname !== next.pathname && dirty && !window.confirm(t("projects.detail.leave")),
+    enableBeforeUnload: () => dirty,
+  });
 
   const fail = (cause: unknown) => setFailure(t(`errors.${projectErrorKey(cause)}`));
-  // Every change is saved at once; Progress is kept by the Project Patterns that stay.
+  // Pattern changes are saved at once, the name with Save; Progress is kept by the Project
+  // Patterns that stay. A new Project is created by its first change.
   const save = (changes: Partial<ProjectUpdate>) => {
     setFailure(undefined);
-    update.mutate({ id, payload: { ...toUpdate(project), ...changes } }, { onError: fail });
+    if (project)
+      return update.mutate(
+        { id: project.id, payload: { ...toUpdate(project), ...changes } },
+        { onError: fail },
+      );
+    const typed = changes.name ?? name.trim();
+    create.mutate(
+      {
+        name: typed || t("projects.untitled"),
+        patternIds: (changes.patterns ?? []).map(({ patternId }) => patternId),
+        numbered: !typed,
+      },
+      {
+        onSuccess: ({ id }) =>
+          void navigate({
+            to: "/projects/$projectId",
+            params: { projectId: id },
+            replace: true,
+            ignoreBlocker: true,
+          }),
+        onError: fail,
+      },
+    );
   };
-  const items = toUpdate(project).patterns;
+  const saveName = () => {
+    if (dirty) save({ name: name.trim() });
+  };
+  const items = project ? toUpdate(project).patterns : [];
   const move = (index: number, by: number) => {
     const moved = items.toSpliced(index, 1);
     const item = items[index];
@@ -70,7 +111,7 @@ const Detail = ({ id }: { id: ProjectId }) => {
   const full = items.length >= MAX_PROJECT_PATTERNS;
   // The one to pick up next: the first not done. A PDF Pattern is read and marked done,
   // never followed.
-  const next = project.patterns.find(
+  const next = project?.patterns.find(
     (item) => item.patternKind === "written" && !item.progress.done,
   );
 
@@ -82,21 +123,26 @@ const Detail = ({ id }: { id: ProjectId }) => {
           {t("projects.detail.back")}
         </Link>
         <div className={patterns.act}>
-          <ConfirmDelete
-            size="md"
-            label={t("patterns.delete")}
-            labelNamed={t("patterns.deleteNamed", project)}
-            confirmLabel={t("patterns.deleteConfirm")}
-            confirmLabelNamed={t("patterns.deleteConfirmNamed", project)}
-            warning={t("projects.deleteWarning")}
-            disabled={remove.isPending}
-            onConfirm={() =>
-              remove.mutate(id, {
-                onSuccess: () => void navigate({ to: "/projects" }),
-                onError: fail,
-              })
-            }
-          />
+          {project && (
+            <ConfirmDelete
+              size="md"
+              label={t("patterns.delete")}
+              labelNamed={t("patterns.deleteNamed", project)}
+              confirmLabel={t("patterns.deleteConfirm")}
+              confirmLabelNamed={t("patterns.deleteConfirmNamed", project)}
+              warning={t("projects.deleteWarning")}
+              disabled={remove.isPending}
+              onConfirm={() =>
+                remove.mutate(project.id, {
+                  onSuccess: () => void navigate({ to: "/projects", ignoreBlocker: true }),
+                  onError: fail,
+                })
+              }
+            />
+          )}
+          <Button variant="primary" icon="check" disabled={!dirty || busy} onClick={saveName}>
+            {t("projects.detail.save")}
+          </Button>
         </div>
       </div>
       {failure && (
@@ -106,18 +152,15 @@ const Detail = ({ id }: { id: ProjectId }) => {
         </div>
       )}
 
-      {/* Renamed when the field is left, like My notes. */}
+      {/* Renamed with Save or Enter. */}
       <Field
         label={t("projects.detail.name")}
         maxLength={MAX_TEXT_LENGTH}
         value={name}
-        error={name.trim() === "" ? t("projects.detail.nameRequired") : undefined}
+        error={project && name.trim() === "" ? t("projects.detail.nameRequired") : undefined}
         onChange={(event) => setName(event.target.value)}
-        onBlur={() => {
-          if (name.trim() !== "" && name.trim() !== project.name) save({ name: name.trim() });
-        }}
         onKeyDown={(event) => {
-          if (event.key === "Enter") event.currentTarget.blur();
+          if (event.key === "Enter") saveName();
         }}
       />
 
@@ -125,77 +168,82 @@ const Detail = ({ id }: { id: ProjectId }) => {
         <h2 id="project-patterns" className={patterns.heading}>
           {t("projects.detail.patterns")}
         </h2>
-        {project.patterns.length === 0 && (
+        {!project?.patterns.length && (
           <p className={patterns.hint}>{t("projects.detail.noPatterns")}</p>
         )}
         <ol className={patterns.list}>
-          {project.patterns.map((item, index) => (
-            <li key={item.id} className={styles.item}>
-              <div className={styles.itemHead}>
-                <h3 className={stash.name}>
-                  <Link
-                    to="/patterns/$patternId"
-                    params={{ patternId: item.patternId }}
-                    className={patterns.link}
-                  >
-                    {item.patternName}
-                  </Link>
-                </h3>
-                {item.progress.done && <Tag tone="success">{t("projects.detail.done")}</Tag>}
-                <div className={styles.tools}>
-                  <Button
-                    variant="quiet"
-                    size="sm"
-                    icon="move-up"
-                    aria-label={t("patterns.editor.moveUp", { line: item.patternName })}
-                    disabled={index === 0 || update.isPending}
-                    onClick={() => move(index, -1)}
-                  />
-                  <Button
-                    variant="quiet"
-                    size="sm"
-                    icon="move-down"
-                    aria-label={t("patterns.editor.moveDown", { line: item.patternName })}
-                    disabled={index === items.length - 1 || update.isPending}
-                    onClick={() => move(index, 1)}
-                  />
-                  <ConfirmDelete
-                    label={t("projects.detail.remove")}
-                    labelNamed={t("projects.detail.removeNamed", { name: item.patternName })}
-                    confirmLabel={t("projects.detail.removeConfirm")}
-                    confirmLabelNamed={t("projects.detail.removeConfirmNamed", {
-                      name: item.patternName,
-                    })}
-                    warning={t("projects.detail.removeWarning")}
-                    disabled={update.isPending}
-                    onConfirm={() =>
-                      save({ patterns: items.filter((other) => other.id !== item.id) })
-                    }
-                  />
+          {project &&
+            project.patterns.map((item, index) => (
+              <li key={item.id} className={styles.item}>
+                <div className={styles.itemHead}>
+                  <h3 className={stash.name}>
+                    <Link
+                      to="/patterns/$patternId"
+                      params={{ patternId: item.patternId }}
+                      className={patterns.link}
+                    >
+                      {item.patternName}
+                    </Link>
+                  </h3>
+                  {item.progress.done && <Tag tone="success">{t("projects.detail.done")}</Tag>}
+                  <div className={styles.tools}>
+                    <Button
+                      variant="quiet"
+                      size="sm"
+                      icon="move-up"
+                      aria-label={t("patterns.editor.moveUp", { line: item.patternName })}
+                      disabled={index === 0 || busy}
+                      onClick={() => move(index, -1)}
+                    />
+                    <Button
+                      variant="quiet"
+                      size="sm"
+                      icon="move-down"
+                      aria-label={t("patterns.editor.moveDown", { line: item.patternName })}
+                      disabled={index === items.length - 1 || busy}
+                      onClick={() => move(index, 1)}
+                    />
+                    <ConfirmDelete
+                      label={t("projects.detail.remove")}
+                      labelNamed={t("projects.detail.removeNamed", { name: item.patternName })}
+                      confirmLabel={t("projects.detail.removeConfirm")}
+                      confirmLabelNamed={t("projects.detail.removeConfirmNamed", {
+                        name: item.patternName,
+                      })}
+                      warning={t("projects.detail.removeWarning")}
+                      disabled={busy}
+                      onConfirm={() =>
+                        save({ patterns: items.filter((other) => other.id !== item.id) })
+                      }
+                    />
+                  </div>
                 </div>
-              </div>
-              <ProjectPattern
-                project={project}
-                item={item}
-                isNext={item.id === next?.id}
-                busy={update.isPending}
-                onDone={(done) => {
-                  setFailure(undefined);
-                  progress.mutate(
-                    { id, projectPatternId: item.id, progress: { ...item.progress, done } },
-                    { onError: fail },
-                  );
-                }}
-                onYarns={(yarns) =>
-                  save({
-                    patterns: items.map((other) =>
-                      other.id === item.id ? { ...other, yarns } : other,
-                    ),
-                  })
-                }
-              />
-            </li>
-          ))}
+                <ProjectPattern
+                  project={project}
+                  item={item}
+                  isNext={item.id === next?.id}
+                  busy={busy}
+                  onDone={(done) => {
+                    setFailure(undefined);
+                    progress.mutate(
+                      {
+                        id: project.id,
+                        projectPatternId: item.id,
+                        progress: { ...item.progress, done },
+                      },
+                      { onError: fail },
+                    );
+                  }}
+                  onYarns={(yarns) =>
+                    save({
+                      patterns: items.map((other) =>
+                        other.id === item.id ? { ...other, yarns } : other,
+                      ),
+                    })
+                  }
+                />
+              </li>
+            ))}
         </ol>
 
         {own?.length === 0 ? (
@@ -209,7 +257,7 @@ const Detail = ({ id }: { id: ProjectId }) => {
             <select
               className={patterns.input}
               value=""
-              disabled={!own || full || update.isPending}
+              disabled={!own || full || busy}
               onChange={(event) => {
                 const pattern = own?.find((each) => each.id === event.target.value);
                 if (!pattern) return;

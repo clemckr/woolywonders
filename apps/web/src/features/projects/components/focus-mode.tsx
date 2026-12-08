@@ -1,10 +1,10 @@
-import type { Progress, ProjectId, ProjectPatternId } from "@woolywonders/core";
-import type { ReactNode } from "react";
+import type { PatternId, Progress, ProjectId, ProjectPatternId } from "@woolywonders/core";
+import type { ReactElement, ReactNode } from "react";
 
 import { useQuery, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { analyzePattern, MAX_TALLY } from "@woolywonders/core";
-import { useEffect, useState } from "react";
+import { cloneElement, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import type { PatternJson } from "#/features/patterns/services/pattern-service.ts";
@@ -28,7 +28,9 @@ import {
 import {
   advance,
   fraction,
+  FRESH,
   goBack,
+  isAtStart,
   locate,
   makeSaver,
   stepsOf,
@@ -41,6 +43,13 @@ import { ProjectNotFoundPage } from "./projects-page.tsx";
 import styles from "./projects.module.css";
 
 type Item = ProjectJson["patterns"][number];
+// What Focus mode follows: a Pattern, with its Progress and its Colorway choices.
+type Followable = Pick<Item, "patternId" | "patternName" | "progress" | "yarns">;
+// Where the Progress is saved: a Pattern of a Project. None for a draft.
+interface Place {
+  project: ProjectJson;
+  id: ProjectPatternId;
+}
 
 // Keeps the screen on while the Pattern is followed, where the browser can. The lock is lost
 // whenever the page is hidden, so it is asked for again when it shows.
@@ -79,13 +88,28 @@ export const FocusMode = ({ projectId, projectPatternId }: FocusModeProps) => {
   const { data: project } = useSuspenseQuery(projectQueryOptions(projectId));
   const item = project.patterns.find((each) => each.id === projectPatternId);
   if (!item) return <ProjectNotFoundPage />;
-  if (item.patternKind === "pdf") return <NotFollowed project={project} item={item} />;
+  if (item.patternKind === "pdf")
+    return (
+      <NotFollowed
+        item={item}
+        back={<Link to="/projects/$projectId" params={{ projectId: project.id }} />}
+      />
+    );
   // Progress starts over from what is saved when another Pattern is followed.
-  return <Followed key={item.id} project={project} item={item} />;
+  return <Followed key={item.id} item={item} place={{ project, id: item.id }} />;
+};
+
+/** Focus mode on a Pattern alone, as a draft: its Progress starts fresh and is not saved. */
+export const DraftFocusMode = ({ patternId }: { patternId: PatternId }) => {
+  const { data: pattern } = useSuspenseQuery(patternQueryOptions(patternId));
+  const item = { patternId, patternName: pattern.name, progress: FRESH, yarns: [] };
+  const back = <Link to="/patterns/$patternId" params={{ patternId }} />;
+  if (pattern.kind === "pdf") return <NotFollowed item={item} back={back} />;
+  return <Followed item={item} />;
 };
 
 // A PDF Pattern reached by its address: it has no Steps to follow, so its PDF is offered.
-const NotFollowed = ({ project, item }: { project: ProjectJson; item: Item }) => {
+const NotFollowed = ({ item, back }: { item: Followable; back: ReactElement }) => {
   const { t } = useTranslation();
   return (
     <div className={styles.focus}>
@@ -111,12 +135,7 @@ const NotFollowed = ({ project, item }: { project: ProjectJson; item: Item }) =>
               >
                 {t("projects.detail.openPdf")}
               </Button>
-              <Button
-                variant="night"
-                size="lg"
-                render={<Link to="/projects/$projectId" params={{ projectId: project.id }} />}
-                nativeButton={false}
-              >
+              <Button variant="night" size="lg" render={back} nativeButton={false}>
                 {t("projects.focus.done.back")}
               </Button>
             </span>
@@ -129,7 +148,7 @@ const NotFollowed = ({ project, item }: { project: ProjectJson; item: Item }) =>
   );
 };
 
-const Followed = ({ project, item }: { project: ProjectJson; item: Item }) => {
+const Followed = ({ item, place }: { item: Followable; place?: Place }) => {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const { data: pattern } = useSuspenseQuery(patternQueryOptions(item.patternId));
@@ -140,14 +159,14 @@ const Followed = ({ project, item }: { project: ProjectJson; item: Item }) => {
   // Shown at once and kept on the device, synced behind: the server only ever gets the latest.
   const [progress, setProgress] = useState(item.progress);
   const [saving, setSaving] = useState<"ok" | "later" | "gone">("ok");
-  const [saver] = useState(() => {
-    const { queryKey } = projectQueryOptions(project.id);
-    return makeSaver(
+  const [saver] = useState(() =>
+    makeSaver(
       async () => {
-        const saved = await sendProgress(item.id);
+        if (!place) return;
+        const saved = await sendProgress(place.id);
         if (!saved) return;
-        queryClient.setQueryData(queryKey, (cached) =>
-          withProgress(cached, { projectPatternId: item.id, progress: saved }),
+        queryClient.setQueryData(projectQueryOptions(place.project.id).queryKey, (cached) =>
+          withProgress(cached, { projectPatternId: place.id, progress: saved }),
         );
       },
       (error) => {
@@ -155,8 +174,8 @@ const Followed = ({ project, item }: { project: ProjectJson; item: Item }) => {
         setSaving(error === undefined ? "ok" : gone ? "gone" : "later");
         return !gone;
       },
-    );
-  });
+    ),
+  );
   useWakeLock();
 
   // What the server kept, after a save or a sync on reconnect, may be a later change from
@@ -164,7 +183,7 @@ const Followed = ({ project, item }: { project: ProjectJson; item: Item }) => {
   const [kept, setKept] = useState(item.progress);
   if (kept !== item.progress) {
     setKept(item.progress);
-    if (!pending().some(({ projectPatternId }) => projectPatternId === item.id)) {
+    if (!pending().some(({ projectPatternId }) => projectPatternId === place?.id)) {
       setProgress(item.progress);
     }
   }
@@ -176,15 +195,19 @@ const Followed = ({ project, item }: { project: ProjectJson; item: Item }) => {
   const change = (next: Progress) => {
     if (next === progress) return;
     setProgress(next);
-    queueProgress({ id: project.id, projectPatternId: item.id, progress: next });
-    queryClient.setQueryData(projectQueryOptions(project.id).queryKey, (cached) =>
-      withProgress(cached, { projectPatternId: item.id, progress: next }),
+    // A draft only keeps its Progress on screen.
+    if (!place) return;
+    queueProgress({ id: place.project.id, projectPatternId: place.id, progress: next });
+    queryClient.setQueryData(projectQueryOptions(place.project.id).queryKey, (cached) =>
+      withProgress(cached, { projectPatternId: place.id, progress: next }),
     );
     saver.push(next);
   };
 
   // Nothing waits for the delay once the screen is hidden or left.
+  const drafting = !place;
   useEffect(() => {
+    if (drafting) return;
     const onHide = () => {
       if (document.visibilityState === "hidden") void saver.flush();
     };
@@ -193,7 +216,7 @@ const Followed = ({ project, item }: { project: ProjectJson; item: Item }) => {
       document.removeEventListener("visibilitychange", onHide);
       void saver.flush().then(() => queryClient.invalidateQueries({ queryKey: ["projects"] }));
     };
-  }, [saver, queryClient]);
+  }, [saver, queryClient, drafting]);
 
   // Space or → next, ← previous, + and − the tally. Typing in a field is left alone, and
   // Space on a button presses that button.
@@ -214,21 +237,29 @@ const Followed = ({ project, item }: { project: ProjectJson; item: Item }) => {
     return () => window.removeEventListener("keydown", onKey);
   });
 
-  const toProject = <Link to="/projects/$projectId" params={{ projectId: project.id }} />;
+  const project = place?.project;
+  const back = project ? (
+    <Link to="/projects/$projectId" params={{ projectId: project.id }} />
+  ) : (
+    <Link to="/patterns/$patternId" params={{ patternId: pattern.id }} />
+  );
   const frame = (body: ReactNode) => (
     <div className={styles.focus}>
       <header className={styles.focusBar}>
-        <Link
-          to="/projects/$projectId"
-          params={{ projectId: project.id }}
-          className={styles.focusBack}
-          aria-label={t("projects.focus.back", project)}
-        >
-          <Icon name="chevron-left" size={20} />
-          <span>{project.name}</span>
-        </Link>
+        {cloneElement(
+          back,
+          {
+            className: styles.focusBack,
+            "aria-label": project
+              ? t("projects.focus.back", project)
+              : t("projects.focus.draft.back", { name: item.patternName }),
+          },
+          <Icon name="chevron-left" size={20} />,
+          <span>{project ? project.name : t("projects.focus.draft.label")}</span>,
+        )}
         <h1 className={styles.focusTitle}>{item.patternName}</h1>
       </header>
+      {!project && <p className={styles.focusNote}>{t("projects.focus.draft.note")}</p>}
       {saving === "later" && (
         <output className={styles.focusNote}>{t("projects.focus.saveLater")}</output>
       )}
@@ -267,8 +298,8 @@ const Followed = ({ project, item }: { project: ProjectJson; item: Item }) => {
     );
 
   if (progress.done) {
-    const next = project.patterns.find(
-      (each) => each.id !== item.id && each.patternKind === "written" && !each.progress.done,
+    const next = project?.patterns.find(
+      (each) => each.id !== place?.id && each.patternKind === "written" && !each.progress.done,
     );
     return frame(
       <main className={styles.focusEnd}>
@@ -278,7 +309,7 @@ const Followed = ({ project, item }: { project: ProjectJson; item: Item }) => {
           mascotLabel={t("projects.focus.done.mascot")}
           action={
             <span className={styles.focusEndActions}>
-              {next && (
+              {project && next && (
                 <Button
                   variant="accent"
                   size="lg"
@@ -297,10 +328,10 @@ const Followed = ({ project, item }: { project: ProjectJson; item: Item }) => {
               <Button
                 variant={next ? "night" : "accent"}
                 size="lg"
-                render={toProject}
+                render={back}
                 nativeButton={false}
               >
-                {t("projects.focus.done.back")}
+                {t(project ? "projects.focus.done.back" : "projects.focus.draft.done.back")}
               </Button>
               <Button variant="night" onClick={() => change(goBack(steps, progress))}>
                 {t("projects.detail.reopen")}
@@ -308,7 +339,7 @@ const Followed = ({ project, item }: { project: ProjectJson; item: Item }) => {
             </span>
           }
         >
-          {t("projects.focus.done.text")}
+          {t(project ? "projects.focus.done.text" : "projects.focus.draft.done.text")}
         </EmptyState>
       </main>,
     );
@@ -336,6 +367,8 @@ const Followed = ({ project, item }: { project: ProjectJson; item: Item }) => {
 
   const isLastRepeat = here.repeat === step.repeat;
   const isLastStep = here.index === steps.length - 1;
+  // The last Step of a piece that is not the Section's last: next comes its first Step again.
+  const isNextPiece = isLastRepeat && here.index === step.last && here.piece < step.pieces;
   const text = (each: { text: string }) => each.text.trim() || t("projects.focus.emptyStep");
 
   return frame(
@@ -345,7 +378,16 @@ const Followed = ({ project, item }: { project: ProjectJson; item: Item }) => {
           <Fil
             night
             value={fraction(steps, progress)}
-            {...(step.section && { label: step.section })}
+            {...(step.section && {
+              label:
+                step.pieces > 1
+                  ? t("projects.focus.piece", {
+                      section: step.section,
+                      piece: here.piece,
+                      pieces: step.pieces,
+                    })
+                  : step.section,
+            })}
             valueText={t("projects.focus.step", { step: here.index + 1, steps: steps.length })}
           />
           <ol className={styles.peeks} aria-label={t("projects.focus.before")}>
@@ -415,22 +457,24 @@ const Followed = ({ project, item }: { project: ProjectJson; item: Item }) => {
             size="lg"
             icon="chevron-left"
             aria-label={t("projects.focus.previous")}
-            disabled={here.index === 0 && here.repeat === 1}
+            disabled={isAtStart(here)}
             onClick={() => change(goBack(steps, progress))}
           />
           <Button
             variant="accent"
             size="lg"
-            iconEnd={isLastRepeat && isLastStep ? "check" : "chevron-right"}
+            iconEnd={isLastRepeat && isLastStep && !isNextPiece ? "check" : "chevron-right"}
             className={styles.next}
             onClick={() => change(advance(steps, progress))}
           >
             {t(
               !isLastRepeat
                 ? "projects.focus.nextRepeat"
-                : isLastStep
-                  ? "projects.focus.finish"
-                  : "projects.focus.nextStep",
+                : isNextPiece
+                  ? "projects.focus.nextPiece"
+                  : isLastStep
+                    ? "projects.focus.finish"
+                    : "projects.focus.nextStep",
             )}
           </Button>
         </div>

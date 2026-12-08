@@ -88,6 +88,8 @@ export const newSection = (): PatternLine => ({
   kind: "section",
   id: SectionId.make(crypto.randomUUID()),
   title: "",
+  count: 1,
+  images: [],
 });
 
 /** Puts `line` after the one at `index`; -1 puts it first. */
@@ -97,17 +99,42 @@ export const insertLine = (
   line: PatternLine,
 ): ReadonlyArray<PatternLine> => [...lines.slice(0, index + 1), line, ...lines.slice(index + 1)];
 
-/** Moves the line at `index` by `by` places; unchanged when that leaves the list. */
+/** The end, exclusive, of the Section at `index` with its Steps. */
+export const sectionEnd = (lines: ReadonlyArray<PatternLine>, index: number) => {
+  let end = index + 1;
+  while (lines[end]?.kind === "step") end++;
+  return end;
+};
+
+/**
+ * Moves the line at `index` one place up (-1) or down (1). A Step stays in its Section: at
+ * either end of it, nothing moves. A Section moves with its Steps, past the Section next to it
+ * and its Steps, never past the Steps before the first Section. Unchanged when nothing moves.
+ */
 export const moveLine = (
   lines: ReadonlyArray<PatternLine>,
   index: number,
-  by: number,
+  by: -1 | 1,
 ): ReadonlyArray<PatternLine> => {
   const line = lines[index];
-  const target = index + by;
-  if (line === undefined || target < 0 || target >= lines.length) return lines;
-  const rest = lines.filter((other) => other !== line);
-  return [...rest.slice(0, target), line, ...rest.slice(target)];
+  if (line === undefined) return lines;
+  if (line.kind === "step") {
+    const other = lines[index + by];
+    return other?.kind === "step" ? lines.with(index, other).with(index + by, line) : lines;
+  }
+  const end = sectionEnd(lines, index);
+  // The two Sections swapped, from `first` to `last`, with `middle` where the second starts.
+  const swap = (first: number, middle: number, last: number) => [
+    ...lines.slice(0, first),
+    ...lines.slice(middle, last),
+    ...lines.slice(first, middle),
+    ...lines.slice(last),
+  ];
+  if (by === -1) {
+    const previous = lines.findLastIndex((other, at) => at < index && other.kind === "section");
+    return previous === -1 ? lines : swap(previous, index, end);
+  }
+  return lines[end]?.kind === "section" ? swap(index, end, sectionEnd(lines, end)) : lines;
 };
 
 // The way Steps read a label: regardless of case and spacing.

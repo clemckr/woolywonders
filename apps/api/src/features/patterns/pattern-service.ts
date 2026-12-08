@@ -205,8 +205,19 @@ export class PatternService extends Context.Service<
           (
             SELECT coalesce(jsonb_agg(line ORDER BY position), '[]')
             FROM (
-              SELECT position, jsonb_build_object('kind', 'section', 'id', id, 'title', title) AS line
-              FROM pattern_sections WHERE pattern_id = pattern.id
+              SELECT position, jsonb_build_object(
+                'kind', 'section', 'id', id, 'title', title, 'count', count,
+                -- Only the ids of the pattern's own image Resources, in order.
+                'images', (
+                  SELECT coalesce(jsonb_agg(image.id ORDER BY image.n), '[]')
+                  FROM jsonb_array_elements_text(section.images) WITH ORDINALITY AS image (id, n)
+                  WHERE image.id IN (
+                    SELECT id::text FROM pattern_resources
+                    WHERE pattern_id = pattern.id AND content_type LIKE 'image/%'
+                  )
+                )
+              ) AS line
+              FROM pattern_sections AS section WHERE pattern_id = pattern.id
               UNION ALL
               SELECT position,
                 jsonb_build_object('kind', 'step', 'id', id, 'text', text, 'repeat', repeat)
@@ -334,7 +345,7 @@ export class PatternService extends Context.Service<
       const moveProgress = (patternId: PatternId, kept: ReadonlyArray<StepId>) => {
         if (kept.length === 0) {
           return sql`
-            UPDATE project_patterns SET step_id = NULL, repeat = 1
+            UPDATE project_patterns SET step_id = NULL, repeat = 1, piece = 1
             WHERE pattern_id = ${patternId} AND step_id IS NOT NULL
           `;
         }
@@ -449,10 +460,20 @@ export class PatternService extends Context.Service<
             id,
             positioned.flatMap((line) =>
               line.kind === "section"
-                ? [{ id: line.id, position: line.position, title: line.title }]
+                ? [
+                    {
+                      id: line.id,
+                      position: line.position,
+                      title: line.title,
+                      count: line.count,
+                      // jsonb, written as a JSON string like `aliases`.
+                      images: JSON.stringify(line.images),
+                    },
+                  ]
                 : [],
             ),
-            sql`position = excluded.position, title = excluded.title`,
+            sql`position = excluded.position, title = excluded.title,
+              count = excluded.count, images = excluded.images`,
           );
           yield* syncRows(
             "pattern_steps",

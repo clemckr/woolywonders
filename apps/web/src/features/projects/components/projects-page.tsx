@@ -1,5 +1,5 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { Link, useNavigate, useRouter } from "@tanstack/react-router";
+import { Link, useRouter } from "@tanstack/react-router";
 import { DateTime } from "effect";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -22,9 +22,8 @@ const NOTE_MS = 6000;
 /** Projects: what the user is making, each with how many of its Patterns are done. */
 export const ProjectsPage = () => {
   const { t, i18n } = useTranslation();
-  const navigate = useNavigate();
   const { data: projects } = useSuspenseQuery(projectsQueryOptions);
-  const { create, remove } = useProjectMutations();
+  const { remove } = useProjectMutations();
   // The Project whose deletion waits for a second click.
   const [message, setMessage] = useState<{ text: string; error?: boolean }>();
 
@@ -38,23 +37,9 @@ export const ProjectsPage = () => {
   const fail = (cause: unknown) =>
     setMessage({ text: t(`errors.${projectErrorKey(cause)}`), error: true });
 
-  // A new Project opens at once: its name and its Patterns are given there.
+  // A new Project is created by its first change, on its own page.
   const addButton = (
-    <Button
-      variant="primary"
-      icon="plus"
-      disabled={create.isPending}
-      onClick={() =>
-        create.mutate(
-          { name: t("projects.untitled") },
-          {
-            onSuccess: ({ id }) =>
-              void navigate({ to: "/projects/$projectId", params: { projectId: id } }),
-            onError: fail,
-          },
-        )
-      }
-    >
+    <Button variant="primary" icon="plus" render={<Link to="/projects/new" />} nativeButton={false}>
       {t("projects.new")}
     </Button>
   );
