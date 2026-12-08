@@ -1,0 +1,1200 @@
+{
+  "catalog": {
+    "id": "9e930356-0c5e-5d94-9d38-2b7094078421",
+    "name": "Gründl",
+    "notes": null
+  },
+  "yarns": [
+    {
+      "id": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "catalogId": "9e930356-0c5e-5d94-9d38-2b7094078421",
+      "name": "Cotton Quick uni",
+      "hookSizeMm": 3.5,
+      "weight": "fine",
+      "weightGrams": 50,
+      "lengthMeters": 125,
+      "composition": [
+        {
+          "fiber": "cotton",
+          "percentage": 100
+        }
+      ],
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-126__Cotton_Quick_uni_B1.jpg?v=1782132859",
+      "notes": "Ce que vous devez savoir au sujet de notre fil Cotton Quick Uni\nPétillant et jovial, voici notre fil Cotton Quick Uni. Notre classique haut en couleurs. Donc, si vous avez besoin d'une dose supplémentaire de bonne humeur et d’énergie positive, en toute situations, ce fil donnera un coup de fouet coloré à votre vie ! Vous allez tomber amoureux de ce fil facile d’entretien constitué à 100 pour cent de fibres naturelles : c’est notamment en été que son extraordinaire capacité à absorber l’humidité le rend merveilleusement rafraîchissant. Grâce à différents processus de traitement, ce coton mercerisé garde son éclat soyeux même après plusieurs lavages, et, dans le même temps, il ne forme pas de peluches inesthétiques. Profitez pleinement d’un large choix de ravissantes nuances ; avez-vous déjà choisi votre couleur préférée ?\n\nCe que vous pouvez faire avec notre fil Cotton Quick Uni\nL'été, les tenues estivales sont obligatoires. Chez nous, ce n’est pas un problème ! En effet, notre fil Cotton Quick Uni a été spécialement conçu pour cela. Profitez pleinement de tops, de gilets et de pulls doux et frais. Mais ce fil fera d’accessoires au tricot ou au crochet, tels que des sacs et des pochettes, un véritable enchantement. Et que diriez-vous de décorations d'intérieur comme des maniques, des sets de table ou des coussins ? Et si vous voulez gâter les plus jeunes membres de votre famille : le fil Cotton Quick convient également très bien à la mode pour bébé et enfants car il est très facile d’entretien et il ne gratte pas. Mais bien entendu, notre Cotton Quick Uni permet également de réaliser de très jolis amigurumis."
+    }
+  ],
+  "colorways": [
+    {
+      "id": "fae6df36-f248-5072-a544-698d856f5dca",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Blanc (01)",
+      "colorFamily": "white",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-01__Cotton_Quick_uni_B1_78e8b726-56d1-407e-8b2d-8086522bd8c8.jpg?v=1789372442",
+      "photos": [
+        {
+          "id": "e7e89801-1c01-5413-97f2-33f2352e9339",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-01__Cotton_Quick_uni_B2_364397c2-f699-4f4d-a94d-daf71ed2c6e8.jpg?v=1785232677"
+        },
+        {
+          "id": "899d06d9-3434-5060-ac3d-6883fd7f5563",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-01__Cotton_Quick_uni_B4_8305cd56-633a-437d-87b5-d4bcc41d8520.jpg?v=1785232678"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "2aa81053-0222-5743-83c8-0c6c3b964fa4",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Crème (101)",
+      "colorFamily": "white",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-101__Cotton_Quick_uni_B1_c4e2b6ac-fdc1-4f9f-aa77-03d7b1c20cc4.jpg?v=1789370198",
+      "photos": [
+        {
+          "id": "d141c39e-4062-55a1-a56f-1b4201f380c6",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-101__Cotton_Quick_uni_B2_01d4e8ce-d40e-4c33-9d16-7f15e57d7ab1.jpg?v=1785230947"
+        },
+        {
+          "id": "bd2c64af-dde0-586c-a015-8f3f4f98562a",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-101__Cotton_Quick_uni_B4_210668a3-1f2a-4a54-a042-6b9488091609.jpg?v=1785230949"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "4548d496-0261-5ff5-8a34-87b7fda612be",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Sable (102)",
+      "colorFamily": "brown",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-102__Cotton_Quick_uni_B1_ca0fb7ee-d90e-4e32-a9cf-5cd918a690f2.jpg?v=1789374679",
+      "photos": [
+        {
+          "id": "57a041cf-f082-56ec-a8d6-35841ad968d5",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-102__Cotton_Quick_uni_B2_b55696ef-4f1c-4db0-9259-b83b75045fe8.jpg?v=1785234328"
+        },
+        {
+          "id": "18ed6af0-33ab-50a9-9dc9-fd75b2f649fd",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-102__Cotton_Quick_uni_B4_6bcffa20-a146-46ec-9b21-35ce96adb497.jpg?v=1785234328"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "86f45144-73d7-5657-b00f-4e00eb50c32c",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Rose (106)",
+      "colorFamily": "pink",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-106__Cotton_Quick_uni_B1_3a235be6-d97d-453c-ae0d-6edf0b3d73e4.jpg?v=1789374489",
+      "photos": [
+        {
+          "id": "b96870c5-ddb1-5861-ae96-9f3e5c38293a",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-106__Cotton_Quick_uni_B2_5d082de2-cdbf-4967-baae-cf4aa0540e08.jpg?v=1785234191"
+        },
+        {
+          "id": "b106b43c-d216-5f18-898c-e8c876a7f35b",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-106__Cotton_Quick_uni_B4_ab05870a-a875-4e14-a240-4b0d568cc690.jpg?v=1785234191"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "e2370de4-fd75-59ab-80ea-28abf4b85f16",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Kiwi (103)",
+      "colorFamily": "green",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-103__Cotton_Quick_uni_B1_3f5892d0-f02a-4b6f-973b-6e25d4b9f5b1.jpg?v=1789376353",
+      "photos": [
+        {
+          "id": "a8ed55a3-3498-58d5-90d1-d924ac57c0b2",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-103__Cotton_Quick_uni_B2_e8ba6a78-4ded-4de9-98ab-65ad97396d9c.jpg?v=1785235618"
+        },
+        {
+          "id": "85ee563f-6ac1-5d6c-9a15-98e802737edb",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-103__Cotton_Quick_uni_B4_efd46c29-bd6a-41ab-9673-836ce5f53366.jpg?v=1785235619"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "e5f5a90b-d635-5caa-9bef-655469c8d8b7",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Fougère (114)",
+      "colorFamily": "green",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-114__Cotton_Quick_uni_B1_5e59963c-b77d-45a2-8c3d-712d3c728d8f.jpg?v=1789374369",
+      "photos": [
+        {
+          "id": "d9bd7551-8a7e-5d35-a71c-8c99a6f25d2a",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-114__Cotton_Quick_uni_B2_aaa00208-2100-4b31-abe9-a7a4b3772430.jpg?v=1785234097"
+        },
+        {
+          "id": "7f93194a-1099-5d40-9a32-c8ce7ebc6869",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-114__Cotton_Quick_uni_B4_1bfe760a-9542-4708-8dc7-75d1b22ed3ed.jpg?v=1785234098"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "50aa972c-b2c4-5627-a888-c1c8c9e23564",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Framboise (107)",
+      "colorFamily": "pink",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-107__Cotton_Quick_uni_B1_d6549245-db3f-4dc6-bfae-df3c9c503bf1.jpg?v=1787301246",
+      "photos": [
+        {
+          "id": "e7730e6e-bbc9-59c6-8f08-3ecac0251095",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-107__Cotton_Quick_uni_B2_b43ecd31-96cd-4682-b563-26371345eb3e.jpg?v=1785235780"
+        },
+        {
+          "id": "08463684-2425-5669-9e93-012f0088176f",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-107__Cotton_Quick_uni_B4_1e0d9270-27f9-4c52-92cd-dfbaf8759c46.jpg?v=1785235781"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "794e4910-1698-595c-b8c9-04ec382eb2c5",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Orchidée (108)",
+      "colorFamily": "purple",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-108__Cotton_Quick_uni_B1_f8a241c6-ab51-47cb-b56e-2b7110ddbd49.jpg?v=1789372229",
+      "photos": [
+        {
+          "id": "27d63a19-940b-58f1-8c47-43da8349e072",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-108__Cotton_Quick_uni_B2_0eb5e688-eb03-4022-a110-779da23d00fe.jpg?v=1785232517"
+        },
+        {
+          "id": "3de7ee9e-326a-5271-b262-62370b9f4ee1",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-108__Cotton_Quick_uni_B4_f3fa4d63-07e5-4baf-8866-59b01a2bdc9e.jpg?v=1785232518"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "b7117199-7449-5671-bb3e-2656022544dc",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Orange (119)",
+      "colorFamily": "orange",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-119__Cotton_Quick_uni_B1_24fad992-1481-47e1-8a59-fff9d8db960c.jpg?v=1789375904",
+      "photos": [
+        {
+          "id": "ed4a6494-7a89-5aac-abc4-2b5ca8757855",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-119__Cotton_Quick_uni_B2_b4c844d5-6a3c-48b5-b2cc-c38057f2065d.jpg?v=1785235261"
+        },
+        {
+          "id": "64cb88cb-8ec5-51da-8730-97b2a8696cad",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-119__Cotton_Quick_uni_B4_7ee46b89-f139-4523-993a-09acaa5968b4.jpg?v=1785235262"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "ef27be20-a3b0-5e5e-9727-53d1695eca64",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Rouge cerise (120)",
+      "colorFamily": "red",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-120__Cotton_Quick_uni_B1_bde77562-4e65-4b03-b0e0-bad23f6a0a9c.jpg?v=1789369573",
+      "photos": [
+        {
+          "id": "7e452d62-e679-5b0f-a975-35445fbd7edc",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-120__Cotton_Quick_uni_B2_4b99d818-d920-492f-95d5-b15a5cc11f93.jpg?v=1785230454"
+        },
+        {
+          "id": "06d100ed-ff3e-57d2-9ac2-b1a02568b01d",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-120__Cotton_Quick_uni_B4_716b1cbe-f913-420f-9596-abade5e1f860.jpg?v=1785230455"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "2ef49dec-55e6-5390-be53-2deb1a0e377f",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Prune (109)",
+      "colorFamily": "purple",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-109__Cotton_Quick_uni_B1_465018d1-beee-4659-b51d-e5e1df4b5dcc.jpg?v=1789370623",
+      "photos": [
+        {
+          "id": "23f26354-7d73-5df9-b74d-b209f15ee8fa",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-109__Cotton_Quick_uni_B2_899f1640-6029-4f68-9770-4e13937f02e4.jpg?v=1785231278"
+        },
+        {
+          "id": "3f954611-c1e9-5f1c-aff5-fa9d0f67c345",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-109__Cotton_Quick_uni_B4_e22537cf-f8be-4b12-8fb4-2b614fcd4b1b.jpg?v=1785231280"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "ea5abd26-2813-5609-a939-bafbdf9f1d85",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Gris argenté (70)",
+      "colorFamily": "gray",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-70__Cotton_Quick_uni_B1_e28a6fe6-24ce-4cbd-bb69-bb8d8aba286a.jpg?v=1789370179",
+      "photos": [
+        {
+          "id": "18c54d16-5e94-561e-a48b-994ea90d338e",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-70__Cotton_Quick_uni_B2_5ddf4a57-ee70-46dd-a1cc-f8ccc063199f.jpg?v=1785230932"
+        },
+        {
+          "id": "6ecfc499-e117-579f-a0d1-0035f6e6dd59",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-70__Cotton_Quick_uni_B4_a8086416-d180-46dd-8bb6-821bea922c52.jpg?v=1785230933"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "0137fa77-1656-56ac-b90c-59efcbf47fc3",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Gris souris (110)",
+      "colorFamily": "gray",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-110__Cotton_Quick_uni_B1_78fd7b57-85b6-4649-af1e-7fa12f46bcb1.jpg?v=1789374636",
+      "photos": [
+        {
+          "id": "b0dd544f-9111-5d72-9849-c41416944d54",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-110__Cotton_Quick_uni_B2_e8872054-fe71-4961-9459-b4db8622e892.jpg?v=1785234298"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "b4cd859c-3663-5aff-879d-ec814a9201f1",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Moutarde (124)",
+      "colorFamily": "yellow",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-124__Cotton_Quick_uni_B1_7d390323-146f-4488-814d-da420817cae9.jpg?v=1789370068",
+      "photos": [
+        {
+          "id": "a74ffd34-8e48-5cf5-90bf-dd09cbea4b35",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-124__Cotton_Quick_uni_B2_508de829-d236-4f63-8007-3c32efa9bf41.jpg?v=1785230854"
+        },
+        {
+          "id": "7a57a974-1a31-5df9-b48c-03f526ccf312",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-124__Cotton_Quick_uni_B4_a29a0a7e-f693-488c-8232-976d089b68e5.jpg?v=1785230855"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "b5ed610c-2271-5838-83b9-4f66fa527503",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Caramel (123)",
+      "colorFamily": "brown",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-123__Cotton_Quick_uni_B1_0e143366-61d6-4d4a-8d28-1ae6a575e040.jpg?v=1789374383",
+      "photos": [
+        {
+          "id": "b9394cc0-21d3-586d-b6f0-9e77385cd701",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-123__Cotton_Quick_uni_B2_c546ecee-420e-4690-af57-f52180f24842.jpg?v=1785234108"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "f663d341-76f3-53f4-82cf-560b3b9bccf7",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Chocolat (122)",
+      "colorFamily": "brown",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-122__Cotton_Quick_uni_B1_20e4030c-be26-4fc6-9e73-b9e669feef0a.jpg?v=1787301329",
+      "photos": [
+        {
+          "id": "09389c97-00ed-5c24-a3ee-aeb1809b7773",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-122__Cotton_Quick_uni_B2_121a27f0-52bb-4d6c-8c1c-b93f1547eb21.jpg?v=1785235850"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "aac88701-cec1-541c-bf0d-094df94dde2b",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Noir (11)",
+      "colorFamily": "black",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-11__Cotton_Quick_uni_B1_4f3596a3-4fba-4746-adbe-41dd873896e0.jpg?v=1789373561",
+      "photos": [
+        {
+          "id": "62de1948-efd2-5872-ab2b-caea1447f039",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-11__Cotton_Quick_uni_B2_2421639d-67c1-4092-96f3-e1a3fde44d79.jpg?v=1785233485"
+        },
+        {
+          "id": "669cd8e5-eb99-55b6-8c26-79a63bc890f7",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-11__Cotton_Quick_uni_B4_4de482bd-29a5-482b-bc0d-7a8d336a4488.jpg?v=1785233486"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "9c324e34-fb34-5c07-ad16-93339b8e10f7",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Émeraude (90)",
+      "colorFamily": "green",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-90__Cotton_Quick_uni_B1_90aed404-b1ef-4516-b9ff-9d29bf543c1a.jpg?v=1789375963",
+      "photos": [
+        {
+          "id": "c37423ae-1c21-5a1b-bf4e-38f6a68c4826",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-90__Cotton_Quick_uni_B2_cdf50691-eac7-4579-ac10-f2a8af60aa14.jpg?v=1785235313"
+        },
+        {
+          "id": "d3ca7ed4-0f12-5fdb-a6c2-08f86184b704",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-90__Cotton_Quick_uni_B4_d95fbd91-4ba4-4519-9a00-da9ac1a74b79.jpg?v=1785235314"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "b904c6b6-a64a-5317-a2dd-45e900ce6ce0",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Bleu moyen (126)",
+      "colorFamily": "blue",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-126__Cotton_Quick_uni_B1_1e79fb15-d896-40f8-9163-27bf561df351.jpg?v=1787301147",
+      "photos": [
+        {
+          "id": "7ed342fc-453b-5774-afb0-07d01fe9de2e",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-126__Cotton_Quick_uni_B2_e6eb6297-de41-40c6-bdf6-4ceadb6031a2.jpg?v=1785235701"
+        },
+        {
+          "id": "e1278437-ee20-5f5f-bd10-311ae73ad6b3",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-126__Cotton_Quick_uni_B4_acd5d46d-d2a8-4a20-a7c0-feee6ef4bda3.jpg?v=1785235702"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "6bcfa0aa-06ea-5250-bcda-2908f3875058",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Bleu ciel (127)",
+      "colorFamily": "blue",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-127__Cotton_Quick_uni_B1_7bf74559-735e-439c-a364-5751faeb8935.jpg?v=1789374623",
+      "photos": [
+        {
+          "id": "5231f67d-c15b-5994-b2f8-b8c1e97f841a",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-127__Cotton_Quick_uni_B2_e38f27d8-239d-43f1-ab51-3d028f371124.jpg?v=1785234288"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "eea0880b-259f-5958-b498-8283d76296b6",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Rose (128)",
+      "colorFamily": "pink",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-128__Cotton_Quick_uni_B1_c01935a1-5fff-4227-bf83-832f9aabd3fd.jpg?v=1789370407",
+      "photos": [
+        {
+          "id": "4ef66c8c-21c3-506c-99b5-fd39a65d2a30",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-128__Cotton_Quick_uni_B2_fe7cf02c-a97f-48c8-aaa0-8b9378183ce4.jpg?v=1785231115"
+        },
+        {
+          "id": "ed138412-eae2-5b18-a0a1-1336aa10d574",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-128__Cotton_Quick_uni_B3_cc8f54b3-c0da-487a-9067-c9ef00b1a6e7.jpg?v=1785231116"
+        },
+        {
+          "id": "f14409e6-a92a-5848-ba26-3d3aa8403541",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-128__Cotton_Quick_uni_B4_d4d8f3f7-d4d8-4d33-830c-863cdd8aaae2.jpg?v=1785231117"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "942ca6d2-eeaa-5cd1-a5e2-01cd55a9dd05",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Gris clair (129)",
+      "colorFamily": "gray",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-129__Cotton_Quick_uni_B1_77baed1c-7386-4bd7-aa0e-66d695c08b07.jpg?v=1789372490",
+      "photos": [
+        {
+          "id": "e93cb6da-230f-5766-b88b-bc01eea499bd",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-129__Cotton_Quick_uni_B2_2f709d16-482e-4037-975b-72b57746f71f.jpg?v=1785232719"
+        },
+        {
+          "id": "4652c2b2-9b76-500f-87fa-2674981f648c",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-129__Cotton_Quick_uni_B4_2b4b1d1a-b11f-4a06-9485-fbb59109511f.jpg?v=1785232720"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "1b355af6-23b6-5567-973c-4e8a446cb747",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Violet (130)",
+      "colorFamily": "purple",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-130__Cotton_Quick_uni_B1_e35e0304-0d4c-44ea-b531-85a7e0296236.jpg?v=1787301229",
+      "photos": [
+        {
+          "id": "9e01e29c-636b-5793-99ee-acb082662a55",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-130__Cotton_Quick_uni_B2_069ba534-c343-43a5-96c9-24c71916643b.jpg?v=1785235765"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "9a212c71-976f-590d-809f-694d7211586f",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Jaune (131)",
+      "colorFamily": "yellow",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-131__Cotton_Quick_uni_B1_bccc8942-60bf-4bdd-b182-d140b662b441.jpg?v=1789374502",
+      "photos": [
+        {
+          "id": "618c5cb6-e2c2-5752-888d-df5a6bb69f4c",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-131__Cotton_Quick_uni_B2_dda4d99a-0c17-4d80-8b09-17e594781f41.jpg?v=1785234201"
+        },
+        {
+          "id": "a9e3c2ae-9bfa-539d-b3c1-ba2facca37cd",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-131__Cotton_Quick_uni_B4_ee533852-fda0-4a5f-97be-066b4b92cfec.jpg?v=1785234202"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "7c110d0f-3c22-5bc4-af5a-0dd7e27f3078",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Blanc cassé (132)",
+      "colorFamily": "white",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-132__Cotton_Quick_uni_B1_57acdc43-1e56-437a-bfe1-753e35e1a55d.jpg?v=1789369845",
+      "photos": [
+        {
+          "id": "a4735e0f-deb1-506f-b74c-f2f8df0dda8a",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-132__Cotton_Quick_uni_B2_8039a1d2-9a32-4c0a-a517-b3a077c47350.jpg?v=1785230680"
+        },
+        {
+          "id": "851c645b-7bc6-5853-9177-ea0a7e81ec41",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-132__Cotton_Quick_uni_B4_f321518a-2975-4814-bb22-48250fdd28b0.jpg?v=1785230682"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "8d385a21-b6f0-5156-a45f-d6466d18ef6c",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Rose clair (133)",
+      "colorFamily": "pink",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-133__Cotton_Quick_uni_B1_281c4645-f2a7-4353-9077-fd92be0e2383.jpg?v=1789371985",
+      "photos": [
+        {
+          "id": "92c8c1b3-44d9-561b-b957-3296b5a14124",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-133__Cotton_Quick_uni_B2_16b08a40-8fb3-42c0-a600-0b2de8af100b.jpg?v=1785232331"
+        },
+        {
+          "id": "c3c97d0c-d57b-5d78-a952-847dce59171b",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-133__Cotton_Quick_uni_B4_1323a58f-8eac-48fd-b692-e9655348db32.jpg?v=1785232332"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "b123d75e-cb50-5b1c-a440-3739287a1be0",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Abricot (134)",
+      "colorFamily": "orange",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-134__Cotton_Quick_uni_B1_e75603ce-e71d-45f0-9432-84ce3b37515e.jpg?v=1789376366",
+      "photos": [
+        {
+          "id": "1c266df7-e774-55ad-8199-23cdce8cb0d6",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-134__Cotton_Quick_uni_B2_d6d7fff5-5791-40c3-a20a-46fee2f7ab6d.jpg?v=1785235629"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "c3578499-043b-5f89-b52b-e45d3cb71eb4",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Bleu marine (135)",
+      "colorFamily": "blue",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-135__Cotton_Quick_uni_B1_19b28c6b-e314-4d21-aac8-d6ddd9318307.jpg?v=1789375545",
+      "photos": [
+        {
+          "id": "ba677522-aab1-5da5-829e-6eafbccf38d5",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-135__Cotton_Quick_uni_B2_c061baab-567e-4aa2-a243-c58a46b8d04a.jpg?v=1785234986"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "108b154c-be97-5d50-9b0e-a4f24e607e82",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Bleu aquatique (136)",
+      "colorFamily": "blue",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-136__Cotton_Quick_uni_B1_8ad4d45d-54b8-4dce-b692-e8a34d706989.jpg?v=1789370232",
+      "photos": [
+        {
+          "id": "ba4be40e-6162-5d85-b638-a40796b1b04f",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-136__Cotton_Quick_uni_B2_a0650580-2858-45e3-8760-e89d1d0e3705.jpg?v=1785230974"
+        },
+        {
+          "id": "ed40baca-bc9c-5989-bd25-22108078d391",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-136__Cotton_Quick_uni_B4_4313b033-b97f-4fe7-8e1a-4c3df94d7a0a.jpg?v=1785230975"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "22902436-d542-56d9-a40a-4e6a1912590c",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Gris-bleu (137)",
+      "colorFamily": "gray",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-137__Cotton_Quick_uni_B1_f099a8ca-80cd-4a85-b47e-981837688fa3.jpg?v=1789371542",
+      "photos": [
+        {
+          "id": "d9d4130b-b573-5388-9bbe-59115910fb68",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-137__Cotton_Quick_uni_B2_c1bea079-9308-4ebf-8a3f-b41b9c06d263.jpg?v=1785231974"
+        },
+        {
+          "id": "c48a6d8a-c051-55bd-9dac-d9fab956816c",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-137__Cotton_Quick_uni_B4_c1460f68-7a8d-44f5-a04f-e799e80b8a14.jpg?v=1785231975"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "84c98093-84ad-5941-86ff-e2dc87415175",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Jaune maïs (138)",
+      "colorFamily": "yellow",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-138__Cotton_Quick_uni_B1_b5ba60ea-7532-434e-8236-8adcd755e1f8.jpg?v=1789376096",
+      "photos": [
+        {
+          "id": "351aa31f-a00b-561e-bed3-05daaa9216bd",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-138__Cotton_Quick_uni_B2_1218782c-df13-4d9c-a848-f7c9a3b22e4b.jpg?v=1785235423"
+        },
+        {
+          "id": "9511561a-3b9d-5688-b392-bcefc3c169b8",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-138__Cotton_Quick_uni_B4_4be62c96-c893-4ef3-a85c-a1071e34594e.jpg?v=1785235424"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "e2914491-9fe7-5f67-b318-97ad3645a88c",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Beige (139)",
+      "colorFamily": "brown",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-139__Cotton_Quick_uni_B1_98ff0626-9622-44e9-a261-103ec2746304.jpg?v=1789373648",
+      "photos": [
+        {
+          "id": "47bc841a-7705-5571-96dc-64573117be50",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-139__Cotton_Quick_uni_B2_4f7a5d7d-1485-48ef-bbe5-d8777539223e.jpg?v=1785233549"
+        },
+        {
+          "id": "6b434905-5dcf-544f-8007-155b5f0ad3a3",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-139__Cotton_Quick_uni_B4_bfd5ba16-ce0c-487f-91d4-aba409bc8653.jpg?v=1785233550"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "17281592-43a7-56aa-9237-02012c3e2352",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Hellolive (140)",
+      "colorFamily": "green",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-140__Cotton_Quick_uni_B1_cec0269e-8d2d-4eb1-9b66-3b210da42477.jpg?v=1789375925",
+      "photos": [
+        {
+          "id": "4b547f5f-bba9-5f8c-b2dd-ede51c71b9c9",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-140__Cotton_Quick_uni_B2_4fbf22e1-29a8-4d43-b228-313700e22a1f.jpg?v=1785235282"
+        },
+        {
+          "id": "fa27bc4b-5735-51a7-895f-f3bb8beed7d3",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-140__Cotton_Quick_uni_B4_d8ad3862-5878-4ab9-b002-d34ac97f5cbe.jpg?v=1785235282"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "ccf4e01c-947c-5479-ac09-ae094b8ce46f",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Bleu ciel (141)",
+      "colorFamily": "blue",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-141__Cotton_Quick_uni_B1_215599c2-7c5c-47fe-90c5-de216d6e76ee.jpg?v=1789373957",
+      "photos": [
+        {
+          "id": "db15cdbc-ed84-5103-82ef-a97f6c1749e5",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-141__Cotton_Quick_uni_B2_bb21979d-c0c2-4ef0-b190-fcd5b77c98a0.jpg?v=1785233795"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "94f4b500-8792-5106-bbc4-2b0b3793ed73",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Lavande (142)",
+      "colorFamily": "purple",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-142__Cotton_Quick_uni_B1_1e0b8a90-18c5-416e-b73d-af44906d93b8.jpg?v=1789371406",
+      "photos": [
+        {
+          "id": "b1b48cf6-21de-5f19-9b1b-ce6590751cc4",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-142__Cotton_Quick_uni_B2_9ed4fb4d-6569-47d7-aad1-498c450f6ac2.jpg?v=1785231871"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "38ac4040-7675-5f23-9eac-1030e29296bd",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Essence (143)",
+      "colorFamily": "blue",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-143__Cotton_Quick_uni_B1_5971adf2-a00e-4265-bac9-7c11044dccd9.jpg?v=1789372328",
+      "photos": [
+        {
+          "id": "aac71e3e-e051-5e90-97d0-226ab2752323",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-143__Cotton_Quick_uni_B2_872ecabd-1555-48e7-a5c2-4cac04945787.jpg?v=1785232591"
+        },
+        {
+          "id": "5af16275-e036-5a31-862a-ba416acbba3d",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-143__Cotton_Quick_uni_B4_cbaff022-06f9-4574-a214-279b42de3728.jpg?v=1785232591"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "df5cf107-41cc-50e7-a2e8-153cf31fe9ec",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Vert clair (144)",
+      "colorFamily": "green",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-144__Cotton_Quick_uni_B1_16620878-a504-4195-b8a8-c6e66c0a838c.jpg?v=1789376267",
+      "photos": [
+        {
+          "id": "9432b8d0-3056-565f-a865-fb936a948ffc",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-144__Cotton_Quick_uni_B2_fb4939dc-862e-4d37-9e54-5d3dea026fe6.jpg?v=1785235551"
+        },
+        {
+          "id": "7942d940-79c4-5784-82e0-e58644979747",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-144__Cotton_Quick_uni_B4_c96b12c4-254a-4c16-aaee-371bb054b193.jpg?v=1785235552"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "e3fa2b41-e9ca-546a-99ba-b3b88a6e4a80",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Bleu foncé (145)",
+      "colorFamily": "blue",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-145__Cotton_Quick_uni_B1_dd5f4b8a-7940-4d5c-9ebd-928d0e666ab8.jpg?v=1789373432",
+      "photos": [
+        {
+          "id": "4cfb534c-6956-53f8-b4f9-0bade171ed11",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-145__Cotton_Quick_uni_B2_e67db302-350d-41be-95c9-54f2e5c04291.jpg?v=1785233384"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "3d717de5-f200-5b94-a98f-28644778b866",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Mandarine (146)",
+      "colorFamily": "orange",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-146__Cotton_Quick_uni_B1_ffd0b5ea-ad76-4e9f-aaff-c256e24310eb.jpg?v=1789370389",
+      "photos": [
+        {
+          "id": "ae32ea8d-c2d4-5dc9-bd98-d42069540e6e",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-146__Cotton_Quick_uni_B2_3720bb21-1801-4540-9aa8-3834bbfa1394.jpg?v=1785231102"
+        },
+        {
+          "id": "6f9e0562-5645-5b24-a987-746bf8bde84f",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-146__Cotton_Quick_uni_B4_d78887f0-4513-4717-b3fd-c257cb4b3ff8.jpg?v=1785231103"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "29eb3632-21f7-5798-878b-0a17a4123a7a",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Rouge (147)",
+      "colorFamily": "red",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-147__Cotton_Quick_uni_B1_0591f628-7b9a-4593-9e6b-d2e03fe8faca.jpg?v=1789372473",
+      "photos": [
+        {
+          "id": "523dd811-5c33-5895-8d95-b7a55ccac6f2",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-147__Cotton_Quick_uni_B2_0fffc334-700d-4aa5-9295-b7ddd336a119.jpg?v=1785232704"
+        },
+        {
+          "id": "f4000288-1772-5565-865a-046825f7df37",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-147__Cotton_Quick_uni_B4_d3801836-7c5a-40dc-b400-931313b38a35.jpg?v=1785232705"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "9f51ddda-9188-5698-94af-15353e393af0",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Bleu ciel (148)",
+      "colorFamily": "blue",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-148__Cotton_Quick_uni_B1_536d3a11-2484-4b7d-86c3-cbdfc9b089a9.jpg?v=1784037687",
+      "photos": [
+        {
+          "id": "ead22d00-8c1c-572f-80cd-e69ce001250b",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-148__Cotton_Quick_uni_B2_01eeca3a-b8e8-4a72-a400-9357baa851ca.jpg?v=1785235691"
+        },
+        {
+          "id": "03920f71-0329-554e-bd9a-f1432a4d9ebc",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-148__Cotton_Quick_uni_B4_6f1621e2-3e45-4d02-8822-5c32042aafb6.jpg?v=1785235692"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "952c6425-e901-5fe2-894f-bb7cd287aef5",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Nu (149)",
+      "colorFamily": "brown",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-149__Cotton_Quick_uni_B1_5835a4c7-6f0f-4e8d-a2ad-bcc59dea4125.jpg?v=1789374587",
+      "photos": [
+        {
+          "id": "4c526967-719e-5b24-a43a-2beebbd78f64",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-149__Cotton_Quick_uni_B2_f46fc001-959e-4909-993d-72d87d39524b.jpg?v=1785234265"
+        },
+        {
+          "id": "843028f5-c949-5eee-a7a5-405348f45c8e",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-149__Cotton_Quick_uni_B4_344dc229-2d8f-4ac7-9a4a-32e9f3e783c7.jpg?v=1785234265"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "fbd2344d-2e60-53be-b9e1-912f0feae207",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Gris clair (150)",
+      "colorFamily": "gray",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-150__Cotton_Quick_uni_B1_85602635-2ea4-479d-b45e-6f7a4dad8b8e.jpg?v=1789370597",
+      "photos": [
+        {
+          "id": "1a1d1314-29f7-5896-a30a-6da22365cf57",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-150__Cotton_Quick_uni_B2_8b170879-e646-49c1-8d13-6a7617798611.jpg?v=1785231257"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "584a3fd6-8e23-5813-994b-80a987da142d",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Gris moyen (151)",
+      "colorFamily": "gray",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-151__Cotton_Quick_uni_B1_e7b549f3-bf56-4c2c-ac82-600c496a3762.jpg?v=1789373183",
+      "photos": [
+        {
+          "id": "01897213-02dc-5a41-9a6b-056881d21127",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-151__Cotton_Quick_uni_B2_56576b0f-dd27-4864-8f4b-317fee29f010.jpg?v=1785233215"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "1a3733f1-e1c3-5735-9cf7-d5e30ad06a9a",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Jaune pastel (152)",
+      "colorFamily": "yellow",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-152__Cotton_Quick_uni_B1_cdff6462-2aaa-453b-883e-1a1e9df0a547.jpg?v=1789375662",
+      "photos": [
+        {
+          "id": "68c1c6e9-9a91-533f-a71e-11b295977c21",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-152__Cotton_Quick_uni_B2_b5113189-6b5f-4efb-b52a-87452b3494db.jpg?v=1785235073"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "7241ce89-5fc2-5d80-b0a8-cd9e2a04c265",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Carotte (153)",
+      "colorFamily": "orange",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-153__Cotton_Quick_uni_B1_b2d716ac-7d58-4058-91c5-471c11b10dce.jpg?v=1789375205",
+      "photos": [
+        {
+          "id": "6f7087ea-0264-52e1-bc14-bf492523b855",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-153__Cotton_Quick_uni_B2_c5efcbcf-0cfe-4c92-9bc7-5b83fa416ddb.jpg?v=1785234730"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "597da0fd-ba1c-586a-bb41-3a53399bbee5",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Bordeaux (154)",
+      "colorFamily": "red",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-154__Cotton_Quick_uni_B1_79d5aff0-bde5-4b4a-a50e-18520583bbd6.jpg?v=1789370486",
+      "photos": [
+        {
+          "id": "758893b0-5fad-5147-8bc9-0288a80d826c",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-154__Cotton_Quick_uni_B2_04e63174-f42c-4254-9472-8ba822e20a59.jpg?v=1785231172"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "1f9dc699-3b22-5c68-9cb2-67c6c72e5f17",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Bordeaux (155)",
+      "colorFamily": "red",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-155__Cotton_Quick_uni_B1_5adfeee9-18ce-411b-b403-817ebe42aeb5.jpg?v=1789373332",
+      "photos": [
+        {
+          "id": "c32b4a67-e22f-50d0-8a39-d7b3d2f4801b",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-155__Cotton_Quick_uni_B2_dabba9eb-98ce-4f07-8415-9cff05c0996a.jpg?v=1785233311"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "0d7ce2a6-43c9-5a8d-b43d-814468996b94",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Rouge feu (156)",
+      "colorFamily": "red",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-156__Cotton_Quick_uni_B1_65de9325-6e94-476d-a764-a49132607435.jpg?v=1789376152",
+      "photos": [
+        {
+          "id": "997cde85-bfe7-5944-95f0-c2ae8fed6cfc",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-156__Cotton_Quick_uni_B2_e7f12ae2-7deb-45db-a8f6-19e339e6bfe5.jpg?v=1785235468"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "b537fb36-c6ec-5581-b957-0dd8a553ca67",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Melon (157)",
+      "colorFamily": "orange",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-157__Cotton_Quick_uni_B1_c0235608-0e74-49e8-96b9-928e94b92747.jpg?v=1789374952",
+      "photos": [
+        {
+          "id": "412de622-f9da-50d9-b12d-1e6c81a684e6",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-157__Cotton_Quick_uni_B2_af38ec1d-39b4-4bdd-b9e3-dfe39e023157.jpg?v=1785234533"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "ee2e04c6-9a98-59a0-a4ce-2ad007a9825e",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Mauve (158)",
+      "colorFamily": "purple",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-158__Cotton_Quick_uni_B1_8e33cfe3-d431-4c24-961f-046c7457067f.jpg?v=1789370264",
+      "photos": [
+        {
+          "id": "bde9f5ea-c356-54d3-a397-a99ada738f94",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-158__Cotton_Quick_uni_B2_873d8125-23d6-4f1e-ac27-71d463a176cd.jpg?v=1785231002"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "bad4769f-3bae-56d1-af02-e83cc04e507b",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Vieux rose (159)",
+      "colorFamily": "pink",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-159__Cotton_Quick_uni_B1_fe8e28e3-8010-4829-ba21-f55d0411adab.jpg?v=1789372688",
+      "photos": [
+        {
+          "id": "894cdc9f-39c8-5141-979d-e0cefee1437c",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-159__Cotton_Quick_uni_B2_c1f19abb-4637-4499-98dc-5014ecf308a4.jpg?v=1785232874"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "26869514-def3-53d6-8e53-c193e0a3dcae",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Lilas (160)",
+      "colorFamily": "purple",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-160__Cotton_Quick_uni_B1_42908f04-d361-4405-9d98-373b8cb9e185.jpg?v=1789374928",
+      "photos": [
+        {
+          "id": "fdedc220-5a54-5086-b939-97fa79e7546e",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-160__Cotton_Quick_uni_B2_f289a67d-e3b7-491c-ac76-225234a6560e.jpg?v=1785234514"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "28bb521b-e68f-54f5-884a-9a565ece8cd4",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Aubergine (161)",
+      "colorFamily": "purple",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-161__Cotton_Quick_uni_B1_ffee0645-83bc-4dad-a167-1cb6bac3a62f.jpg?v=1789376118",
+      "photos": [
+        {
+          "id": "6328c281-f385-5a92-b929-73b093dc2db4",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-161__Cotton_Quick_uni_B2_79a365b6-9764-464b-a730-79a7c47ecdf1.jpg?v=1785235442"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "162c6a83-ff6a-5138-be0c-e06c343dd541",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Bleu pâle (162)",
+      "colorFamily": "blue",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-162__Cotton_Quick_uni_B1_f9d8b93a-eabd-4cb1-ac20-cadede4292e6.jpg?v=1789373317",
+      "photos": [
+        {
+          "id": "b987b79f-9de2-53fb-b46b-d92e611e1b19",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-162__Cotton_Quick_uni_B2_c2157f65-9a7a-4eff-b517-444ecdcbc222.jpg?v=1785233301"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "626b5dc5-b535-5aff-be20-9d277e414232",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Océan (163)",
+      "colorFamily": "blue",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-163__Cotton_Quick_uni_B1_d325bb29-6aa9-41ff-9aaa-0239416122d0.jpg?v=1789370474",
+      "photos": [
+        {
+          "id": "6223748d-1e1b-5e63-9333-9687968dfe2e",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-163__Cotton_Quick_uni_B2_5757b03b-ac69-48be-b661-dd46c2d70b86.jpg?v=1785231164"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "9591ca4c-d0b4-5f58-8739-4328d14c514b",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Vert clair (164)",
+      "colorFamily": "green",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-164__Cotton_Quick_uni_B1_b6bd788e-8ecf-41fc-9833-53a1e645c2b5.jpg?v=1789375208",
+      "photos": [
+        {
+          "id": "e317b78a-7d3f-5702-b134-48231fa16cbf",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-164__Cotton_Quick_uni_B2_11b33675-7a4c-4164-81a3-f46f7b37a02f.jpg?v=1785234734"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "77218fb9-4a96-5f99-9a78-05cb9eb87dea",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Sauge (165)",
+      "colorFamily": "green",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-165__Cotton_Quick_uni_B1_9f38cb82-a9a0-4386-b9b0-ba81f8eae706.jpg?v=1789375685",
+      "photos": [
+        {
+          "id": "17497bcf-7709-559f-87de-6aed89f1ddf1",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-165__Cotton_Quick_uni_B2_fd13cd95-03f5-49e6-adfe-801e99be6c8c.jpg?v=1785235093"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "319504f2-0891-5ae0-8794-7e15843641d4",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Mousse (166)",
+      "colorFamily": "green",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-166__Cotton_Quick_uni_B1_44da8eee-cf1a-4cbb-a64e-e35a162620e3.jpg?v=1789373199",
+      "photos": [
+        {
+          "id": "fef2b0e0-54be-58c4-b235-579e8d681a7c",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-166__Cotton_Quick_uni_B2_ef00423c-fac7-46c6-a710-01e2026c2475.jpg?v=1785233225"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "2ff178b5-3cfd-5044-b931-8abeede97e14",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Vert-gris (167)",
+      "colorFamily": "green",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-167__Cotton_Quick_uni_B1_81173896-9e9a-4b68-925d-4ba74387d538.jpg?v=1789370611",
+      "photos": [
+        {
+          "id": "e8d83d00-6838-5790-abd7-4e8c5712ad6f",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-167__Cotton_Quick_uni_B2_d8b80f7c-aac9-4007-a1b9-b7db4a80a3ae.jpg?v=1785231268"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "b6c8ce32-339b-51d0-b38e-0cdb63ae8a69",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Noir-vert (168)",
+      "colorFamily": "green",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-168__Cotton_Quick_uni_B1_1bf169a0-a927-44f9-8366-137205a32c96.jpg?v=1789375463",
+      "photos": [
+        {
+          "id": "6ec91df1-343f-5c5b-a090-30adda5f172d",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-168__Cotton_Quick_uni_B2_c0d6ac52-ddec-43f4-b425-0755f924be89.jpg?v=1785234928"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "531ca1fa-004d-594d-b697-b097a8a1bf35",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Vert sapin (169)",
+      "colorFamily": "green",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-169__Cotton_Quick_uni_B1_ea66a109-5b66-4c72-af0b-062b49927021.jpg?v=1787301216",
+      "photos": [
+        {
+          "id": "2e3f258f-1a30-5da2-9ace-d103c524cb52",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-169__Cotton_Quick_uni_B2_87bd5ff2-d52f-457b-aa0c-7f88fd9dc502.jpg?v=1785235754"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "e2202940-de03-5b50-ae2b-283edb0a69ca",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Vert pomme (170)",
+      "colorFamily": "green",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-170__Cotton_Quick_uni_B1_3c9eaf76-fcd2-4c9b-9093-e99eafd08fe3.jpg?v=1789372480",
+      "photos": [
+        {
+          "id": "e8078246-f3a4-5f46-a4d5-cf02b7863462",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-170__Cotton_Quick_uni_B2_a8561282-16f1-4cbc-8cd8-7b22a535485e.jpg?v=1785232710"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "2dc71a4a-3ddc-5a14-b19e-4bcc4ae78efa",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Coquille d'œuf (171)",
+      "colorFamily": "white",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-171__Cotton_Quick_uni_B1_380cf363-db84-4239-8e6c-202c885263fc.jpg?v=1789371293",
+      "photos": [
+        {
+          "id": "8a25397c-c337-5974-ba1c-1400dd11b440",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-171__Cotton_Quick_uni_B2_675d8e72-7017-43d0-953e-50c8d602861e.jpg?v=1785231788"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "2826cafd-a420-58d0-a287-4ea9e104e6c2",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Laiton (172)",
+      "colorFamily": "yellow",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-172__Cotton_Quick_uni_B1_ef1393a7-16ff-4e67-a9c7-274994ac2efa.jpg?v=1789373476",
+      "photos": [
+        {
+          "id": "471b156b-6ba8-58f5-b881-71764a75cf63",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-172__Cotton_Quick_uni_B2_777b8934-b0ba-4831-a382-040a78de9cf5.jpg?v=1785233419"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "0f11ecaa-6f43-529d-9036-492cc32dc9b0",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Café (173)",
+      "colorFamily": "brown",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-173__Cotton_Quick_uni_B1_b7e82836-6bfa-428e-9e50-e7cab7ee5c63.jpg?v=1787301923",
+      "photos": [],
+      "notes": null
+    },
+    {
+      "id": "7a883e5e-96f1-5e57-8da4-d083d078ecc0",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Quartz rose (174)",
+      "colorFamily": "pink",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-174__Cotton_Quick_uni_B1_8d2ebf33-ba0e-4f76-ad19-a5eb9ed2b327.jpg?v=1789372319",
+      "photos": [
+        {
+          "id": "d68d6545-f0ad-534f-b1d8-bd01c97d679c",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-174__Cotton_Quick_uni_B2_ee8c99c3-7f77-4b23-92d1-6682d4b873d2.jpg?v=1785232582"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "b369fc3a-24c1-514f-8f6f-d2dcc9a6cc27",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Bronze (175)",
+      "colorFamily": "brown",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-175__Cotton_Quick_uni_B1_66d89682-f037-4b35-8182-9ecf68192332.jpg?v=1789371392",
+      "photos": [
+        {
+          "id": "94c8ebfc-a746-5d47-a708-8d13115cb543",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-175__Cotton_Quick_uni_B2_fae6fe1c-6454-443e-8476-85d6850ac0bd.jpg?v=1785231861"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "98a499b8-826b-5935-ac85-b71444055537",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Rouille (176)",
+      "colorFamily": "orange",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-176__Cotton_Quick_uni_B1_27ded48b-7452-4474-a338-1c1fdf219418.jpg?v=1789373906",
+      "photos": [
+        {
+          "id": "459dd73c-e918-5db0-8496-badacae74b78",
+          "url": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-176__Cotton_Quick_uni_B2_d51b932a-056a-40b7-8bc4-ccf35d4d18b5.jpg?v=1785233755"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "18dca10d-8706-5e12-a1d0-711441b4fac0",
+      "yarnId": "83967d56-f13a-53ad-ae86-e026ce761eec",
+      "name": "Curry (177)",
+      "colorFamily": "yellow",
+      "exactColor": null,
+      "coverPhoto": "https://cdn.shopify.com/s/files/1/0953/4560/7003/files/c865-177__Cotton_Quick_uni_B1_aacceb06-6557-4b36-9f6b-d6882f1b60bc.jpg?v=1787301702",
+      "photos": [],
+      "notes": null
+    }
+  ]
+}

@@ -12,6 +12,8 @@
     "auth:migration": "node --env-file-if-exists=.env scripts/generate-auth-migration.ts",
     "catalog:scrape:phildar": "node scripts/scrape-phildar-catalog.ts Phildar",
     "catalog:scrape:pingouin": "node scripts/scrape-phildar-catalog.ts Pingouin",
+    "catalog:scrape:gruendl": "node scripts/scrape-gruendl-catalog.ts",
+    "catalog:scrape:rico-design": "node scripts/scrape-rico-design-catalog.ts",
     "catalog:seed": "node --env-file-if-exists=.env scripts/seed-catalogs.ts"
   },
   "dependencies": {
