@@ -80,11 +80,11 @@ export const YarnCard = ({ item, focused, onEdit, onOutcome }: YarnCardProps) =>
   const { yarn, brandName, skeinCount } = item;
   const ref = useRef<HTMLElement>(null);
   const swatchesId = useId();
-  // Open by default; `toggled` keeps the first render from animating.
-  const [expanded, setExpanded] = useState(true);
-  const [toggled, setToggled] = useState(false);
   // A search that matches colorways shows them, even on a collapsed card.
   const hits = item.matchedColorwayIds.join();
+  // Closed by default; `toggled` keeps the first render from animating.
+  const [expanded, setExpanded] = useState(hits !== "");
+  const [toggled, setToggled] = useState(false);
   const [seenHits, setSeenHits] = useState(hits);
   if (hits !== seenHits) {
     setSeenHits(hits);
