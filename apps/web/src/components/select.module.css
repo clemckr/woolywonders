@@ -1,0 +1,251 @@
+/* Field: same box as a text Field, so a form reads as one set. */
+.trigger {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  padding: 0 var(--space-3) 0 var(--space-4);
+  font: var(--type-body);
+  color: var(--ink);
+  text-align: start;
+  background: var(--surface-raised);
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: border-color var(--duration-control) var(--ease-out);
+
+  &:hover {
+    border-color: var(--ink-muted);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+    border-color: var(--primary);
+  }
+
+  &[data-popup-open] {
+    border-color: var(--primary);
+  }
+
+  &[data-invalid] {
+    border-color: var(--danger);
+  }
+
+  &[data-disabled] {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+}
+
+.sm {
+  height: 44px;
+  padding-left: var(--space-3);
+  font: 400 15px/20px var(--font-sans);
+}
+
+.value {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+
+  &[data-placeholder] {
+    color: var(--ink-faint);
+  }
+}
+
+.label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Searchable: the field is an input group; it takes the states its input carries. */
+.search {
+  cursor: text;
+
+  &:focus-within {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+    border-color: var(--primary);
+  }
+
+  &:has([data-popup-open]) {
+    border-color: var(--primary);
+  }
+
+  &:has(> [data-invalid]) {
+    border-color: var(--danger);
+  }
+
+  &:has(> [data-disabled]) {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  outline: 0;
+
+  &::placeholder {
+    color: var(--ink-faint);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.chevron {
+  flex: none;
+  display: grid;
+  padding: 0;
+  color: var(--ink-muted);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: transform var(--duration-control) var(--ease-out);
+
+  [data-popup-open] > &,
+  &[data-popup-open] {
+    transform: rotate(180deg);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* List */
+.positioner {
+  z-index: 50;
+  outline: 0;
+}
+
+.popup {
+  box-sizing: border-box;
+  min-width: var(--anchor-width);
+  max-width: calc(100vw - var(--space-4));
+  color: var(--ink);
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-2);
+  outline: 0;
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--duration-control) var(--ease-out),
+    transform var(--duration-control) var(--ease-out);
+
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.list {
+  box-sizing: border-box;
+  max-height: min(var(--available-height), 360px);
+  padding: var(--space-1);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: var(--space-1);
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  font: var(--type-body);
+  border-radius: var(--radius-sm);
+  outline: 0;
+  cursor: pointer;
+  user-select: none;
+  scroll-margin-block: var(--space-1);
+
+  &[data-highlighted] {
+    background: var(--surface-sunken);
+  }
+
+  &[data-selected] {
+    color: var(--primary-ink);
+    font-weight: 600;
+  }
+
+  &[data-disabled] {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+}
+
+.text {
+  flex: 1;
+  display: grid;
+  min-width: 0;
+}
+
+.description {
+  font: var(--type-small);
+  color: var(--ink-muted);
+}
+
+.check {
+  flex: none;
+  display: grid;
+  color: var(--primary-ink);
+}
+
+.list > * + .group {
+  margin-top: var(--space-1);
+  padding-top: var(--space-1);
+  border-top: 1px solid var(--line);
+}
+
+.empty:not(:empty) {
+  padding: var(--space-4);
+  font: var(--type-small);
+  color: var(--ink-muted);
+}
+
+.groupLabel {
+  padding: var(--space-2) var(--space-3) var(--space-1);
+  font: var(--type-label);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* Lead: a color sample */
+.swatch {
+  flex: none;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  object-fit: cover;
+  border-radius: var(--radius-pill);
+  box-shadow: inset 0 0 0 1px light-dark(rgb(34 22 45 / 0.18), rgb(255 255 255 / 0.22));
+}
+
+.none {
+  border: 1.5px dashed var(--line-strong);
+  box-shadow: none;
+}

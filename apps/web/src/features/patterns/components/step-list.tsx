@@ -2,6 +2,7 @@ import type {
   PatternAnalysis,
   PatternId,
   PatternLine,
+  PatternSource,
   Resource,
   ResourceId,
   StepError,
@@ -15,6 +16,7 @@ import {
   MAX_SECTION_COUNT,
   MAX_SECTION_IMAGES,
   MAX_TEXT_LENGTH,
+  suggestNextSteps,
 } from "@woolywonders/core";
 import { Option } from "effect";
 import { useId, useRef, useState } from "react";
@@ -189,6 +191,8 @@ const usePalette = ({ yarns, aliases }: PatternDraft, analysis: PatternAnalysis)
 
 interface StepListProps {
   draft: PatternDraft;
+  /** The draft as core reads it, the one `analysis` was worked out from. */
+  source: PatternSource;
   analysis: PatternAnalysis;
   onChange: (lines: ReadonlyArray<PatternLine>) => void;
   /** The saved Pattern's id and Resources, which Sections pick their images from. */
@@ -199,7 +203,7 @@ interface StepListProps {
  * The Pattern's Sections and Steps: one compact row per Step, its label and Stitch count worked
  * out, and under the Step being written the palette of what it can contain.
  */
-export const StepList = ({ draft, analysis, onChange, pattern }: StepListProps) => {
+export const StepList = ({ draft, source, analysis, onChange, pattern }: StepListProps) => {
   const { t } = useTranslation();
   const id = useId();
   const { lines } = draft;
@@ -258,6 +262,16 @@ export const StepList = ({ draft, analysis, onChange, pattern }: StepListProps) 
     setExplained(entry);
     focus(step.id, next.caret);
     return next.caret;
+  };
+  // A Step the same as the one before is that Step once more: its Repeat goes up instead.
+  const repeatPrevious = (empty: Step, previous: Step) => {
+    const repeated = { ...previous, repeat: Math.min(previous.repeat + 1, MAX_REPEAT) };
+    onChange(
+      lines.flatMap((other) =>
+        other.id === empty.id ? [] : [other.id === previous.id ? repeated : other],
+      ),
+    );
+    focus(previous.id, previous.text.length);
   };
   // Whether Tab completed something; otherwise it moves the focus as usual.
   const onTab = (step: Step, matches: ReadonlyArray<Entry>) => {
@@ -421,6 +435,31 @@ export const StepList = ({ draft, analysis, onChange, pattern }: StepListProps) 
           const isActive = active === line.id;
           const matches = isActive ? matchesOf(line.text.slice(0, caret), entries) : [];
           const shown = explained ?? matches[0];
+          // What an empty Step could be, worked out from the Steps before it.
+          // They stay once the Step is written, to swap it for another; Tab takes one only while
+          // the Step is empty, since it completes abbreviations after that.
+          const suggestions = isActive ? suggestNextSteps(source, index) : [];
+          const empty = line.text.trim() === "";
+          // The ones that fill the Step, whole: Tab cycles through them as it does through matches.
+          const offers = suggestions.flatMap((suggestion) =>
+            suggestion.repeatsPrevious
+              ? []
+              : [
+                  {
+                    count: suggestion.count,
+                    entry: {
+                      insert: suggestion.text,
+                      meaning: t(`patterns.palette.suggestions.${suggestion.kind}`),
+                      // No space after it: the Step is whole.
+                      caretOffset: suggestion.text.length,
+                    } satisfies Entry,
+                  },
+                ],
+          );
+          // Only for an empty Step: it takes the Step away.
+          const again = empty && suggestions.find((suggestion) => suggestion.repeatsPrevious);
+          const previous =
+            again && lines.slice(0, index).findLast((other) => other.kind === "step");
           const labelId = `${id}-${line.id}-label`;
           const errorId = `${id}-${line.id}-error`;
           return (
@@ -460,7 +499,14 @@ export const StepList = ({ draft, analysis, onChange, pattern }: StepListProps) 
                   if (event.key === "Enter") add(newStep(), index);
                   // Escape ends the Tab cycle, so that Tab moves on.
                   if (event.key === "Escape") setCompletion(undefined);
-                  if (event.key === "Tab" && !event.shiftKey && onTab(line, matches))
+                  if (
+                    event.key === "Tab" &&
+                    !event.shiftKey &&
+                    onTab(
+                      line,
+                      empty && offers.length > 0 ? offers.map(({ entry }) => entry) : matches,
+                    )
+                  )
                     event.preventDefault();
                 }}
               />
@@ -502,6 +548,48 @@ export const StepList = ({ draft, analysis, onChange, pattern }: StepListProps) 
               <StepErrors id={errorId} errors={errors} text={line.text} />
               {isActive && (
                 <div className={styles.palette}>
+                  {suggestions.length > 0 && (
+                    <div className={styles.paletteGroup}>
+                      <span className={styles.paletteName}>
+                        {t("patterns.palette.groups.next")}
+                      </span>
+                      {offers.map(({ count, entry }, place) => (
+                        <button
+                          key={entry.insert}
+                          type="button"
+                          className={styles.paletteItem}
+                          onMouseDown={(event) => event.preventDefault()}
+                          data-next={(empty && place === 0) || undefined}
+                          title={entry.meaning}
+                          // In place of whatever the Step holds.
+                          onClick={() => put(line, entry, { text: "", caret: 0 })}
+                        >
+                          {entry.insert}{" "}
+                          <span className={styles.chip}>
+                            {t("patterns.editor.count", { count })}
+                          </span>
+                        </button>
+                      ))}
+                      {/* Last, and not for Tab: it takes the Step away, which Tab could not swap. */}
+                      {again && previous && (
+                        <button
+                          type="button"
+                          className={styles.paletteItem}
+                          onMouseDown={(event) => event.preventDefault()}
+                          title={t("patterns.palette.suggestions.againTitle")}
+                          onClick={() => repeatPrevious(line, previous)}
+                        >
+                          {t("patterns.palette.suggestions.again", {
+                            text: again.text,
+                            repeat: Math.min(previous.repeat + 1, MAX_REPEAT),
+                          })}{" "}
+                          <span className={styles.chip}>
+                            {t("patterns.editor.count", { count: again.count })}
+                          </span>
+                        </button>
+                      )}
+                    </div>
+                  )}
                   {groups.map((group) => (
                     <div key={group.name} className={styles.paletteGroup}>
                       <span className={styles.paletteName}>{group.name}</span>
@@ -536,7 +624,13 @@ export const StepList = ({ draft, analysis, onChange, pattern }: StepListProps) 
                         <strong>{shown.insert}</strong> {shown.meaning}
                       </>
                     ) : (
-                      <span className={styles.muted}>{t("patterns.palette.hint")}</span>
+                      <span className={styles.muted}>
+                        {t(
+                          empty && offers.length > 0
+                            ? "patterns.palette.suggestHint"
+                            : "patterns.palette.hint",
+                        )}
+                      </span>
                     )}
                   </p>
                 </div>

@@ -706,3 +706,34 @@ describe("10. bobble washcloth, a stitch the pattern defines", () => {
     ).toEqual([]);
   });
 });
+
+describe("11. amigurumi legs joined into a body", () => {
+  it("counts the round that joins both legs", () => {
+    expect(
+      mismatches({
+        aliases: [{ name: "bridge", works: 0, makes: 1 }],
+        lines: [
+          "Right leg",
+          ["MR, 6 sc in MR", 1, 6, "round 1"],
+          ["inc around", 1, 12, "round 2"],
+          ["sc around", 2, 12, "round 3-4"],
+          ["sl st, fasten off", 1, 12, "round 5"],
+          "Left leg",
+          ["MR, 6 sc in MR", 1, 6, "round 1"],
+          ["inc around", 1, 12, "round 2"],
+          ["sc around", 2, 12, "round 3-4"],
+          "Body",
+          // 6 sc on left leg, ch 1, 1 sc on right leg, 11 sc around right leg, 1 sc in back
+          // bump of chain, 6 sc on left leg [26]
+          [
+            "join Right leg, join Left leg, 6 sc, bridge, sc, 11 sc, sc in next sp, 6 sc",
+            1,
+            26,
+            "round 1",
+          ],
+          ["sc around", 1, 26, "round 2"],
+        ],
+      }),
+    ).toEqual([]);
+  });
+});

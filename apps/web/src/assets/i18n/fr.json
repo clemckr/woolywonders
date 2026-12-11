@@ -615,6 +615,8 @@
       "kind": "Façon de définir l’alias {{name}}",
       "byDefinition": "Abréviations",
       "byCounts": "Travaille / fait",
+      "byDefinitionHint": "Écrit avec les abréviations, comme une étape",
+      "byCountsHint": "Seulement le nombre de mailles travaillées et faites",
       "definition": "Définition de l’alias {{name}}",
       "definitionPlaceholder": "ex. 5 dc in next st",
       "works": "Travaille",
@@ -629,7 +631,17 @@
     },
     "palette": {
       "hint": "Survole ou touche une abréviation pour voir ce qu’elle veut dire",
+      "suggestHint": "Tab prend la première suggestion. Survole ou touche une abréviation pour voir ce qu’elle veut dire",
+      "suggestions": {
+        "increase": "continue d’augmenter",
+        "even": "travaille sans augmenter ni diminuer",
+        "decrease": "commence ou continue à diminuer",
+        "fasten-off": "arrête le fil",
+        "again": "encore {{text}} (×{{repeat}})",
+        "againTitle": "Refait l’étape précédente : sa répétition augmente, sans nouvelle étape"
+      },
       "groups": {
+        "next": "Suite",
         "stitches": "Mailles",
         "shaping": "Formes",
         "where": "Où",
@@ -715,6 +727,8 @@
       "not-a-stitch": "« {{name}} » est un terme, pas une maille.",
       "broken-alias": "L’alias « {{name}} » a des erreurs.",
       "unknown-yarn": "« {{label}} » n’est pas un fil du modèle.",
+      "unknown-section": "« {{label}} » n’est pas une section avant cette étape.",
+      "section-already-joined": "La section « {{label}} » est déjà assemblée.",
       "too-many-stitches": "« {{text}} » demande {{needs}} mailles, il n’en reste que {{left}}.",
       "uneven-repeat": "« {{text}} » ne tombe pas juste sur les {{left}} mailles restantes.",
       "stitches-left": "Mailles de l’étape précédente non travaillées : {{left}}."
@@ -1077,6 +1091,9 @@
     },
     "field": {
       "showPassword": "Afficher le mot de passe"
+    },
+    "select": {
+      "noMatch": "Aucun résultat"
     }
   },
   "notFound": {

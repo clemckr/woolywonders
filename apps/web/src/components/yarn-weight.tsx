@@ -10,18 +10,23 @@ export const YarnWeight = ({ weight }: { weight: typeof Weight.Type }) => {
   const name = t(`directory.weights.${weight}`);
   return (
     <span className={styles.weight} title={t("directory.weightTitle", { number, name })}>
-      <svg viewBox="0 0 40 16" width="40" height="16" aria-hidden="true">
-        <path
-          d="M3 8 q4.25 -5 8.5 0 t8.5 0 t8.5 0 t8.5 0"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          style={{ strokeWidth: `var(--strand-${number})` }}
-        />
-      </svg>
+      <Strand number={number} />
       <span>
         <b>{number}</b> · {name}
       </span>
     </span>
   );
 };
+
+/** A strand as thick as yarn weight `number` (0 lace … 7 jumbo). */
+export const Strand = ({ number }: { number: number }) => (
+  <svg viewBox="0 0 40 16" width="40" height="16" aria-hidden="true" style={{ flex: "none" }}>
+    <path
+      d="M3 8 q4.25 -5 8.5 0 t8.5 0 t8.5 0 t8.5 0"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      style={{ strokeWidth: `var(--strand-${number})` }}
+    />
+  </svg>
+);

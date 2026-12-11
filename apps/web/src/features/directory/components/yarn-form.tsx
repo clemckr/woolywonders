@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 
 import { Autocomplete } from "@base-ui/react/autocomplete";
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
-import { YarnWeight } from "@woolywonders/core";
 import { Option, Predicate } from "effect";
 import { Suspense, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -14,6 +13,8 @@ import { Button } from "#/components/button.tsx";
 import { ConfirmDelete } from "#/components/confirm-delete.tsx";
 import { Field } from "#/components/field.tsx";
 import { Icon } from "#/components/icon.tsx";
+import { Select } from "#/components/select.tsx";
+import { useWeightOptions } from "#/features/directory/components/yarn-options.tsx";
 import {
   brandsQueryOptions,
   colorwaysQueryOptions,
@@ -143,6 +144,7 @@ interface YarnFormProps {
 
 const YarnForm = ({ item, initial, onClose }: YarnFormProps) => {
   const { t } = useTranslation();
+  const weights = useWeightOptions();
   const { data: brands } = useQuery(brandsQueryOptions);
   const { saveForm, remove } = useYarnMutations();
   const [draft, setDraft] = useState(initial);
@@ -285,19 +287,12 @@ const YarnForm = ({ item, initial, onClose }: YarnFormProps) => {
           <Field
             className={styles.specWide}
             label={t("directory.editor.weightClass")}
-            value={draft.weight}
-            onChange={(event) => {
-              const weight = YarnWeight.literals.find((w) => w === event.target.value);
-              if (weight) patch({ weight });
-            }}
-            render={
-              <select>
-                {YarnWeight.literals.map((weight, index) => (
-                  <option key={weight} value={weight}>
-                    {index} · {t(`directory.weights.${weight}`)}
-                  </option>
-                ))}
-              </select>
+            control={
+              <Select
+                options={weights}
+                value={draft.weight}
+                onValueChange={(weight) => weight && patch({ weight })}
+              />
             }
           />
           <Field

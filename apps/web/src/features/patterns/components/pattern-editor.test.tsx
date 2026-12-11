@@ -5,7 +5,14 @@ import {
   createRouter,
   RouterProvider,
 } from "@tanstack/react-router";
-import { PatternId, PatternYarnId, ResourceId, SectionId, StepId } from "@woolywonders/core";
+import {
+  PatternId,
+  PatternYarnId,
+  ResourceId,
+  SectionId,
+  StepId,
+  suggestNextSteps,
+} from "@woolywonders/core";
 import { DateTime, Option } from "effect";
 import { render } from "vitest-browser-react";
 import { userEvent } from "vitest/browser";
@@ -172,6 +179,70 @@ test("Tab completes the abbreviation being typed, Tab again swaps in the next ma
   await step.fill("sc 6, change t");
   await userEvent.keyboard("{Tab}");
   await expect.element(step).toHaveValue("sc 6, change to A ");
+});
+
+const stepBox = (screen: Awaited<ReturnType<typeof renderEditor>>, number: number) =>
+  screen.getByRole("textbox", { name: i18n.t("patterns.editor.step", { number }) });
+const firstStep = { kind: "step" as const, id: StepId.make(uuid(2)), text: "", repeat: 1 };
+
+test("an empty Step suggests what comes next, taken with a click or with Tab", async () => {
+  const screen = await renderEditor({ ...pattern, lines: [firstStep] });
+  await stepBox(screen, 1).fill("6 sc in MR");
+  await userEvent.keyboard("{Enter}");
+  const next = stepBox(screen, 2);
+  await expect.element(next).toHaveFocus();
+  const group = screen.getByText(i18n.t("patterns.palette.groups.next"), { exact: true });
+  await expect.element(group).toBeVisible();
+  await expect.element(screen.getByText(i18n.t("patterns.palette.suggestHint"))).toBeVisible();
+  const increase = screen.getByRole("button", { name: /^\(inc\) x 6/ });
+  await expect
+    .element(increase.getByText(i18n.t("patterns.editor.count", { count: 12 })))
+    .toBeVisible();
+
+  await increase.click();
+  await expect.element(next).toHaveValue("(inc) x 6");
+  await expect.element(next).toHaveFocus();
+  // They stay once the Step is written: another click swaps it.
+  await expect.element(group).toBeVisible();
+  await screen.getByRole("button", { name: /^6 sc/ }).click();
+  await expect.element(next).toHaveValue("6 sc");
+
+  // What core suggests there, the ones that fill the Step.
+  const [first, second] = suggestNextSteps(
+    {
+      lines: [{ ...firstStep, text: "6 sc in MR" }, firstStep],
+      aliases: [],
+      yarns: ["A"],
+    },
+    1,
+  ).filter((suggestion) => !suggestion.repeatsPrevious);
+  await next.fill("");
+  await expect.element(group).toBeVisible();
+  await userEvent.keyboard("{Tab}");
+  await expect.element(next).toHaveValue(first?.text);
+  await userEvent.keyboard("{Tab}");
+  await expect.element(next).toHaveValue(second?.text);
+  await expect.element(next).toHaveFocus();
+});
+
+test("suggesting the Step before again raises its Repeat instead of adding a Step", async () => {
+  const screen = await renderEditor();
+  await stepBox(screen, 2).fill("sc around");
+  await userEvent.keyboard("{Enter}");
+  await expect.element(stepBox(screen, 3)).toHaveFocus();
+  await screen
+    .getByRole("button", {
+      name: i18n.t("patterns.palette.suggestions.again", { text: "sc around", repeat: 2 }),
+      exact: false,
+    })
+    .click();
+  await expect.element(stepBox(screen, 3)).not.toBeInTheDocument();
+  await expect
+    .element(
+      screen.getByRole("spinbutton", { name: i18n.t("patterns.editor.repeat", { number: 2 }) }),
+    )
+    .toHaveValue(2);
+  await expect.element(stepBox(screen, 2)).toHaveFocus();
 });
 
 test("a Written Pattern can be followed, and has its Resources", async () => {

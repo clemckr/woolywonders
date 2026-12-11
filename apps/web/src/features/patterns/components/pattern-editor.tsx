@@ -4,12 +4,10 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { Link, useBlocker, useNavigate } from "@tanstack/react-router";
 import {
   analyzePattern,
-  ColorFamily,
   MAX_NOTES_LENGTH,
   MAX_PATTERN_ALIASES,
   MAX_PATTERN_YARNS,
   MAX_TEXT_LENGTH,
-  YarnWeight,
 } from "@woolywonders/core";
 import { Option } from "effect";
 import { useId, useRef, useState } from "react";
@@ -23,7 +21,12 @@ import { ConfirmDelete } from "#/components/confirm-delete.tsx";
 import { EmptyState } from "#/components/empty-state.tsx";
 import { Field } from "#/components/field.tsx";
 import { Icon } from "#/components/icon.tsx";
+import { Select } from "#/components/select.tsx";
 import { Tag } from "#/components/tag.tsx";
+import {
+  useColorFamilyOptions,
+  useWeightOptions,
+} from "#/features/directory/components/yarn-options.tsx";
 import {
   patternErrorText,
   patternQueryOptions,
@@ -80,7 +83,8 @@ const Editor = ({ pattern }: { pattern?: PatternJson }) => {
   const [failure, setFailure] = useState<string>();
   const dirty = !sameDraft(draft, saved);
   // Stitch counts, labels and errors are worked out from the draft, never typed or saved.
-  const analysis = analyzePattern(toSource(draft));
+  const source = toSource(draft);
+  const analysis = analyzePattern(source);
 
   const patch = (changes: Partial<PatternDraft>) => {
     setDraft((current) => ({ ...current, ...changes }));
@@ -201,6 +205,7 @@ const Editor = ({ pattern }: { pattern?: PatternJson }) => {
           />
           <StepList
             draft={draft}
+            source={source}
             analysis={analysis}
             onChange={(lines) => patch({ lines })}
             pattern={pattern}
@@ -219,6 +224,8 @@ interface YarnFieldsProps {
 
 const YarnFields = ({ yarns, onChange }: YarnFieldsProps) => {
   const { t } = useTranslation();
+  const weights = useWeightOptions();
+  const colors = useColorFamilyOptions(t("patterns.yarns.noColor"));
   const id = useId();
   const edit = (yarn: YarnDraft) =>
     onChange(yarns.map((other) => (other.id === yarn.id ? yarn : other)));
@@ -240,39 +247,21 @@ const YarnFields = ({ yarns, onChange }: YarnFieldsProps) => {
               value={yarn.label}
               onChange={(event) => edit({ ...yarn, label: event.target.value })}
             />
-            <select
-              className={styles.input}
+            <Select
+              size="sm"
               aria-label={t("patterns.yarns.weight", { label })}
+              options={weights}
               value={yarn.weight}
-              onChange={(event) => {
-                const weight = YarnWeight.literals.find((each) => each === event.target.value);
-                if (weight) edit({ ...yarn, weight });
-              }}
-            >
-              {YarnWeight.literals.map((weight, number) => (
-                <option key={weight} value={weight}>
-                  {number} · {t(`directory.weights.${weight}`)}
-                </option>
-              ))}
-            </select>
-            <select
-              className={styles.input}
+              onValueChange={(weight) => weight && edit({ ...yarn, weight })}
+            />
+            <Select
+              searchable
+              size="sm"
               aria-label={t("patterns.yarns.color", { label })}
-              value={yarn.color ?? ""}
-              onChange={(event) =>
-                edit({
-                  ...yarn,
-                  color: ColorFamily.literals.find((each) => each === event.target.value) ?? null,
-                })
-              }
-            >
-              <option value="">{t("patterns.yarns.noColor")}</option>
-              {ColorFamily.literals.map((family) => (
-                <option key={family} value={family}>
-                  {t(`directory.colorFamilies.${family}`)}
-                </option>
-              ))}
-            </select>
+              options={colors}
+              value={yarn.color}
+              onValueChange={(color) => edit({ ...yarn, color })}
+            />
             <Button
               variant="quiet"
               size="sm"
@@ -313,6 +302,18 @@ const AliasFields = ({ aliases, analysis, onChange }: AliasFieldsProps) => {
   const id = useId();
   const edit = (alias: AliasDraft) =>
     onChange(aliases.map((other) => (other.key === alias.key ? alias : other)));
+  const kinds = [
+    {
+      value: "definition",
+      label: t("patterns.aliases.byDefinition"),
+      description: t("patterns.aliases.byDefinitionHint"),
+    },
+    {
+      value: "counts",
+      label: t("patterns.aliases.byCounts"),
+      description: t("patterns.aliases.byCountsHint"),
+    },
+  ] as const;
   return (
     <fieldset className={styles.group}>
       <legend>{t("patterns.aliases.title")}</legend>
@@ -337,17 +338,15 @@ const AliasFields = ({ aliases, analysis, onChange }: AliasFieldsProps) => {
               value={alias.name}
               onChange={(event) => edit({ ...alias, name: event.target.value })}
             />
-            <select
-              className={styles.input}
+            <Select
+              size="sm"
               aria-label={t("patterns.aliases.kind", { name })}
+              options={kinds}
               value={alias.definition === null ? "counts" : "definition"}
-              onChange={(event) =>
-                edit({ ...alias, definition: event.target.value === "counts" ? null : "" })
+              onValueChange={(kind) =>
+                edit({ ...alias, definition: kind === "counts" ? null : "" })
               }
-            >
-              <option value="definition">{t("patterns.aliases.byDefinition")}</option>
-              <option value="counts">{t("patterns.aliases.byCounts")}</option>
-            </select>
+            />
             {alias.definition === null ? (
               <div className={styles.counts}>
                 {(["works", "makes"] as const).map((field) => (

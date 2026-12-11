@@ -615,6 +615,8 @@
       "kind": "How alias {{name}} is defined",
       "byDefinition": "Abbreviations",
       "byCounts": "Works / makes",
+      "byDefinitionHint": "Written in abbreviations, like a step",
+      "byCountsHint": "Only how many stitches it works and makes",
       "definition": "Definition of alias {{name}}",
       "definitionPlaceholder": "e.g. 5 dc in next st",
       "works": "Works",
@@ -629,7 +631,17 @@
     },
     "palette": {
       "hint": "Hover or tap an abbreviation to see what it means",
+      "suggestHint": "Tab takes the first suggestion. Hover or tap an abbreviation to see what it means",
+      "suggestions": {
+        "increase": "keeps increasing",
+        "even": "works even, no increase or decrease",
+        "decrease": "starts or keeps decreasing",
+        "fasten-off": "fastens off",
+        "again": "{{text}} again (×{{repeat}})",
+        "againTitle": "Works the step before once more: its repeat goes up, with no new step"
+      },
       "groups": {
+        "next": "Next",
         "stitches": "Stitches",
         "shaping": "Shaping",
         "where": "Where",
@@ -669,6 +681,8 @@
       "not-a-stitch": "“{{name}}” is a term, not a stitch.",
       "broken-alias": "The alias “{{name}}” has errors.",
       "unknown-yarn": "“{{label}}” is not a pattern yarn.",
+      "unknown-section": "“{{label}}” is not a section before this step.",
+      "section-already-joined": "The section “{{label}}” is already joined.",
       "too-many-stitches": "“{{text}}” needs {{needs}} stitches, but only {{left}} are left.",
       "uneven-repeat": "“{{text}}” does not divide evenly into the {{left}} stitches left.",
       "stitches-left": "Stitches of the previous step left unworked: {{left}}."
@@ -1031,6 +1045,9 @@
     },
     "field": {
       "showPassword": "Show password"
+    },
+    "select": {
+      "noMatch": "No match"
     }
   },
   "notFound": {

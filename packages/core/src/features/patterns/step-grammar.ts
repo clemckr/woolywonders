@@ -9,8 +9,8 @@
  * Whitespace between tokens is free. Counts are positive integers.
  *
  *     step      := item ("," item)*
- *     item      := stitch | group | "turn" | "join" | "MR" | "magic ring" | "fasten off"
- *                | "change to" YARN
+ *     item      := stitch | group | "turn" | "join" | "join" SECTION | "MR" | "magic ring"
+ *                | "fasten off" | "change to" YARN
  *     stitch    := COUNT? NAME COUNT? loop? countsAs? placement?     (at most one COUNT)
  *     NAME      := an Abbreviation that is a stitch, `<plain stitch>Ntog`, or an Alias name
  *     loop      := "BLO" | "FLO"
@@ -28,8 +28,8 @@
  *                | "to last st" | "to last" COUNT "sts" | "in each st to last" (…same)
  *
  * After `sk` the word "in" is dropped: `sk`, `sk 2`, `sk next st`, `sk next 2 sts`,
- * `sk next ch-1 sp`. `turn`, `join`, `MR` and `fasten off` are top-level only; `change to` may
- * also appear in a group.
+ * `sk next ch-1 sp`. YARN and SECTION run to the end of the item. `turn`, `join`, `MR` and
+ * `fasten off` are top-level only; `change to` may also appear in a group.
  *
  * # Stitch counting
  *
@@ -81,6 +81,16 @@
  *
  * A Repeat of N evaluates the Step N times, each against what the previous time left.
  *
+ * Joining pieces: when a Section ends, its last piece is kept under its title: the count of the
+ * Step that fastened it off, else what its last Step left, times the Section's count (Legs × 2
+ * keeps both legs). `join <Section title>` adds that piece to what the Step works into, before
+ * its items and on the first Repeat only; with nothing else to work into, the pool is the
+ * joined piece alone. Several pieces take several items: `join Right leg, join Left leg`. The
+ * title matches a Section that ended before the Step, as Pattern Yarn labels do, else it is
+ * `unknown-section`; a Section joined a second time is `section-already-joined`. Steps before
+ * the first Section and Sections that leave nothing cannot be joined, and an unknown piece
+ * leaves the Step uncounted. A Step that only joins leaves the joined stitches.
+ *
  * Limits, so that untrusted text cannot hang or crash the engine: a COUNT is at most 10 000,
  * groups nest at most 20 deep, and a Step that takes more than a million item evaluations over
  * its Repeats, or whose count leaves the safe integers, is `too-large`.
@@ -97,9 +107,10 @@
  *
  * # Labels
  *
- * `around`, `MR`, `in MR|ring` or `join` make a Step a round; otherwise `turn` or `across` make
- * it a row; otherwise it takes the kind of the previous labelled Step of its Section, or of the
- * next one if none came before, and has no label when nothing in its Section says which. A Step
+ * `around`, `MR`, `in MR|ring` or `join` (with or without a Section) make a Step a round;
+ * otherwise `turn` or `across` make it a row; otherwise it takes the kind of the previous
+ * labelled Step of its Section, or of the next one if none came before, and has no label when
+ * nothing in its Section says which. A Step
  * with no stitch other than plain chains (a foundation chain, `ch 1, turn`, a lone `MR` or
  * `fasten off`) has no label, though its wording still tells its neighbours their kind. Rounds
  * and rows share one numbering: labelled Steps are numbered from 1 in each Section, a Repeat of
@@ -135,6 +146,8 @@ export interface PatternSource {
 export interface SectionSource {
   readonly kind: "section";
   readonly title: string;
+  /** How many times the Section is worked; 1 when missing. */
+  readonly count?: number;
 }
 
 export interface StepSource {
@@ -169,6 +182,8 @@ export type StepError = Span &
     | { readonly code: "not-a-stitch"; readonly name: string } // a CYC term that is not worked
     | { readonly code: "broken-alias"; readonly name: string } // an Alias that has errors
     | { readonly code: "unknown-yarn"; readonly label: string } // the label
+    | { readonly code: "unknown-section"; readonly label: string } // the label
+    | { readonly code: "section-already-joined"; readonly label: string } // the label
     | { readonly code: "too-many-stitches"; readonly needs: number; readonly left: number } // the item
     | { readonly code: "uneven-repeat"; readonly left: number } // the item
     | { readonly code: "stitches-left"; readonly left: number } // the whole trimmed text
@@ -218,7 +233,7 @@ const analyzeAlias = (source: AliasSource): Pick<AliasAnalysis, "works" | "makes
     );
     return { works: valid ? source.works : null, makes: valid ? source.makes : null, errors: [] };
   }
-  const context = { lexicon: ABBREVIATIONS_ONLY, yarns: [], alias: true };
+  const context = { lexicon: ABBREVIATIONS_ONLY, yarns: [], sections: [], alias: true };
   const definition = parseStep(source.definition, context);
   if (definition.errors.length > 0) return { works: null, makes: null, errors: definition.errors };
   const measured = measure(definition);
@@ -227,7 +242,8 @@ const analyzeAlias = (source: AliasSource): Pick<AliasAnalysis, "works" | "makes
     : { ...measured, errors: [] };
 };
 
-const analyzeAliases = (
+/** The Aliases' analyses and the lexicon Steps are read with: Abbreviations plus valid Aliases. */
+export const analyzeAliases = (
   sources: ReadonlyArray<AliasSource>,
 ): { readonly aliases: ReadonlyArray<AliasAnalysis>; readonly lexicon: Lexicon } => {
   // Only valid names get a meaning: an invalid or taken one must not change how Steps read.
@@ -255,13 +271,23 @@ interface Counted {
   readonly error: StepError | null;
 }
 
-const countStep = (step: ParsedStep, repeat: number, pool: StepPool): Counted => {
+/** `joined`: the stitches of the pieces the Step joins, null when it joins none. */
+const countStep = (
+  step: ParsedStep,
+  repeat: number,
+  pool: StepPool,
+  joined: number | "unknown" | null,
+): Counted => {
   // Whatever went wrong before it, `fasten off` ends the piece: the next Step starts another.
   const uncounted = { count: null, pool: step.fastensOff ? "nothing" : "unknown" } as const;
   if (step.errors.length > 0) return { ...uncounted, error: null };
-  if (pool === "unknown" && !step.startsPiece) return { ...uncounted, error: null };
+  if ((pool === "unknown" || joined === "unknown") && !step.startsPiece) {
+    return { ...uncounted, error: null };
+  }
   const budget = newBudget();
   let into = typeof pool === "object" ? pool : null;
+  // The joined pieces are worked into along with the previous Step, on the first Repeat only.
+  if (typeof joined === "number") into = { left: (into?.left ?? 0) + joined, isFoundation: false };
   for (let time = 1; ; time++) {
     const evaluation = evaluateStep(step, into, budget);
     if ("code" in evaluation) return { ...uncounted, error: evaluation };
@@ -309,21 +335,64 @@ const labelSection = (steps: ReadonlyArray<Labelled>): Array<StepLabel | null> =
 
 export const analyzePattern = (pattern: PatternSource): PatternAnalysis => {
   const { aliases, lexicon } = analyzeAliases(pattern.aliases);
-  const context = { lexicon, yarns: pattern.yarns, alias: false };
+  // The last piece of each Section that ended, by normalized title, as many times as it is worked.
+  const pieces = new Map<string, number | "unknown">();
+  const joinedSections = new Set<string>();
+  let title: string | null = null;
+  let times = 1;
+  let piece: number | "unknown" | null = null;
+  const endSection = () => {
+    if (title !== null && piece !== null) {
+      pieces.set(title, piece === "unknown" ? piece : piece * times);
+      // A later Section of the same title makes a new piece, free to be joined.
+      joinedSections.delete(title);
+    }
+  };
 
   let pool: StepPool = "nothing";
   let yarn = pattern.yarns[0] ?? null;
   const sections: Array<Array<Labelled>> = [[]];
   const lines = pattern.lines.map((line): SectionAnalysis | Omit<StepAnalysis, "label"> => {
     if (line.kind === "section") {
+      endSection();
+      title = normalize(line.title);
+      const count = line.count ?? 1;
+      times = Number.isInteger(count) && count >= 1 ? count : 1;
+      piece = null;
       pool = "nothing";
       sections.push([]);
       return { kind: "section" };
     }
-    const step = parseStep(line.text, context);
+    const context = { lexicon, yarns: pattern.yarns, sections: [...pieces.keys()], alias: false };
+    const parsed = parseStep(line.text, context);
+    // A Section is joined once: its piece is then part of another. A Step that does not parse, or
+    // a join refused in a group, joins nothing.
+    let joined: number | "unknown" | null = null;
+    const joinErrors: Array<StepError> = [];
+    for (const item of parsed.errors.length > 0 ? [] : parsed.items) {
+      if (item.kind !== "join" || item.section === null) continue;
+      const { title: joining, start, end } = item.section;
+      if (joinedSections.has(joining)) {
+        const label = line.text.slice(start, end);
+        joinErrors.push({ code: "section-already-joined", label, start, end });
+        continue;
+      }
+      joinedSections.add(joining);
+      const size = pieces.get(joining)!;
+      joined = joined === "unknown" || size === "unknown" ? "unknown" : (joined ?? 0) + size;
+    }
+    const step =
+      joinErrors.length === 0
+        ? parsed
+        : {
+            ...parsed,
+            errors: [...parsed.errors, ...joinErrors].toSorted((a, b) => a.start - b.start),
+          };
     const repeat = Number.isInteger(line.repeat) && line.repeat >= 1 ? line.repeat : 1;
-    const counted = countStep(step, repeat, pool);
+    const counted = countStep(step, repeat, pool, joined);
     pool = counted.pool;
+    if (step.fastensOff) piece = counted.count ?? "unknown";
+    else if (pool !== "nothing") piece = pool === "unknown" ? pool : pool.left;
     for (const item of walk(step.items)) {
       if (item.kind === "change-yarn") yarn = item.yarn ?? yarn;
     }

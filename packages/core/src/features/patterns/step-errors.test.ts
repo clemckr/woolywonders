@@ -22,6 +22,8 @@ interface Setup {
 
 const SECTION: SectionSource = { kind: "section", title: "Sleeve" };
 
+const section = (title: string, count = 1): SectionSource => ({ kind: "section", title, count });
+
 const analyze = (lines: ReadonlyArray<Line>, setup: Setup = {}) =>
   analyzePattern({
     lines: lines.map((line) =>
@@ -1263,6 +1265,123 @@ describe("fasten off", () => {
       "round 2",
       "round 3",
     ]);
+  });
+});
+
+describe("joining pieces", () => {
+  const aliases = [{ name: "bridge", works: 0, makes: 1 }];
+  /** Two legs of 8: the Section is worked twice. */
+  const legs: ReadonlyArray<Line> = [
+    section("Legs", 2),
+    "MR, 8 sc in MR",
+    ["8 sc", 2],
+    "sl st, fasten off",
+  ];
+  const round = "6 sc, bridge, 8 sc, sc in next sp, 2 sc"; // works 16, makes 18
+
+  it("works a Section's piece, times its count, into the joining Step", () => {
+    const lines = [...legs, section("Body"), `join Legs, ${round}`, "18 sc"];
+    const steps = stepsOf(lines, { aliases });
+    expect(steps.map((step) => step.errors)).toEqual([[], [], [], [], []]);
+    expect(steps.map((step) => step.count)).toEqual([8, 8, 8, 18, 18]);
+    expect(labelsOf(lines, { aliases }).slice(3)).toEqual(["round 1", "round 2"]);
+  });
+
+  it("joins several Sections, fastened off or not, one item each", () => {
+    const lines = [
+      section("Right leg"),
+      "MR, 8 sc in MR",
+      "8 sc, fasten off",
+      section("Left leg"),
+      "MR, 8 sc in MR",
+      "8 sc",
+      section("Body"),
+      `join Right leg, join Left leg, ${round}`,
+    ];
+    const step = lastStep(lines, { aliases });
+    expect(step.errors).toEqual([]);
+    expect(step.count).toBe(18);
+  });
+
+  it("matches the title as Pattern Yarn labels match", () => {
+    const step = lastStep([...legs, section("Body"), "join   LEGS , 16 sc"]);
+    expect(step.errors).toEqual([]);
+    expect(step.count).toBe(16);
+  });
+
+  it("adds the piece to what the previous Step left", () => {
+    expect(lastStep([...legs, section("Body"), ring(6), "join Legs, sc 22"]).count).toBe(22);
+  });
+
+  it("joins on the first Repeat only", () => {
+    expect(lastStep([...legs, section("Body"), ring(6), ["join Legs, sc around", 2]]).count).toBe(
+      22,
+    );
+  });
+
+  it("leaves the joined stitches after a Step that only joins", () => {
+    const lines = [...legs, section("Body"), "join Legs", "16 sc"];
+    expect(countsOf(lines).slice(3)).toEqual([16, 16]);
+    expect(labelsOf(lines).slice(3)).toEqual([null, "round 1"]);
+  });
+
+  it("checks the joining Step against the joined stitches", () => {
+    const text = "join Legs, 17 sc";
+    expect(lastStep([...legs, section("Body"), text]).errors).toEqual([
+      at(text, "17 sc", { code: "too-many-stitches", needs: 17, left: 16 }),
+    ]);
+  });
+
+  it("leaves the Step uncounted when the piece is unknown", () => {
+    const step = lastStep([section("Legs"), ring(6), "sc 7", section("Body"), "join Legs, 6 sc"]);
+    expect(step.errors).toEqual([]);
+    expect(step.count).toBeNull();
+  });
+
+  it("refuses a Section that does not end before the Step", () => {
+    const text = "join Legs, 6 sc";
+    for (const before of [
+      [section("Legs"), ring(6)],
+      [ring(6), section("Body")],
+    ]) {
+      expect(lastStep([...before, text]).errors).toEqual([
+        at(text, "Legs", { code: "unknown-section", label: "Legs" }),
+      ]);
+    }
+    const unknown = "join Arms, 6 sc";
+    expect(lastStep([...legs, section("Body"), unknown]).errors).toEqual([
+      at(unknown, "Arms", { code: "unknown-section", label: "Arms" }),
+    ]);
+  });
+
+  it("joins a Section once", () => {
+    const text = "join legs, 16 sc";
+    const steps = stepsOf([...legs, section("Body"), "join Legs, 16 sc", text]);
+    expect(steps.at(-2)!.errors).toEqual([]);
+    expect(steps.at(-1)!.errors).toEqual([
+      at(text, "legs", { code: "section-already-joined", label: "legs" }),
+    ]);
+  });
+
+  it("does not join inside a group", () => {
+    const text = "(join Legs), 16 sc";
+    expect(lastStep([...legs, section("Body"), text]).errors).toEqual([
+      at(text, "join Legs", { code: "not-allowed-in-group" }),
+    ]);
+  });
+
+  it("leaves a Section to join after a join that does not parse", () => {
+    const lines = [...legs, section("Body"), "(join Legs), 16 sc", "join Legs, 16 sc"];
+    // The Step after one with errors is not counted, but the Section is still free to join.
+    expect(lastStep(lines).errors).toEqual([]);
+    const misspelt = [...legs, section("Body"), "join Legs, 16 scx", "join Legs, 16 sc"];
+    expect(lastStep(misspelt).errors).toEqual([]);
+  });
+
+  it("joins the latest Section of a title, even when an earlier one was joined", () => {
+    const leg = [section("Leg"), "MR, 6 sc in MR", "sl st, fasten off"];
+    const lines = [...leg, section("Body"), "join Leg, 6 sc", ...leg, section("Tail")];
+    expect(lastStep([...lines, "join Leg, 6 sc"])).toMatchObject({ count: 6, errors: [] });
   });
 });
 
