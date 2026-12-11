@@ -541,6 +541,11 @@
     opacity: 0.45;
   }
 
+  /* A suggestion's Stitch count. */
+  & > .chip {
+    margin-left: var(--space-2);
+  }
+
   /* The one Tab would put in. */
   &[data-next]::after {
     content: "Tab";

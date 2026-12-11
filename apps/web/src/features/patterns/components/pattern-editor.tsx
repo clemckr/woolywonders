@@ -80,7 +80,8 @@ const Editor = ({ pattern }: { pattern?: PatternJson }) => {
   const [failure, setFailure] = useState<string>();
   const dirty = !sameDraft(draft, saved);
   // Stitch counts, labels and errors are worked out from the draft, never typed or saved.
-  const analysis = analyzePattern(toSource(draft));
+  const source = toSource(draft);
+  const analysis = analyzePattern(source);
 
   const patch = (changes: Partial<PatternDraft>) => {
     setDraft((current) => ({ ...current, ...changes }));
@@ -201,6 +202,7 @@ const Editor = ({ pattern }: { pattern?: PatternJson }) => {
           />
           <StepList
             draft={draft}
+            source={source}
             analysis={analysis}
             onChange={(lines) => patch({ lines })}
             pattern={pattern}

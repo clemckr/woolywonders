@@ -629,7 +629,17 @@
     },
     "palette": {
       "hint": "Hover or tap an abbreviation to see what it means",
+      "suggestHint": "Tab takes the first suggestion. Hover or tap an abbreviation to see what it means",
+      "suggestions": {
+        "increase": "keeps increasing",
+        "even": "works even, no increase or decrease",
+        "decrease": "starts or keeps decreasing",
+        "fasten-off": "fastens off",
+        "again": "{{text}} again (×{{repeat}})",
+        "againTitle": "Works the step before once more: its repeat goes up, with no new step"
+      },
       "groups": {
+        "next": "Next",
         "stitches": "Stitches",
         "shaping": "Shaping",
         "where": "Where",

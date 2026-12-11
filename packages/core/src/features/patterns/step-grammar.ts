@@ -227,7 +227,8 @@ const analyzeAlias = (source: AliasSource): Pick<AliasAnalysis, "works" | "makes
     : { ...measured, errors: [] };
 };
 
-const analyzeAliases = (
+/** The Aliases' analyses and the lexicon Steps are read with: Abbreviations plus valid Aliases. */
+export const analyzeAliases = (
   sources: ReadonlyArray<AliasSource>,
 ): { readonly aliases: ReadonlyArray<AliasAnalysis>; readonly lexicon: Lexicon } => {
   // Only valid names get a meaning: an invalid or taken one must not change how Steps read.

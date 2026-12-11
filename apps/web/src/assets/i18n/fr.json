@@ -629,7 +629,17 @@
     },
     "palette": {
       "hint": "Survole ou touche une abréviation pour voir ce qu’elle veut dire",
+      "suggestHint": "Tab prend la première suggestion. Survole ou touche une abréviation pour voir ce qu’elle veut dire",
+      "suggestions": {
+        "increase": "continue d’augmenter",
+        "even": "travaille sans augmenter ni diminuer",
+        "decrease": "commence ou continue à diminuer",
+        "fasten-off": "arrête le fil",
+        "again": "encore {{text}} (×{{repeat}})",
+        "againTitle": "Refait l’étape précédente : sa répétition augmente, sans nouvelle étape"
+      },
       "groups": {
+        "next": "Suite",
         "stitches": "Mailles",
         "shaping": "Formes",
         "where": "Où",
