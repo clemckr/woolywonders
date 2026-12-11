@@ -151,15 +151,16 @@ export const suggestNextSteps = (
   if (previous?.kind !== "step") return [];
 
   const { lexicon } = analyzeAliases(pattern.aliases);
-  const context = { lexicon, yarns: pattern.yarns, alias: false };
+  const context = { lexicon, yarns: pattern.yarns, sections: [], alias: false };
   const read = (text: string) => {
     const step = parseStep(text, context);
     return { text, step, shape: shapeOf(text, step, lexicon) };
   };
   // The count each Step of the Section leaves, null where it is not a sound, recognised shape.
-  const counted = analyzePattern({ ...pattern, lines: section }).lines.map((line) =>
-    line.kind === "step" && line.errors.length === 0 ? line.count : null,
-  );
+  // Earlier Sections are analyzed too: the Section may join their pieces.
+  const counted = analyzePattern({ ...pattern, lines: before })
+    .lines.slice(before.length - section.length)
+    .map((line) => (line.kind === "step" && line.errors.length === 0 ? line.count : null));
   const shapes = section.map((line, at) =>
     line.kind === "step" && counted[at] !== null ? read(line.text).shape : null,
   );

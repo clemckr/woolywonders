@@ -48,7 +48,9 @@ export interface Group extends Span {
 export type Item =
   | Stitch
   | Group
-  | (Span & { readonly kind: "turn" | "join" | "magic-ring" | "fasten-off" })
+  | (Span & { readonly kind: "turn" | "magic-ring" | "fasten-off" })
+  /** `section`: for `join <Section title>`, the title as normalized and where it is written. */
+  | (Span & { readonly kind: "join"; readonly section: (Span & { readonly title: string }) | null })
   /** `yarn` is the Pattern Yarn as declared, null when it is not. */
   | (Span & { readonly kind: "change-yarn"; readonly yarn: string | null });
 
@@ -70,6 +72,8 @@ export interface ParsedStep {
 export interface ParseContext {
   readonly lexicon: Lexicon;
   readonly yarns: ReadonlyArray<string>;
+  /** The normalized titles of the Sections that ended before the Step: those it can join. */
+  readonly sections: ReadonlyArray<string>;
   /** Whether the text is an Alias's definition, which allows less than a Step. */
   readonly alias: boolean;
 }
@@ -455,6 +459,21 @@ export const parseStep = (text: string, context: ParseContext): ParsedStep => {
     return { kind: "change-yarn", start, end: tokenEnd, yarn: yarn ?? null };
   };
 
+  /** `join`, or `join <Section title>` when a title follows on the same item. */
+  const join = (start: number): Item => {
+    skipSpace();
+    const labelStart = pos;
+    skipItem();
+    const label = text.slice(labelStart, pos).trimEnd();
+    if (label === "") return { kind: "join", start, end: tokenEnd, section: null };
+    tokenEnd = labelStart + label.length;
+    const span = { start: labelStart, end: tokenEnd };
+    const title = normalize(label);
+    const known = context.sections.includes(title);
+    if (!known && !context.alias) errors.push({ code: "unknown-section", label, ...span });
+    return { kind: "join", start, end: tokenEnd, section: known ? { title, ...span } : null };
+  };
+
   const item = (): Item | undefined => {
     const start = pos;
     if (text.charAt(pos) in CLOSING) {
@@ -476,7 +495,11 @@ export const parseStep = (text: string, context: ParseContext): ParsedStep => {
               : undefined;
     if (kind === undefined) return stitch(start);
     const parsed: Item =
-      kind === "change-yarn" ? changeYarn(start) : { kind, start, end: tokenEnd };
+      kind === "change-yarn"
+        ? changeYarn(start)
+        : kind === "join"
+          ? join(start)
+          : { kind, start, end: tokenEnd };
     if (context.alias) {
       errors.push({ code: "not-allowed-in-alias", start, end: parsed.end });
     } else if (depth > 0 && kind !== "change-yarn") {

@@ -141,13 +141,13 @@ describe("untrusted input", () => {
 
 describe("Alias names", () => {
   // A name may not "contain a word the grammar uses": `join dc` is `invalid`, so the Step reads
-  // `join` as the keyword and what follows it is not expected.
+  // `join` as the keyword and what follows it as a Section title.
   it("refuses an Alias whose name starts with a keyword", () => {
     const aliases = [{ name: "join dc", works: 0, makes: 1 }];
     const analysis = analyze([ring(6), "sc around, join dc"], { aliases });
     expect(analysis.aliases[0].nameError).toBe("invalid");
     const step = lastStep([ring(6), "sc around, join dc"], { aliases });
-    expect(step.errors).toEqual([{ code: "unexpected-text", start: 16, end: 18 }]);
+    expect(step.errors).toEqual([{ code: "unknown-section", label: "dc", start: 16, end: 18 }]);
   });
 
   // "A name must start with a letter, be made of words of letters…": İ (U+0130) is a letter,

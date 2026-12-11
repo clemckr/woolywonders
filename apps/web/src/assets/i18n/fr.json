@@ -725,6 +725,8 @@
       "not-a-stitch": "« {{name}} » est un terme, pas une maille.",
       "broken-alias": "L’alias « {{name}} » a des erreurs.",
       "unknown-yarn": "« {{label}} » n’est pas un fil du modèle.",
+      "unknown-section": "« {{label}} » n’est pas une section avant cette étape.",
+      "section-already-joined": "La section « {{label}} » est déjà assemblée.",
       "too-many-stitches": "« {{text}} » demande {{needs}} mailles, il n’en reste que {{left}}.",
       "uneven-repeat": "« {{text}} » ne tombe pas juste sur les {{left}} mailles restantes.",
       "stitches-left": "Mailles de l’étape précédente non travaillées : {{left}}."

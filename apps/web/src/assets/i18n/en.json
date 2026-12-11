@@ -679,6 +679,8 @@
       "not-a-stitch": "“{{name}}” is a term, not a stitch.",
       "broken-alias": "The alias “{{name}}” has errors.",
       "unknown-yarn": "“{{label}}” is not a pattern yarn.",
+      "unknown-section": "“{{label}}” is not a section before this step.",
+      "section-already-joined": "The section “{{label}}” is already joined.",
       "too-many-stitches": "“{{text}}” needs {{needs}} stitches, but only {{left}} are left.",
       "uneven-repeat": "“{{text}}” does not divide evenly into the {{left}} stitches left.",
       "stitches-left": "Stitches of the previous step left unworked: {{left}}."
