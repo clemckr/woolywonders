@@ -1,7 +1,6 @@
 import type { ColorwayId, YarnListItem } from "@woolywonders/core";
 
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { ColorFamily } from "@woolywonders/core";
 import { Option } from "effect";
 import { Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -12,6 +11,8 @@ import { Button } from "#/components/button.tsx";
 import { ConfirmDelete } from "#/components/confirm-delete.tsx";
 import { Field } from "#/components/field.tsx";
 import { Icon } from "#/components/icon.tsx";
+import { Select } from "#/components/select.tsx";
+import { useColorFamilyOptions } from "#/features/directory/components/yarn-options.tsx";
 import { colorwaysQueryOptions, useYarnMutations } from "#/features/directory/hooks/use-yarn.ts";
 import {
   addPhotos,
@@ -57,6 +58,7 @@ export const ColorwayEditor = (props: ColorwayEditorProps) => {
 // resends its siblings; a per-colorway endpoint with photos if that gets slow.
 const LoadedColorwayEditor = ({ item, colorwayId, stock = 0, onClose }: ColorwayEditorProps) => {
   const { t, i18n } = useTranslation();
+  const families = useColorFamilyOptions();
   const fiberNames = t("directory.fibers", { returnObjects: true });
   const { data: colorways } = useSuspenseQuery(colorwaysQueryOptions(item.yarn.id));
   const { saveForm } = useYarnMutations();
@@ -169,25 +171,17 @@ const LoadedColorwayEditor = ({ item, colorwayId, stock = 0, onClose }: Colorway
         />
         <Field
           label={t("directory.colorwayEditor.family")}
-          value={draft.colorFamily}
           error={
             invalid && !draft.colorFamily ? t("directory.colorwayEditor.familyRequired") : undefined
           }
-          onChange={(event) =>
-            patch({
-              colorFamily:
-                ColorFamily.literals.find((family) => family === event.target.value) ?? "",
-            })
-          }
-          render={
-            <select>
-              <option value="">{t("directory.editor.familyPlaceholder")}</option>
-              {ColorFamily.literals.map((family) => (
-                <option key={family} value={family}>
-                  {t(`directory.colorFamilies.${family}`)}
-                </option>
-              ))}
-            </select>
+          control={
+            <Select
+              searchable
+              options={families}
+              placeholder={t("directory.editor.familyPlaceholder")}
+              value={draft.colorFamily || null}
+              onValueChange={(colorFamily) => patch({ colorFamily: colorFamily ?? "" })}
+            />
           }
         />
         <ColorPicker

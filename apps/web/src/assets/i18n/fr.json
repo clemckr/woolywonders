@@ -615,6 +615,8 @@
       "kind": "Façon de définir l’alias {{name}}",
       "byDefinition": "Abréviations",
       "byCounts": "Travaille / fait",
+      "byDefinitionHint": "Écrit avec les abréviations, comme une étape",
+      "byCountsHint": "Seulement le nombre de mailles travaillées et faites",
       "definition": "Définition de l’alias {{name}}",
       "definitionPlaceholder": "ex. 5 dc in next st",
       "works": "Travaille",
@@ -1089,6 +1091,9 @@
     },
     "field": {
       "showPassword": "Afficher le mot de passe"
+    },
+    "select": {
+      "noMatch": "Aucun résultat"
     }
   },
   "notFound": {

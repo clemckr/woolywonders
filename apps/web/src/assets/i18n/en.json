@@ -615,6 +615,8 @@
       "kind": "How alias {{name}} is defined",
       "byDefinition": "Abbreviations",
       "byCounts": "Works / makes",
+      "byDefinitionHint": "Written in abbreviations, like a step",
+      "byCountsHint": "Only how many stitches it works and makes",
       "definition": "Definition of alias {{name}}",
       "definitionPlaceholder": "e.g. 5 dc in next st",
       "works": "Works",
@@ -1043,6 +1045,9 @@
     },
     "field": {
       "showPassword": "Show password"
+    },
+    "select": {
+      "noMatch": "No match"
     }
   },
   "notFound": {

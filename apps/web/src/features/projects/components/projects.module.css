@@ -67,7 +67,7 @@
 /* A Pattern Yarn, then the Colorway chosen for it. */
 .choice {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1.5fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
   align-items: center;
   gap: var(--space-2) var(--space-3);
 }
@@ -86,19 +86,8 @@
   }
 }
 
-.noSwatch {
-  box-sizing: border-box;
-  width: 36px;
-  height: 36px;
-  border: 1.5px dashed var(--line-strong);
-  border-radius: var(--radius-pill);
-}
-
 .add {
-  display: grid;
-  gap: var(--space-2);
   max-width: 480px;
-  font: 600 14px/20px var(--font-sans);
 }
 
 @media (max-width: 47.99rem) {
@@ -107,11 +96,7 @@
   }
 
   .choice {
-    grid-template-columns: 36px minmax(0, 1fr);
-  }
-
-  .called {
-    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

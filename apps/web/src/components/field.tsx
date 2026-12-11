@@ -17,6 +17,8 @@ export interface FieldProps extends Omit<BaseField.Control.Props, "className"> {
   /** Unit shown inside the field: `m`, `g`, `mm`, `pel.` */
   suffix?: string;
   multiline?: boolean;
+  /** Replaces the text input, e.g. a `Select`; the label, hint and error stay. */
+  control?: ReactNode;
   className?: string;
 }
 
@@ -26,6 +28,7 @@ export const Field = ({
   error,
   suffix,
   multiline = false,
+  control,
   className,
   name,
   disabled,
@@ -43,14 +46,21 @@ export const Field = ({
       name={name}
       disabled={disabled}
     >
-      <BaseField.Label className={styles.label}>{label}</BaseField.Label>
+      <BaseField.Label
+        className={styles.label}
+        {...(control && { nativeLabel: false, render: <div /> })}
+      >
+        {label}
+      </BaseField.Label>
       <div className={styles.control}>
-        <BaseField.Control
-          {...props}
-          type={isPassword && revealed ? "text" : type}
-          className={styles.input}
-          {...(multiline && { render: <textarea /> })}
-        />
+        {control ?? (
+          <BaseField.Control
+            {...props}
+            type={isPassword && revealed ? "text" : type}
+            className={styles.input}
+            {...(multiline && { render: <textarea /> })}
+          />
+        )}
         {isPassword && (
           <button
             type="button"

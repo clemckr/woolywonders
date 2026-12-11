@@ -1,12 +1,13 @@
-import type { ProjectId, YarnChoice } from "@woolywonders/core";
+import type { ColorwayId, ProjectId, YarnChoice } from "@woolywonders/core";
 
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { Link, useBlocker, useNavigate } from "@tanstack/react-router";
 import { MAX_PROJECT_PATTERNS, MAX_TEXT_LENGTH, ProjectPatternId } from "@woolywonders/core";
-import { Array, Option } from "effect";
+import { Option } from "effect";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import type { SelectOption } from "#/components/select.tsx";
 import type { PatternJson } from "#/features/patterns/services/pattern-service.ts";
 import type { ProjectJson, ProjectUpdate } from "#/features/projects/services/project-service.ts";
 
@@ -15,6 +16,7 @@ import { ConfirmDelete } from "#/components/confirm-delete.tsx";
 import { Field } from "#/components/field.tsx";
 import { Icon } from "#/components/icon.tsx";
 import { Progress } from "#/components/progress.tsx";
+import { Select, SelectSwatch } from "#/components/select.tsx";
 import { Tag } from "#/components/tag.tsx";
 import { YarnWeight } from "#/components/yarn-weight.tsx";
 import { MyNotes } from "#/features/patterns/components/my-notes.tsx";
@@ -31,7 +33,7 @@ import {
   useProjectMutations,
 } from "#/features/projects/hooks/use-project.ts";
 import { fraction, locate, stepsOf } from "#/features/projects/lib/progress.ts";
-import { Swatch } from "#/features/stash/components/add-skeins-dialog.tsx";
+import { shadeOf } from "#/features/stash/components/add-skeins-dialog.tsx";
 import stash from "#/features/stash/components/stash.module.css";
 import { colorwayChoicesQueryOptions } from "#/features/stash/hooks/use-skein.ts";
 
@@ -251,37 +253,33 @@ const Detail = ({ project }: { project?: ProjectJson }) => {
             {t("projects.detail.noOwnPatterns")} <Link to="/patterns">{t("patterns.new")}</Link>
           </p>
         ) : (
-          <label className={styles.add}>
-            <span>{t("projects.detail.add")}</span>
-            {/* Picking one adds it at once; the same Pattern may be added again. */}
-            <select
-              className={patterns.input}
-              value=""
-              disabled={!own || full || busy}
-              onChange={(event) => {
-                const pattern = own?.find((each) => each.id === event.target.value);
-                if (!pattern) return;
-                const added = {
-                  id: ProjectPatternId.make(crypto.randomUUID()),
-                  patternId: pattern.id,
-                  yarns: [],
-                };
-                save({ patterns: [...items, added] });
-              }}
-            >
-              <option value="">{t("projects.detail.addPlaceholder")}</option>
-              {own?.map((pattern) => (
-                <option key={pattern.id} value={pattern.id}>
-                  {pattern.name}
-                </option>
-              ))}
-            </select>
-            {full && (
-              <span className={patterns.hint}>
-                {t("projects.detail.limit", { max: MAX_PROJECT_PATTERNS })}
-              </span>
-            )}
-          </label>
+          <Field
+            className={styles.add}
+            label={t("projects.detail.add")}
+            hint={full ? t("projects.detail.limit", { max: MAX_PROJECT_PATTERNS }) : undefined}
+            disabled={!own || full || busy}
+            control={
+              // Picking one adds it at once; the same Pattern may be added again.
+              <Select
+                placeholder={t("projects.detail.addPlaceholder")}
+                options={(own ?? []).map((pattern) => ({
+                  value: pattern.id,
+                  label: pattern.name,
+                  lead: <Icon name="pattern" size={20} />,
+                }))}
+                value={null}
+                onValueChange={(patternId) => {
+                  if (!patternId) return;
+                  const added = {
+                    id: ProjectPatternId.make(crypto.randomUUID()),
+                    patternId,
+                    yarns: [],
+                  };
+                  save({ patterns: [...items, added] });
+                }}
+              />
+            }
+          />
         )}
       </section>
     </div>
@@ -421,7 +419,17 @@ const YarnChoices = ({ pattern, chosen, disabled, onChange }: YarnChoicesProps) 
     return <p className={patterns.hint}>{t("projects.detail.noYarns")}</p>;
 
   // Colorways under their Brand and Yarn, as the Directory lists them.
-  const groups = Array.groupBy(choices ?? [], (each) => `${each.brandName} · ${each.yarnName}`);
+  const options: ReadonlyArray<SelectOption<ColorwayId>> = [
+    { value: null, label: t("projects.detail.noColorway"), lead: <SelectSwatch /> },
+    ...(choices ?? []).map(({ brandName, yarnName, colorway }) => ({
+      value: colorway.id,
+      label: colorway.name,
+      group: `${brandName} · ${yarnName}`,
+      lead: (
+        <SelectSwatch src={Option.getOrUndefined(colorway.coverPhoto)} color={shadeOf(colorway)} />
+      ),
+    })),
+  ];
   return (
     <fieldset className={patterns.group}>
       <legend>{t("patterns.yarns.title")}</legend>
@@ -441,32 +449,18 @@ const YarnChoices = ({ pattern, chosen, disabled, onChange }: YarnChoicesProps) 
                 <span>{t(`directory.colorFamilies.${yarn.color.value}`)}</span>
               )}
             </span>
-            {colorway ? <Swatch colorway={colorway} /> : <span className={styles.noSwatch} />}
-            <select
-              className={patterns.input}
+            <Select
+              searchable
               aria-label={t("projects.detail.colorway", { label: yarn.label })}
-              value={colorway?.id ?? ""}
+              options={options}
+              value={colorway?.id ?? null}
               disabled={disabled || !choices}
-              onChange={(event) => {
-                const picked = choices?.find((each) => each.colorway.id === event.target.value);
+              onValueChange={(picked) =>
                 onChange(
-                  picked
-                    ? [...others, { patternYarnId: yarn.id, colorwayId: picked.colorway.id }]
-                    : others,
-                );
-              }}
-            >
-              <option value="">{t("projects.detail.noColorway")}</option>
-              {Object.entries(groups).map(([group, colorways]) => (
-                <optgroup key={group} label={group}>
-                  {colorways.map(({ colorway: each }) => (
-                    <option key={each.id} value={each.id}>
-                      {each.name}
-                    </option>
-                  ))}
-                </optgroup>
-              ))}
-            </select>
+                  picked ? [...others, { patternYarnId: yarn.id, colorwayId: picked }] : others,
+                )
+              }
+            />
           </div>
         );
       })}
